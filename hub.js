@@ -17,7 +17,7 @@ const GITHUB = process.env.HUB_GITHUB || 'https://github.com', VOYAGE = process.
 const creators = () => fs.readdirSync(at('creators')).filter(f => f.endsWith('.json')).sort().map(f => json(at('creators', f)));
 
 // ---------- the site ----------
-const CSP = "default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
+const CSP = "default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'";
 // o: { root: the way back to the front page, title, about, picture, now: the part of the menu, script }
 function shell(body, o) {
   const people = creators().length > 1, r = o.root, url = site.address + (o.path || ''), name = o.title ? o.title + ' - Voyage+ hub' : 'Voyage+ hub';
@@ -33,15 +33,16 @@ function shell(body, o) {
 <link rel="canonical" href="${esc(url)}">
 <link rel="icon" href="${r}icon.png">
 <link rel="stylesheet" href="${r}style.css">
+<script src="${r}theme.js"></script>
 </head>
 <body>
 <a class="btn gold skip" href="#main">Skip to the page</a>
-<header class="top"><div class="wrap"><a class="logo" href="${r || './'}"><img src="${r}icon.png" alt="">Voyage+ hub</a><nav aria-label="Main"><a href="${r || './'}#worlds">Worlds</a>${people ? `<a href="${r || './'}#creators">Creators</a>` : ''}<a href="${r || './'}#guides">Guides</a></nav><a class="btn ${o.now === 'get' ? 'pale' : 'gold'}" href="${r}get/">Get Voyage+</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="${r || './'}"><img src="${r}icon.png" alt="">Voyage+ hub</a><nav aria-label="Main"><a href="${r || './'}#worlds">Worlds</a>${people ? `<a href="${r || './'}#creators">Creators</a>` : ''}<a href="${r || './'}#guides">Guides</a></nav><button type="button" class="theme" id="theme" aria-label="Switch the theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 9.8 9.8 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M11 1.8h2v3.4h-2zM11 18.8h2v3.4h-2zM1.8 11h3.4v2H1.8zM18.8 11h3.4v2h-3.4zM4.1 5.5l1.4-1.4 2.4 2.4-1.4 1.4zM16.1 17.5l1.4-1.4 2.4 2.4-1.4 1.4zM5.5 19.9l-1.4-1.4 2.4-2.4 1.4 1.4zM17.5 7.9l-1.4-1.4 2.4-2.4 1.4 1.4z"/></svg></button><a class="btn ${o.now === 'get' ? 'pale' : 'gold'}" href="${r}get/">Get Voyage+</a></div></header>
 <main id="main">
 ${body}
 </main>
 <footer><div class="wrap"><p>Voyage+ is unofficial. It is not made by or affiliated with Voyage or Latitude. Being listed here doesn't mean we checked a module's code.</p><nav aria-label="Elsewhere"><a href="${esc(site.discord)}">Discord</a><a href="${esc(site.github)}">GitHub</a><a href="${r}new/">Make your page</a></nav></div></footer>
-${o.script ? `<script src="${r}templates.js"></script><script src="${r}app.js"></script>` : ''}
+${o.script ? `<script src="${r}templates.js"></script><script src="${r}app.js"></script>` : ''}${/ data-mods=| id="has"/.test(body) ? `<script src="${r}vplus.js"></script>` : ''}
 </body>
 </html>
 `;
@@ -56,21 +57,21 @@ const more = (w, root) => (w.more || []).map(m => T.figure(root + 'pictures/' + 
 const picture = (w, root) => w.picture ? `<img class="pic" src="${root}pictures/${esc(w.picture)}" alt="" loading="lazy">` : '<div class="pic nopic">No picture yet</div>';
 const count = (n, w) => n ? `${n} ${w}${n > 1 ? 's' : ''}` : '';
 
-function home(all) {
+function home(all, find) {
   const worlds = all.flatMap(x => x.worlds.map(y => [x, y])), groups = [...new Set(site.guides.map(g => g.group))], tops = worlds.filter(([, y]) => y.header || y.picture), load = tops.length > 1 ? 'loading="lazy"' : 'fetchpriority="high"';
   // the top: every world that has a picture, one shown. With more than one, src\top.js picks which, anew on each visit
-  const top = ([x, y], i) => `<div class="hero${y.header ? '' : ' own c-' + esc(x.colour)}"${i ? ' hidden' : ''}><div class="wrap">${y.header ? HEADERS[y.header].over(load) : ''}<div class="t"><h1>${esc(y.title)}</h1><p>${esc(y.text)}</p><div class="row">${T.play(y, true)}<a class="btn pale" href="${esc(x.page)}/">By ${esc(x.name)}</a></div></div></div>${y.header ? HEADERS[y.header].under(load) : `<img class="wide" src="pictures/${esc(y.picture)}" alt="" ${load}>`}</div>`;
+  const top = ([x, y], i) => `<div class="hero${y.header ? '' : ' own c-' + esc(x.colour)}"${i ? ' hidden' : ''}><div class="wrap">${y.header ? HEADERS[y.header].over(load) : ''}<div class="t"><h1>${esc(y.title)}</h1><p>${esc(y.text)}</p><div class="row">${T.play(y, true, y.uses.map(find))}<a class="btn pale" href="${esc(x.page)}/">By ${esc(x.name)}</a></div></div></div>${y.header ? HEADERS[y.header].under(load) : `<img class="wide" src="pictures/${esc(y.picture)}" alt="" ${load}>`}</div>`;
   return `${tops.map(top).join('\n')}${tops.length > 1 ? '<script src="top.js"></script>' : ''}
 <section class="part wrap"><div class="adds"><h2>What Voyage+ does depends on the world</h2><div class="say"><p>By itself it is a few handy tools. Modules add the rest, from one button to a whole set of rules, and every world picks its own.</p><div class="row"><a class="btn gold" href="get/">Get Voyage+</a><a href="guides/ai-agents/">Make a module</a></div></div></div>
 <div class="grow"><figure><div class="shot tools" aria-hidden="true"><i class="story"><u></u><u></u><u></u><u></u></i><i class="face1"><img src="art/one-new.webp" alt=""></i><i class="value"><b>Gold</b><b>120</b></i></div><figcaption><b>In every world</b><span class="muted">Your story kept on your computer, your own portraits, a save editor.</span></figcaption></figure>
 <figure><div class="shot bit" aria-hidden="true"><i class="date"><b>14</b>Harvest</i><i class="die"><img src="art/d12.webp" alt=""></i><i class="line">What do you do?</i></div><figcaption><b>With a small module</b><span class="muted">A die by the action box, a calendar, a reputation counter. Anyone can make one.</span></figcaption></figure>
 <figure><img class="shot" src="art/map.webp" alt="Dungeons And Dragons in play: the scene, and beside it a map with ten places around the town green" width="1254" height="941" loading="lazy"><figcaption><b>With a whole game system</b><span class="muted">Dungeons And Dragons has maps, a journal, a character book and fights with real dice.</span></figcaption></figure></div></section>
-<section class="part gallery" id="worlds"><div class="wrap"><h2>Worlds</h2><div class="worlds">${worlds.map(([x, y]) => `<article class="world">${picture(y, '')}<div class="in"><h3>${esc(y.title)}</h3><p class="muted">${esc(y.text)}</p><div class="row"><a href="${esc(x.page)}/">By ${esc(x.name)}</a>${T.play(y, true)}</div></div></article>`).join('')}
+<section class="part gallery" id="worlds"><div class="wrap"><h2>Worlds</h2><div class="worlds">${worlds.map(([x, y]) => `<article class="world">${picture(y, '')}<div class="in"><h3>${esc(y.title)}</h3><p class="muted">${esc(y.text)}</p><div class="row"><a href="${esc(x.page)}/">By ${esc(x.name)}</a>${T.play(y, true, y.uses.map(find))}</div></div></article>`).join('')}
 <div class="yours${worlds.length > 1 ? ' wide' : ''}"><div class="pages" aria-hidden="true">${['wine', 'forest', 'plum', 'rust'].map(x => `<i class="c-${x}"><b></b><u></u></i>`).join('')}</div><div class="t"><h3>Your world here</h3><p>Any world that uses Voyage+ can have a place, once it is published on Voyage. You get a page of your own to share.</p><ol class="steps"><li>Fill in the form. You see your page as you type.</li><li>Post the text it gives you on Discord, with your pictures.</li><li>We check it and put your page online.</li></ol><a class="btn dark" href="new/">Make your page</a></div></div></div></div></section>
 ${all.length > 1 ? `<section class="part wrap" id="creators"><h2>Creators</h2><div class="people">${all.map(x => `<a class="person c-${esc(x.colour)}" href="${esc(x.page)}/">${T.face(x)}<span><b>${esc(x.name)}</b>${[count(x.worlds.length, 'world'), count(x.modules.length, 'module')].filter(Boolean).join(', ')}</span></a>`).join('')}</div></section>` : ''}
 <section class="part" id="guides"><div class="wrap"><div class="side"><h2>Guides</h2><p class="muted">Not in here? <a href="${esc(site.discord)}">Ask on Discord</a>.</p><img src="art/write.webp" alt="" width="420" height="420" loading="lazy"></div><div class="guides">${groups.map(g => `<div><h3>${esc(g)}</h3>${g === 'Playing' ? '<div><a href="get/">Get Voyage+</a><p>About two minutes, once.</p></div>' : ''}${site.guides.filter(x => x.group === g).map(x => `<div><a href="guides/${x.file.replace('.md', '')}/${x.hash ? '#' + x.hash : ''}">${esc(x.label || x.title)}</a><p>${esc(x.line)}</p></div>`).join('')}</div>`).join('')}</div></div></section>`;
 }
-const get = () => band('../', 'Get Voyage+', "It takes about two minutes, once. After that it updates itself. You need a computer: phones, Firefox and Safari can't run it yet.", 'get') + `<div class="wrap get"><div><div><p id="cannot" hidden><b>This browser can't run Voyage+.</b> Open this page in Chrome, Brave, Edge, Opera or Vivaldi on a computer.</p><div class="seg" id="seg"></div></div>
+const get = () => band('../', 'Get Voyage+', "It takes about two minutes, once. After that it updates itself. You need a computer: phones, Firefox and Safari can't run it yet.", 'get') + `<div class="wrap get"><div><div><p id="has" class="notice" hidden><b>You have Voyage+ <span id="hasv"></span>.</b> <a href="../#worlds">Pick a world</a> and press Play.</p><p id="cannot" hidden><b>This browser can't run Voyage+.</b> Open this page in Chrome, Brave, Edge, Opera or Vivaldi on a computer.</p><div class="seg" id="seg"></div></div>
 <ol class="do"><li><h3>Download it</h3><div class="row"><a class="btn gold" href="${esc(site.download)}">Download Voyage+</a></div></li>
 <li><h3>Unzip it into a folder that will stay there</h3><p>For example Documents\\VoyagePlus. Your browser reads Voyage+ from that folder each time it starts, so don't move or delete it. Program Files, the Windows folder and AppData won't work: Voyage+ can't update itself there.</p></li>
 <li><h3>Open your extensions page</h3><p>Copy this into the address bar. A website isn't allowed to open it for you.</p><div class="row"><span class="mono" id="ext">chrome://extensions</span><button type="button" data-copy="ext">Copy</button></div></li>
@@ -110,7 +111,7 @@ function guide(g) {
 function build(quiet) {
   const all = creators(), out = at('docs'), files = {};
   const put = (f, b) => { files[f] = Buffer.isBuffer(b) ? b : Buffer.from(b, 'utf8'); };
-  const mods = all.flatMap(c => c.modules.map(m => ({ id: m.id, title: m.title, by: c.name, page: c.page }))), find = id => mods.find(m => m.id === id) || null;
+  const mods = all.flatMap(c => c.modules.map(m => ({ id: m.id, title: m.title, by: c.name, page: c.page, from: m.from, key: m.key, author: m.author }))), find = id => mods.find(m => m.id === id) || null;
   const pages = new Set();
   for (const c of all) {
     const bad = T.lacks(c, s => pages.has(s)); if (c.page !== T.slug(c.name) && !c.pageKept) bad.push('page should be ' + T.slug(c.name)); if (!T.COLOURS.includes(c.colour)) bad.push('colour'); for (const m of c.modules) if (!m.id || !m.key || !m.version) bad.push(`"${m.title}" was not read from its release. Add the page with: node hub.js add`);
@@ -118,14 +119,14 @@ function build(quiet) {
     for (const w of c.worlds) { if (w.picture && !/^[a-z0-9-]+\.(webp|png|jpg)$/.test(w.picture)) bad.push('the name of a picture: ' + w.picture); else if (w.picture && !fs.existsSync(at('pictures', w.picture))) bad.push('pictures\\' + w.picture + ' is not there'); for (const u of w.uses) if (!find(u)) bad.push(`"${w.title}" uses ${u}, which is on no page`); }
     if (bad.length) fail('creators\\' + c.page + '.json: ' + bad.join('; ')); pages.add(c.page);
   }
-  put('index.html', shell(home(all), { root: '', about: 'Worlds, modules and guides for Voyage+, the free browser add-on for Voyage.' }));
+  put('index.html', shell(home(all, find), { root: '', about: 'Worlds, modules and guides for Voyage+, the free browser add-on for Voyage.' }));
   for (const c of all) put(c.page + '/index.html', shell('<div id="creator">' + T.creator(c, { root: '../', module: find, pic: w => picture(w, '../'), more: w => more(w, '../') }) + '</div>' + (c.modules.length ? INSTALL.replace('ROOT', '../') : ''), { root: '../', path: c.page + '/', title: c.name, about: c.about, picture: (c.worlds.find(w => w.picture) || {}).picture, script: c.modules.length }));
   put('get/index.html', shell(get(), { root: '../', path: 'get/', title: 'Get Voyage+', about: 'How to install Voyage+, the free browser add-on for Voyage. About two minutes, once.', now: 'get', script: true }));
   put('new/index.html', shell(form(), { root: '../', path: 'new/', title: 'Make your page', about: 'Creators: put your Voyage+ worlds and modules on the hub.', script: true }));
   for (const g of site.guides) { const n = g.file.replace('.md', ''), x = guide(g); put(`guides/${n}/index.html`, shell(x.html, { root: '../../', path: `guides/${n}/`, title: g.title, about: g.line, script: !!g.copy })); if (g.copy) put(`guides/${n}/guide.md`, x.src); }
   put('404.html', shell(band('/', 'There is no page here', 'It may have moved, or the address has a typing mistake.', 'nothing', '<div><a class="btn gold" href="/">See the worlds</a></div>'), { root: '/', about: 'There is no page here.' }));
   put('hub.json', JSON.stringify({ hub: 1, pages: all.map(c => c.page), modules: mods.map(({ id, title, by }) => ({ id, title, by })) }) + '\n'); put('.nojekyll', '');
-  for (const f of ['style.css', 'app.js', 'templates.js', 'top.js', 'icon.png']) put(f, fs.readFileSync(at('src', f)));
+  for (const f of ['style.css', 'app.js', 'templates.js', 'top.js', 'theme.js', 'vplus.js', 'here.html', 'icon.png']) put(f, fs.readFileSync(at('src', f)));
   for (const f of fs.readdirSync(at('src', 'fonts'))) put('fonts/' + f, fs.readFileSync(at('src', 'fonts', f)));
   for (const f of fs.readdirSync(at('src', 'art'))) put('art/' + f, fs.readFileSync(at('src', 'art', f)));
   for (const p of new Set(all.flatMap(c => c.worlds.flatMap(w => [w.picture, ...(w.more || []).map(m => m.picture)])).filter(Boolean))) put('pictures/' + p, fs.readFileSync(at('pictures', p)));

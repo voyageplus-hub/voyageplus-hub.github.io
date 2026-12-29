@@ -22,6 +22,14 @@ To change a page that is already there, run the same command with `--replace` at
 
 It shows one of the worlds, picked at random on each visit. A world without a picture is left out. Dungeons And Dragons has a drawn header (`"header": "crowd"` in `creators\sephii.json`). The others show their picture under their creator's colour.
 
+## Install and Play with one click
+
+`src\vplus.js` asks the visitor's Voyage+ which of the page's modules it has, and has it open its own install window for those that are missing. Voyage+ answers from the first version after 1.3.0 on, in Chrome and its relatives. Without an answer, Install shows the steps by hand and Play opens the world. The hub itself can't install anything: Voyage+ asks the player. `src\here.html` is an empty page that lets an open **Get Voyage+** page notice that Voyage+ has arrived.
+
+## Light and dark
+
+The site follows the visitor's device. The button in the header switches it, and the browser remembers the choice (`src\theme.js`). Both looks are in `src\style.css`: `light-dark(day, night)`.
+
 ## The other commands
 
 | Command | What it does |

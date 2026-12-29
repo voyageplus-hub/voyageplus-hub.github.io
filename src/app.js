@@ -11,7 +11,6 @@
     const b = e.target.closest('button'); if (!b || b.closest('[inert]')) return;
     if (b.dataset.copy) copy($(b.dataset.copy).textContent, b);
     if (b.dataset.file) { try { const r = await fetch(b.dataset.file); if (!r.ok) throw 0; copy(await r.text(), b); } catch (x) { b.textContent = 'It did not load. Use the download.'; } }
-    if (b.classList.contains('install')) { $('i-title').textContent = 'Install ' + b.dataset.title; $('i-link').textContent = b.dataset.link; $('install').showModal(); }
     if (b.id === 'i-close') $('install').close();
   });
 
