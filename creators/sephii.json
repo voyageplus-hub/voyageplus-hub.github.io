@@ -1,0 +1,18 @@
+{
+ "voyagePlusHub": 1,
+ "page": "sephii",
+ "name": "Sephii",
+ "about": "Makes Voyage+ and the Dungeons And Dragons world.",
+ "where": "Sephii on the Voyage Discord",
+ "colour": "navy",
+ "worlds": [
+  {
+   "title": "Dungeons And Dragons",
+   "link": "https://voyage.io/world/8xJPTt-9BPUz/dungeons-and-dragons",
+   "text": "D&D 5e with real dice on the Sword Coast, alone or with up to three friends. Play from level 1 to 20, as any of 120 species, from more than 100 story starts.",
+   "uses": [],
+   "picture": "dungeons-and-dragons.webp"
+  }
+ ],
+ "modules": []
+}

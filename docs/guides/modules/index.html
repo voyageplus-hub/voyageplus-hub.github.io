@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Modules, the full guide - Voyage+ hub</title>
+<meta name="description" content="Part B is for world makers: how your world names the modules it uses.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voyage+ hub"><meta property="og:title" content="Modules, the full guide"><meta property="og:description" content="Part B is for world makers: how your world names the modules it uses."><meta property="og:url" content="https://voyageplus-hub.github.io/guides/modules/">
+<link rel="canonical" href="https://voyageplus-hub.github.io/guides/modules/">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="btn gold skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="logo" href="../../"><img src="../../icon.png" alt="">Voyage+ hub</a><nav aria-label="Main"><a href="../../#worlds">Worlds</a><a href="../../#guides">Guides</a></nav><a class="btn gold" href="../../get/">Get Voyage+</a></div></header>
+<main id="main">
+<div class="wrap guide"><nav class="toc" aria-label="In this guide"><a href="#what-a-module-is">What a module is</a><b>Part A. For players</b><a href="#a1-what-you-need">A1. What you need</a><a href="#a2-turn-on-allow-user-scripts-once">A2. Turn on &quot;Allow User Scripts&quot; (once)</a><a href="#a3-install-a-module">A3. Install a module</a><a href="#a4-where-a-module-runs">A4. Where a module runs</a><a href="#a5-update-or-remove">A5. Update or remove</a><a href="#a6-what-you-see-in-a-game">A6. What you see in a game</a><a href="#a7-staying-safe">A7. Staying safe</a><b>Part B. For world makers</b><a href="#b1-the-voyage-settings-trait">B1. The &quot;Voyage+ Settings&quot; trait</a><a href="#b2-name-the-modules-your-world-uses">B2. Name the modules your world uses</a><a href="#b3-what-happens-when-a-player-lacks-a-mo">B3. What happens when a player lacks a module</a><a href="#b4-games-with-more-than-one-player">B4. Games with more than one player</a><a href="#b5-remixes-and-the-makers-lock">B5. Remixes and the maker&#39;s lock</a><b>Part C. For module makers</b><a href="#c1-how-a-module-runs">C1. How a module runs</a><a href="#c2-the-package">C2. The package</a><a href="#c2a-size-and-what-to-keep">C2a. Size, and what to keep</a><a href="#c3-your-code">C3. Your code</a><a href="#c4-the-moments">C4. The moments</a><a href="#c5-the-tools">C5. The tools</a><a href="#c6-reading-and-changing-the-save">C6. Reading and changing the save</a><a href="#c7-the-players-typed-action">C7. The player&#39;s typed action</a><a href="#c8-the-side-panel-card">C8. The side panel card</a><a href="#c9-drawing-on-the-game-screen">C9. Drawing on the game screen</a><a href="#c10-files-and-settings">C10. Files and settings</a><a href="#c11-games-with-more-than-one-player">C11. Games with more than one player</a><a href="#c12-build-and-test">C12. Build and test</a><a href="#c13-when-something-goes-wrong">C13. When something goes wrong</a><a href="#c14-what-a-module-cannot-do-and-what-it-">C14. What a module cannot do, and what it must not do</a><a href="#c15-every-world-the-voyage-teams-choice">C15. Every world: the Voyage+ team&#39;s choice</a><a href="#c16-quick-reference">C16. Quick reference</a><a href="#c17-updates-from-your-own-address">C17. Updates from your own address</a><a href="#c18-install-from-a-link-the-setup-step-b">C18. Install from a link: the setup, step by step</a><b>Part D. The starter module</b></nav><article class="md"><h1 id="voyage-modules-from-other-creators-the-g">Voyage+ modules from other creators: the guide</h1>
+<div class="tools"><a class="btn" href="https://github.com/sephii123-jpg/voyage-plus/raw/main/modules_guide/starter/yourname.starter.zip">Starter module (.zip)</a><a class="btn" href="https://github.com/sephii123-jpg/voyage-plus/raw/main/modules_guide/module_update.js">module_update.js</a><a class="btn" href="https://github.com/sephii123-jpg/voyage-plus/tree/main/modules_guide/">The folder on GitHub</a></div><p>For Voyage+ from plan v510 (December 12 2026), tools version 1 (<code>&quot;api&quot;: 1</code> in module.json). Seventh edition
+(December 16 2026), for Voyage+ 1.1 (1.1.0): C18 sets up an install from a link step by step, for module makers and
+world makers. Sixth edition (December 15 2026): a module can be installed from a link (A3), and a world can name
+where its modules are found, so a player who lacks one gets a <strong>Get it</strong> button (B2, B3; C17 for module makers). Fifth edition, for Voyage+ 1.0.2 and newer (December 13 2026): a module can get its updates from its
+creator&#39;s own address (A5 for players, C17 for module makers, the tool <code>module_update.js</code> next to this file). Third edition: Voyage+ sets no
+size limit of its own any more; C2a says what size costs and what to keep. Second edition: modules for every
+world are the Voyage+ team&#39;s choice (C15).
+Three parts: <strong>A</strong> for players, <strong>B</strong> for world makers, <strong>C</strong> for module makers. Part <strong>D</strong> walks through the
+starter module in <code>starter\</code> next to this file.</p>
+<h2 id="what-a-module-is">What a module is</h2>
+<p>A module is a small program made by someone other than the Voyage+ team. It adds something to Voyage: dice in the
+action box, a calendar, a reputation tracker, a whole set of rules for one world. A player adds it to Voyage+ from a
+folder, a .zip or a link. It runs only in worlds that ask for it, and only with the tools it says it needs.</p>
+<p>Voyage+&#39;s own engine, its D&amp;D module and its rule packs are not part of this. A module gets a fixed set of public
+tools (part C), and nothing else of Voyage+.</p>
+<hr>
+<h1 id="part-a-for-players">Part A. For players</h1>
+<h2 id="a1-what-you-need">A1. What you need</h2>
+<ul>
+<li>Chrome, Brave or Edge, version 138 or newer, with Voyage+ installed. Firefox and the Voyage+ desktop app cannot run
+modules from other creators.</li>
+<li>Chrome&#39;s <strong>Allow User Scripts</strong> switch for Voyage+ (A2). Chrome asks for it for any extension that runs code from
+somebody else.</li>
+</ul>
+<h2 id="a2-turn-on-allow-user-scripts-once">A2. Turn on &quot;Allow User Scripts&quot; (once)</h2>
+<ol>
+<li>Open <code>chrome://extensions</code>.</li>
+<li>Find Voyage+ and click <strong>Details</strong>.</li>
+<li>Turn on <strong>Allow User Scripts</strong>. (The name follows your browser&#39;s language.)</li>
+</ol>
+<p>Until it is on, the options page says: <em>Modules from other creators need Chrome&#39;s &quot;Allow User Scripts&quot; switch for
+Voyage+.</em> Modules you installed before turning it on start once it is on: open the options page once more (or
+restart the browser).</p>
+<h2 id="a3-install-a-module">A3. Install a module</h2>
+<ol>
+<li>Open the Voyage+ options page (the <strong>Options</strong> button at the top of the side panel).</li>
+<li>Under <strong>Modules from other creators</strong>, click <strong>Install from a folder</strong> or <strong>Install from a .zip</strong>. Or paste the
+module&#39;s address into the box and click <strong>Check link</strong> (below).</li>
+<li>Voyage+ checks the module and shows what it is before anything is installed:<ul>
+<li>its name, version and author;</li>
+<li>where it runs: <em>Runs only in worlds that use it</em>, or <em>Works in every world</em> for a module the Voyage+ team has
+checked (it carries the badge <strong>Checked</strong>);</li>
+<li>what it can do, in plain words (<em>Reads your save</em>, <em>Changes your save</em>, <em>Sees and can change your typed actions
+before they are sent</em>, and so on);</li>
+<li>its fingerprint, a code that names this exact version;</li>
+<li>the warning: <em>A module is a program. Add modules only from creators you trust.</em></li>
+</ul>
+</li>
+<li>Click <strong>Install</strong>, or <strong>Cancel</strong>.</li>
+</ol>
+<p>A module starts in your next game. If a Voyage tab is open, reload it (F5).</p>
+<p><strong>From a link</strong> (Voyage+ 1.1 and newer). The address is the module&#39;s page on GitHub, like <code>github.com/tom/calendar</code>.
+Its creator gives it to you. <strong>Check link</strong> installs nothing. It looks the address up and shows the same card, with the address as a link
+you can open, or it says what is wrong with the address. The card is how you know the link is right: it names the
+module, its author and its version. This works only for a module whose creator publishes it for Voyage+ there. For
+any other module you get a .zip. A module installed from a link is as trustworthy as the address: make sure it is
+the creator&#39;s.</p>
+<p><strong>From a world.</strong> A world can name where its modules are found. If you lack one, the notice on the Voyage page has
+a button, <strong>Get it</strong>. It opens the options page with the address filled in and the card showing. In this case
+Voyage+ has also checked that the download is signed by the creator the world&#39;s maker named; the card says so.
+Nothing is installed until you click <strong>Install</strong>. After that your Voyage tab is reloaded, never in the middle of a
+turn.</p>
+<h2 id="a4-where-a-module-runs">A4. Where a module runs</h2>
+<ul>
+<li><strong>Only in worlds that use it.</strong> A world&#39;s maker names the modules the world uses (part B). In any other world the
+module does not run at all: its code is not even started.</li>
+<li><strong>In every world</strong>, only a module the Voyage+ team chose and checked, in that exact version (the badge). Such a
+module can be switched on and off in the side panel like Voyage+&#39;s own tools.</li>
+<li>A module&#39;s maker can also keep it to their own worlds: then a remix of the world does not get it.</li>
+</ul>
+<h2 id="a5-update-or-remove">A5. Update or remove</h2>
+<ul>
+<li><strong>A module with an update address.</strong> A creator can give a module an address of their own for new versions. Its
+line on the options page then says &quot;Updates from github.com/tom/calendar&quot; and what the last look found. Voyage+
+looks when the browser starts and every 6 hours; <strong>Check for updates</strong> looks at once.</li>
+<li><strong>Update:</strong> when a newer version is out, that line and a bar on the Voyage page say so. The bar&#39;s <strong>Update</strong>
+opens the options page. There, click <strong>Update</strong> on the module&#39;s line. Voyage+ fetches the new version from the
+creator&#39;s address, checks that it is signed by the same creator, installs it and reloads your open Voyage tabs.
+If a game is in the middle of a turn, it waits for the turn to end.</li>
+<li><strong>By itself:</strong> some modules ask to update without a click. You are asked when you add the module: a box on the
+install card, not ticked. The switch <strong>Update by itself</strong> stays on the module&#39;s line. A module you allowed updates
+while no Voyage tab is open. A version that can do more than the one you have always waits for your yes.</li>
+<li><strong>&quot;New in what it can do&quot;:</strong> the newer version uses more of Voyage+&#39;s tools than yours. The line names them.
+<strong>Allow that and update</strong> installs it.</li>
+<li><strong>&quot;Voyage+ may not reach that address yet&quot;:</strong> the creator keeps updates on a site of their own. Click <strong>Allow</strong>
+and answer the browser&#39;s question. Voyage+ fetches the module&#39;s update from there and sends nothing.</li>
+<li><strong>By hand:</strong> for a module without an update address, or whenever you like: install the new version the same way.
+It replaces the old one (the message names the version it replaced). Reload your open Voyage tabs: a tab that was
+open keeps the old copy until it is reloaded.</li>
+<li><strong>Remove:</strong> on the options page, <strong>Remove</strong> beside the module, then <strong>Remove <name></strong> to confirm.</li>
+<li>Updating Voyage+ in place keeps your modules. Removing Voyage+ from Chrome removes them too.</li>
+</ul>
+<h2 id="a6-what-you-see-in-a-game">A6. What you see in a game</h2>
+<ul>
+<li><strong>A card in the side panel.</strong> Under its title a grey line says who made it: <em>Author: <author></em>. The module
+chooses the card&#39;s title and contents; that line it cannot change. If a card asks for anything a module should not need (a password, a payment), do not give it.</li>
+<li><strong>Things on the game screen</strong>, such as a bar above the action box or a small window. They step aside while Voyage
+plays a turn&#39;s story and while one of Voyage&#39;s own windows is open.</li>
+<li><strong>A notice at the top of the page</strong> when a world needs a module you do not have:<ul>
+<li><em>This world needs <name> by <author> to host a game. Add it on the Voyage+ options page, under Modules from other
+creators. To join a friend&#39;s game you do not need it.</em> The person who hosts the game needs it. If you only join
+someone else&#39;s game, you can close the notice and play.</li>
+<li><em>This world needs <name> by <author>, for every player.</em> Every player needs it, also to join.</li>
+<li>When a world needs a module the host does not have, that world&#39;s own Voyage+ features (its rules, for example)
+stay off as well. Voyage+&#39;s general tools keep working.</li>
+</ul>
+</li>
+</ul>
+<h2 id="a7-staying-safe">A7. Staying safe</h2>
+<p>A module runs on Voyage&#39;s page with your account signed in. Voyage+ keeps it away from Voyage+&#39;s own data and tools
+and lets it use only the tools it listed, but it cannot stop a module from reading the page itself. So:</p>
+<ul>
+<li>Install modules only from creators you trust, and only from where the creator shares them.</li>
+<li>Read the &quot;It can&quot; list before you click Install. A dice module that asks to send actions as you is odd.</li>
+<li><strong>Get it</strong> on a world&#39;s notice only opens the install card. A world cannot install anything by itself. Read the
+card as you would for any other module.</li>
+<li><strong>Checked</strong> means the Voyage+ team read that exact version. A new version loses the badge until it is
+checked again.</li>
+</ul>
+<hr>
+<h1 id="part-b-for-world-makers">Part B. For world makers</h1>
+<h2 id="b1-the-voyage-settings-trait">B1. The &quot;Voyage+ Settings&quot; trait</h2>
+<p>A world tells Voyage+ what it uses with a trait named <strong>Voyage+ Settings</strong>:</p>
+<ul>
+<li>Put it in <strong>no trait category</strong>, so character creation never offers it and no character holds it.</li>
+<li>Its description may start with a line for people. Voyage+ reads the JSON object in it (from the first <code>{</code> to the
+last <code>}</code>).</li>
+<li>The JSON must have <code>&quot;voyagePlus&quot;: 1</code>.</li>
+<li>If it does not fit in one description, go on in traits named <strong>Voyage+ Settings 2</strong>, <strong>Voyage+ Settings 3</strong> and so
+on. Their keys are put together in that order.</li>
+</ul>
+<p>If your world already has this trait (a world made for Voyage+), add the <code>modules</code> key to the JSON that is there.</p>
+<h2 id="b2-name-the-modules-your-world-uses">B2. Name the modules your world uses</h2>
+<pre><code>Voyage+ settings for this world. Players need Voyage+ to use them.
+{
+  &quot;voyagePlus&quot;: 1,
+  &quot;modules&quot;: {
+    &quot;tom.calendar&quot;: { &quot;need&quot;: &quot;1.2.0&quot;, &quot;title&quot;: &quot;Calendar&quot;, &quot;author&quot;: &quot;Tom&quot;,
+                      &quot;update&quot;: { &quot;from&quot;: &quot;github:tom/calendar&quot;, &quot;key&quot;: &quot;&lt;Tom&#39;s public key&gt;&quot; } },
+    &quot;ann.music&quot;: { &quot;optional&quot;: true, &quot;title&quot;: &quot;Music&quot;, &quot;author&quot;: &quot;Ann&quot; },
+    &quot;yourname.starter&quot;: { &quot;die&quot;: &quot;d12&quot; }
+  }
+}
+</code></pre>
+<ul>
+<li>The key is the module&#39;s id (from its module.json).</li>
+<li>The value is <code>true</code>, or an object with any of the keys below.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Key</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>need</code></td>
+<td align="left">The lowest version that works with your world, like <code>&quot;1.2.0&quot;</code>. An older one counts as missing.</td>
+</tr>
+<tr>
+<td align="left"><code>optional</code></td>
+<td align="left"><code>true</code>: the world works without it. A player without it gets everything else, and the side panel says <em>This world can also use <name>. You do not have it.</em> Without this key the module is required.</td>
+</tr>
+<tr>
+<td align="left"><code>everyone</code></td>
+<td align="left"><code>true</code>: every player needs it, also a player who joins someone else&#39;s game (for a module with a part for joined players). Without it, only the host needs it.</td>
+</tr>
+<tr>
+<td align="left"><code>title</code>, <code>author</code></td>
+<td align="left">The name and author to show to a player who does not have the module yet.</td>
+</tr>
+<tr>
+<td align="left"><code>update</code></td>
+<td align="left">Where a player who lacks the module can get it: the module&#39;s own update block, <code>{&quot;from&quot;: &quot;github:owner/repository&quot;, &quot;key&quot;: &quot;...&quot;}</code>. You do not type it: on your options page, <strong>Copy for a world</strong> on the module&#39;s line copies the module&#39;s whole entry for your settings, this block included. The notice then names the address and has a <strong>Get it</strong> button (B3). Only a GitHub repository counts, and only with the key: with it, Voyage+ refuses a download that is not signed by that maker.</td>
+</tr>
+<tr>
+<td align="left">any other key</td>
+<td align="left">Settings for the module itself. The module reads them as <code>ctx.config</code> (above: <code>&quot;die&quot;: &quot;d12&quot;</code>). The module&#39;s maker says which keys it reads.</td>
+</tr>
+</tbody></table>
+</div><h2 id="b3-what-happens-when-a-player-lacks-a-mo">B3. What happens when a player lacks a module</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Required (default)</th>
+<th align="left">Optional</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">The host lacks it</td>
+<td align="left">A notice on the page. The world&#39;s own Voyage+ features stay off.</td>
+<td align="left">Everything else runs. The side panel lists it as missing.</td>
+</tr>
+<tr>
+<td align="left">A joined player lacks it</td>
+<td align="left">Nothing: the host&#39;s copy does the work. With <code>&quot;everyone&quot;: true</code>: the notice, for that player.</td>
+<td align="left">Nothing.</td>
+</tr>
+<tr>
+<td align="left">An older version than <code>need</code></td>
+<td align="left">Treated as missing, with the versions named.</td>
+<td align="left">The same, as optional.</td>
+</tr>
+</tbody></table>
+</div><p>With <code>update</code> in the module&#39;s entry, the notice says <em>Its maker says to get it from github.com/tom/calendar.</em> and
+has a button, <strong>Get it</strong>. The button opens the player&#39;s options page with the install card for that module. The
+player clicks <strong>Install</strong> there, and the Voyage tab is reloaded. Without <code>update</code>, the notice tells the player to add
+the module on the options page, and the player has to find it.</p>
+<p><code>update</code> is a reserved key, like <code>need</code> and <code>title</code>. A module still sees the whole entry as <code>ctx.config</code>.</p>
+<p><strong>Checking it.</strong> You have the module yourself, so you never see that notice or its button. Open your world instead
+and look at the module&#39;s line in the side panel&#39;s list of modules. When your settings name the address and the key
+of the copy you have, it says <em>A player who lacks it gets it from github.com/tom/calendar.</em> If the address or the
+key differs, or the block cannot be read, the line says what is wrong, in the colour of a warning. The module runs
+either way; only players who lack it are affected.</p>
+<h2 id="b4-games-with-more-than-one-player">B4. Games with more than one player</h2>
+<p>A module runs on the host&#39;s page: it reads and changes the save, holds the host&#39;s own typed actions and draws on the
+host&#39;s screen. Players who join see what the module puts into the story and the save, not its screens. A module that
+also has a part for joined players says so (its maker tells you); give it <code>&quot;everyone&quot;: true</code> in your settings.</p>
+<h2 id="b5-remixes-and-the-makers-lock">B5. Remixes and the maker&#39;s lock</h2>
+<p>A module&#39;s maker can lock it to their own worlds (module.json <code>worlds</code>, part C2). A remix of such a world has a new
+world id, so the module does not run there, and the side panel says <em>Its maker allows it only in their own worlds.</em></p>
+<hr>
+<h1 id="part-c-for-module-makers">Part C. For module makers</h1>
+<h2 id="c1-how-a-module-runs">C1. How a module runs</h2>
+<ol>
+<li>The player installs your package. Voyage+ checks module.json and keeps the module in its own storage.</li>
+<li>Voyage+ registers a small starter part of its own with Chrome, in a separate JavaScript world for your module.
+Your own code is not started yet.</li>
+<li>A game starts in a world whose Voyage+ settings name your module (or, for a checked module, any world). Only then
+does Voyage+ hand your code to that world and run it.</li>
+<li>Your code calls <code>VP.define({...})</code> once, with the <strong>moments</strong> it wants (C4). Voyage+ calls them as the game goes on.</li>
+<li>Inside a moment, and from your own buttons, you use the <strong>tools</strong> (C5). Every tool call goes to Voyage+, which
+checks it against your <code>uses</code> list and does it, or refuses it with a reason.</li>
+</ol>
+<p>Your code runs in its own JavaScript world on Voyage&#39;s page. It shares the page (the DOM) with Voyage, but not the
+page&#39;s JavaScript variables, and it cannot reach Voyage+&#39;s storage, its engine, its own modules or other creators&#39;
+modules.</p>
+<h2 id="c2-the-package">C2. The package</h2>
+<p>A folder, or a .zip of it (module.json at the top, or inside one top folder):</p>
+<pre><code>yourname.starter/
+  module.json
+  main.js
+  words.json
+</code></pre>
+<p>module.json:</p>
+<pre><code>{
+  &quot;id&quot;: &quot;yourname.starter&quot;,
+  &quot;title&quot;: &quot;Starter module&quot;,
+  &quot;about&quot;: &quot;One line for the list.&quot;,
+  &quot;author&quot;: &quot;Your Name&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;api&quot;: 1,
+  &quot;who&quot;: &quot;creator&quot;,
+  &quot;worlds&quot;: [],
+  &quot;uses&quot;: [&quot;save.read&quot;, &quot;save.edit&quot;, &quot;line&quot;, &quot;panel&quot;, &quot;action&quot;, &quot;files&quot;, &quot;slots.bar&quot;, &quot;slots.window&quot;],
+  &quot;entry&quot;: &quot;main.js&quot;,
+  &quot;files&quot;: [&quot;main.js&quot;, &quot;words.json&quot;]
+}
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Key</th>
+<th align="left">Needed</th>
+<th align="left">What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>id</code></td>
+<td align="left">yes</td>
+<td align="left"><code>author.module</code>. The author part: small letters, digits and dashes. The module part: a small letter first, then letters and digits. <code>tom.calendar</code>, <code>ann-k.diceTray</code>. The same id later means a new version of the same module.</td>
+</tr>
+<tr>
+<td align="left"><code>title</code></td>
+<td align="left">yes</td>
+<td align="left">The name players see.</td>
+</tr>
+<tr>
+<td align="left"><code>author</code></td>
+<td align="left">yes</td>
+<td align="left">Your name as players see it (on the install screen and the card&#39;s &quot;Author&quot; line).</td>
+</tr>
+<tr>
+<td align="left"><code>version</code></td>
+<td align="left">yes</td>
+<td align="left">Numbers with dots, compared part by part (1.10.0 is newer than 1.9.2). Worlds can ask for a lowest version.</td>
+</tr>
+<tr>
+<td align="left"><code>update</code></td>
+<td align="left">no</td>
+<td align="left">Where players get new versions from, and your public key (C17). Without it a new version is installed by hand.</td>
+</tr>
+<tr>
+<td align="left"><code>api</code></td>
+<td align="left">yes</td>
+<td align="left"><code>1</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>entry</code></td>
+<td align="left">yes</td>
+<td align="left">The file with your code.</td>
+</tr>
+<tr>
+<td align="left"><code>files</code></td>
+<td align="left">yes</td>
+<td align="left">Every file of the package (the entry too). Only listed files are taken.</td>
+</tr>
+<tr>
+<td align="left"><code>about</code></td>
+<td align="left">no</td>
+<td align="left">One line for the install screen and the module lists.</td>
+</tr>
+<tr>
+<td align="left"><code>who</code></td>
+<td align="left">no</td>
+<td align="left"><code>&quot;creator&quot;</code> (default): runs where a world names it. <code>&quot;player&quot;</code>: runs in every world, only for a module the Voyage+ team chose (C15). For any other module it changes nothing: it runs where a world names it.</td>
+</tr>
+<tr>
+<td align="left"><code>uses</code></td>
+<td align="left">no</td>
+<td align="left">The tools you call (C5). Any tool not on the list is refused. Players see this list in plain words before they install.</td>
+</tr>
+<tr>
+<td align="left"><code>worlds</code></td>
+<td align="left">no</td>
+<td align="left">Your own lock: world ids (from the world&#39;s address, <code>voyage.io/world/&lt;id&gt;/...</code>) where the module may run. Empty: any world that names it.</td>
+</tr>
+<tr>
+<td align="left"><code>joined</code></td>
+<td align="left">no</td>
+<td align="left"><code>true</code>: the module also runs on the pages of players who join someone else&#39;s game (C11).</td>
+</tr>
+<tr>
+<td align="left"><code>needs</code></td>
+<td align="left">no</td>
+<td align="left"><code>{&quot;layouts&quot;: [37, 38]}</code>: the Voyage save layouts it works with. Most modules leave it out.</td>
+</tr>
+</tbody></table>
+</div><p>Data files are text (JSON, plain text); your code reads them with <code>VP.file</code>. Size: see C2a.</p>
+<h2 id="c2a-size-and-what-to-keep">C2a. Size, and what to keep</h2>
+<p>Voyage+ sets no size limit of its own (from plan v510). How big a module is, is the maker&#39;s call, and the players pay
+for it. Whoever builds the module (you, or the AI you build it with) should know these five things:</p>
+<ol>
+<li><strong>What size costs.</strong> The whole package is kept in the player&#39;s browser. A Voyage page reads only the module&#39;s entry
+until a game switches the module on. Then every file is read and sent to the page, and your code runs. Voyage+ waits
+8 seconds, plus 1 second for each MB, for your code to load. Every game start pays this again.</li>
+<li><strong>Chrome&#39;s ceiling is 64 MB.</strong> Chrome passes at most 64 MB in one message between the parts of an extension, and a
+module travels in one piece (when it is installed, and at each game start). The options page refuses a bigger
+module and says why. The count is the package as JSON: quotes, backslashes and line breaks in your files take two
+characters each.</li>
+<li><strong>Text only.</strong> Every listed file is read as UTF-8 text. A picture, sound or font file is refused at install, by
+name. Put such things in as base64 text inside a .json or .js file and turn them back in your code (a <code>data:</code> URL,
+a Blob, or <code>createImageBitmap</code>). Base64 makes a file about a third bigger.</li>
+<li><strong>Pictures on Voyage&#39;s page are not tested yet.</strong> Voyage&#39;s page may not show a picture from a <code>data:</code> or <code>blob:</code>
+address. If yours does not show, decode the picture yourself (<code>createImageBitmap</code>) and draw it on a canvas.</li>
+<li><strong>The per-call limits stay</strong> (C10, C16): 500 edits in one <code>save.edit</code>, 2,000,000 characters in one <code>files.write</code>,
+200,000 in one <code>files.append</code>, 4,000 in a released line, 2,000 in <code>sendLine</code> and <code>sendChat</code>, 500 in <code>log</code>.</li>
+</ol>
+<p><strong>What to keep in the package:</strong> the code, the words players see, the data your code reads (tables, frames), and the
+pictures and sounds it shows. Only the files listed in <code>files</code> are taken, so list only what runs.</p>
+<p><strong>What to leave out:</strong> test saves and state dumps, source maps, <code>node_modules</code>, build tools, notes for yourself, the
+readable copy of a library you also ship minified, and the full-size originals of pictures you shrank.</p>
+<p><strong>Pictures and animation:</strong></p>
+<ul>
+<li>Shapes and simple motion: SVG or CSS animation, which costs almost nothing.</li>
+<li>Pictures: WebP, at the size they show on screen (a 64 pixel icon does not need a 1024 pixel source).</li>
+<li>Frame animation: one sprite sheet rather than many single frames.</li>
+<li>Sound: short Ogg Opus loops.</li>
+<li>Libraries: the minified build, and one library for one job.</li>
+</ul>
+<p><strong>A rough budget</strong> (a guide, not a rule): a rules or panel module stays under 1 MB; an animated one under 10 MB.
+Past about 20 MB players start to notice the wait at game start. Say the size on your module&#39;s page, so players know
+before they install.</p>
+<p><strong>The fingerprint</strong> is a sha256 over module.json and every listed file. Any change to any file makes a new
+fingerprint. The install screen shows it; the checked list goes by it.</p>
+<h2 id="c3-your-code">C3. Your code</h2>
+<p>Your entry file runs once, when a game first switches the module on. Three things are there:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>VP.define({...})</code></td>
+<td align="left">Call it once, with your moments (C4) and, if you want, <code>onEvent(ev)</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>VP.tools</code></td>
+<td align="left">The tools (C5). The same tools are also on every moment&#39;s <code>ctx</code>. Use <code>VP.tools</code> in your own button clicks and timers.</td>
+</tr>
+<tr>
+<td align="left"><code>VP.file(name)</code></td>
+<td align="left">The text of one of your data files (a file in <code>files</code> other than the entry), or <code>null</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>VP.info</code></td>
+<td align="left"><code>{id, title, version, fp}</code> of your module.</td>
+</tr>
+</tbody></table>
+</div><p>Every moment gets <code>ctx</code> first:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left"><code>ctx.</code></th>
+<th align="left">What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>config</code></td>
+<td align="left">The world&#39;s settings for your module (its entry in the world&#39;s <code>modules</code>, B2), or <code>{}</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>env</code></td>
+<td align="left"><code>{layout, host, world, joined, late}</code>: the save layout (37 or 38), whether this page hosts the game (<code>true</code>, <code>false</code>, or <code>null</code> before it is known), the world&#39;s id, whether this page joined someone else&#39;s game, and whether the module started while a game was already running.</td>
+</tr>
+<tr>
+<td align="left"><code>info</code></td>
+<td align="left">The same as <code>VP.info</code>.</td>
+</tr>
+<tr>
+<td align="left">the tools</td>
+<td align="left"><code>ctx.save.read(...)</code>, <code>ctx.line.release(...)</code> and the rest (C5).</td>
+</tr>
+</tbody></table>
+</div><p>A moment may be <code>async</code>. If a moment throws, Voyage+ switches your module off for the rest of that game (the other
+modules go on) and writes the error to its log.</p>
+<h2 id="c4-the-moments">C4. The moments</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Moment</th>
+<th align="left">When</th>
+<th align="left">Arguments</th>
+<th align="left">Time it may take</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>lobby(ctx)</code></td>
+<td align="left">Character creation of a Voyage+ world opened.</td>
+<td align="left"></td>
+<td align="left">15 s</td>
+</tr>
+<tr>
+<td align="left"><code>gameStart(ctx)</code></td>
+<td align="left">A game starts or is continued. The save is not open yet: no <code>save.edit</code> and no <code>files</code> here.</td>
+<td align="left"></td>
+<td align="left">15 s</td>
+</tr>
+<tr>
+<td align="left"><code>turn0(ctx)</code></td>
+<td align="left">A new game, before the first action. Return <code>{sections: [...], edits: [...]}</code> to change the first save (C6), or nothing.</td>
+<td align="left"></td>
+<td align="left">15 s</td>
+</tr>
+<tr>
+<td align="left"><code>line(ctx, h)</code></td>
+<td align="left">The player sent a typed action and you hold actions (C7). <code>h</code>: <code>{id, text, typed, player}</code>.</td>
+<td align="left"><code>h</code></td>
+<td align="left">answer with <code>line.release</code></td>
+</tr>
+<tr>
+<td align="left"><code>lineGone(ctx, h)</code></td>
+<td align="left">A line you held went out by itself (its time ran out).</td>
+<td align="left"><code>h</code> (with <code>why</code>)</td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><code>checks(ctx, body)</code></td>
+<td align="left">Voyage has read the actions, in the middle of a turn.</td>
+<td align="left">Voyage&#39;s message</td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><code>turnEnd(ctx, body)</code></td>
+<td align="left">A turn has ended. The best place to read and change the save.</td>
+<td align="left">Voyage&#39;s message</td>
+<td align="left">20 s</td>
+</tr>
+<tr>
+<td align="left"><code>state(ctx, save)</code></td>
+<td align="left">The whole save after every turn, if you asked with <code>save.eachTurn(true)</code>. Large: prefer <code>save.read</code> in <code>turnEnd</code>.</td>
+<td align="left">the save</td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><code>panel(ctx, msg)</code></td>
+<td align="left">A button on your side panel card was clicked. <code>msg</code>: <code>{t: &#39;click&#39;, button: &#39;&lt;id&gt;&#39;}</code>. Return a view (C8) to redraw the card.</td>
+<td align="left"><code>msg</code></td>
+<td align="left">8 s</td>
+</tr>
+<tr>
+<td align="left"><code>joinedStart(ctx)</code></td>
+<td align="left">Instead of <code>gameStart</code>, on the page of a player who joined someone else&#39;s game (only with <code>&quot;joined&quot;: true</code>).</td>
+<td align="left"></td>
+<td align="left">15 s</td>
+</tr>
+<tr>
+<td align="left"><code>view(ctx, save)</code></td>
+<td align="left">On a joined player&#39;s page: each view of the game the server sends.</td>
+<td align="left">the view</td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><code>chat(ctx, body)</code></td>
+<td align="left">The party chat changed (host and joined players).</td>
+<td align="left">Voyage&#39;s message</td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><code>stop(ctx, why)</code></td>
+<td align="left">The game is over, or the module was switched off. Your screen places are closed for you.</td>
+<td align="left">a reason</td>
+<td align="left">3 s</td>
+</tr>
+<tr>
+<td align="left"><code>onEvent(ev)</code></td>
+<td align="left">Something happened to one of your places: <code>{slot: &#39;window&#39;, closed: true}</code> when the player closed your window.</td>
+<td align="left"><code>ev</code></td>
+<td align="left"></td>
+</tr>
+</tbody></table>
+</div><p>A moment that takes longer than its time is skipped (the log says <em>no answer to <moment></em>); the game goes on.
+Moments without a time are not waited for: return quickly and do long work on your own.</p>
+<p>The save and the files work from the first turn on, so read and write them in <code>turnEnd</code>, in button clicks, or in
+<code>line</code>, not in <code>gameStart</code>.</p>
+<h2 id="c5-the-tools">C5. The tools</h2>
+<p>Each tool returns a promise. Put the name in the <strong>uses</strong> column on your <code>uses</code> list; tools marked &quot;open&quot; need none.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Tool</th>
+<th align="left">uses</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>save.read(sections?)</code></td>
+<td align="left"><code>save.read</code></td>
+<td align="left">The save, or only the sections you name: <code>save.read([&#39;characters&#39;])</code>. See C6.</td>
+</tr>
+<tr>
+<td align="left"><code>save.status()</code></td>
+<td align="left"><code>save.read</code></td>
+<td align="left">A short status of the game, or <code>null</code> before the save is open.</td>
+</tr>
+<tr>
+<td align="left"><code>save.partyId()</code></td>
+<td align="left"><code>save.read</code></td>
+<td align="left">The party&#39;s id.</td>
+</tr>
+<tr>
+<td align="left"><code>save.eachTurn(on)</code></td>
+<td align="left"><code>save.read</code></td>
+<td align="left">Have the whole save sent to <code>state()</code> after every turn.</td>
+</tr>
+<tr>
+<td align="left"><code>save.edit(sections, edits)</code></td>
+<td align="left"><code>save.edit</code></td>
+<td align="left">Change the save (C6). Answers <code>{ok: true}</code> or <code>{ok: false, error}</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>line.hold(on)</code></td>
+<td align="left"><code>line</code></td>
+<td align="left">Hold the player&#39;s typed actions for your <code>line</code> moment (C7).</td>
+</tr>
+<tr>
+<td align="left"><code>line.release(id, text?)</code></td>
+<td align="left"><code>line</code></td>
+<td align="left">Let a held action go: with your text, or unchanged without it.</td>
+</tr>
+<tr>
+<td align="left"><code>line.keep(id, ms)</code></td>
+<td align="left"><code>line</code></td>
+<td align="left">Ask for more time on a held action (up to 10 minutes).</td>
+</tr>
+<tr>
+<td align="left"><code>undo.guard(on)</code>, <code>undo.done()</code></td>
+<td align="left"><code>line</code></td>
+<td align="left">Make Voyage&#39;s undo wait until you have finished putting your own writes back. For modules that write the save every turn.</td>
+</tr>
+<tr>
+<td align="left"><code>sendLine(text)</code></td>
+<td align="left"><code>sendLine</code></td>
+<td align="left">Send an action as the player, as if typed (up to 2000 characters). It is held like any typed action, so your own <code>line</code> moment sees it too. Players see &quot;Can send actions as you&quot; on the install screen: ask only if you must.</td>
+</tr>
+<tr>
+<td align="left"><code>show(view)</code></td>
+<td align="left"><code>panel</code></td>
+<td align="left">Put your card in the side panel, or redraw it (C8).</td>
+</tr>
+<tr>
+<td align="left"><code>sendChat(text)</code></td>
+<td align="left"><code>chat</code></td>
+<td align="left">Write in the party chat as the player. Do not start a message with <code>[V+]</code>: Voyage+ hides those lines.</td>
+</tr>
+<tr>
+<td align="left"><code>fillAction(text)</code></td>
+<td align="left"><code>action</code></td>
+<td align="left">Put words into the action box without sending them. Answers <code>false</code> while the box is closed (a turn is playing).</td>
+</tr>
+<tr>
+<td align="left"><code>slots.open(&#39;bar&#39;)</code></td>
+<td align="left"><code>slots.bar</code></td>
+<td align="left">A place above the action box (C9). Answers <code>{selector}</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>slots.open(&#39;window&#39;, {title})</code></td>
+<td align="left"><code>slots.window</code></td>
+<td align="left">A window over the game, with a title and a close button. Answers <code>{selector}</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>slots.close(name)</code></td>
+<td align="left">the same</td>
+<td align="left">Take a place away.</td>
+</tr>
+<tr>
+<td align="left"><code>files.read(name)</code>, <code>files.write(name, text)</code>, <code>files.append(name, text)</code>, <code>files.list()</code></td>
+<td align="left"><code>files</code></td>
+<td align="left">Your module&#39;s own text files, kept with this save (C10).</td>
+</tr>
+<tr>
+<td align="left"><code>settings.load()</code>, <code>settings.save(obj)</code></td>
+<td align="left">open</td>
+<td align="left">The player&#39;s own settings for your module, the same in every save (C10).</td>
+</tr>
+<tr>
+<td align="left"><code>me()</code></td>
+<td align="left">open</td>
+<td align="left">The name of this player&#39;s own character, or <code>null</code> while Voyage+ does not know it yet (C11).</td>
+</tr>
+<tr>
+<td align="left"><code>view()</code></td>
+<td align="left">open</td>
+<td align="left">The last view of the game a joined player&#39;s page got (C11).</td>
+</tr>
+<tr>
+<td align="left"><code>log(text)</code></td>
+<td align="left">open</td>
+<td align="left">A line in Voyage+&#39;s log, under your module&#39;s id.</td>
+</tr>
+</tbody></table>
+</div><p>A refused tool rejects with the reason, for example <em>This module did not list save.edit.</em></p>
+<h2 id="c6-reading-and-changing-the-save">C6. Reading and changing the save</h2>
+<p><strong>The shape.</strong> Voyage+ hands every module the save in one shape, whichever way Voyage lays it out: each section holds
+its entries by name.</p>
+<pre><code>characters[&#39;Hugh Tanner&#39;]        the player characters
+npcs[&#39;Kerri Evenwood&#39;]           the NPCs
+parties[&#39;&lt;party id&gt;&#39;].partyState where the party is, who is in the scene, ...
+locations, itemTypes, traits, abilities, ...
+</code></pre>
+<p>Read before you write: <code>await T.save.read([&#39;characters&#39;, &#39;npcs&#39;])</code> and look at what is there. Ask only for the sections
+you need: a whole save can be several megabytes.</p>
+<p><strong>Edits are data.</strong> <code>save.edit(sections, edits)</code> names the sections it changes and a list of edits. Voyage+ applies
+them to a fresh copy of those sections and writes them. All the edits go in, or none do.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Edit</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>{op: &#39;set&#39;, path, value, expect?}</code></td>
+<td align="left">Put a value at the path. With <code>expect</code>, only if what is there now equals it.</td>
+</tr>
+<tr>
+<td align="left"><code>{op: &#39;remove&#39;, path, expect?}</code></td>
+<td align="left">Take a key out of an object, or an item out of a list.</td>
+</tr>
+<tr>
+<td align="left"><code>{op: &#39;push&#39;, path, value}</code></td>
+<td align="left">Add an item at the end of a list.</td>
+</tr>
+<tr>
+<td align="left"><code>{op: &#39;merge&#39;, path, value}</code></td>
+<td align="left">Copy the keys of <code>value</code> into the object at the path. Makes the object if the last key is not there yet.</td>
+</tr>
+</tbody></table>
+</div><p>A path starts with the section&#39;s name. Each step is a key, a list index, or <code>{key: value}</code> for the item of a list
+whose key has that value (<code>{id: &#39;n12&#39;}</code>). At most 500 edits at once.</p>
+<p><strong>A note of your own on a character.</strong> Keep what your module writes in the character&#39;s <code>vp</code> object, under your
+module&#39;s id, so it never clashes with Voyage&#39;s fields or another module&#39;s:</p>
+<pre><code>const me = await T.me();
+await T.save.edit([&#39;characters&#39;], [
+  { op: &#39;merge&#39;, path: [&#39;characters&#39;, me, &#39;vp&#39;], value: {} },                              // makes vp if needed
+  { op: &#39;merge&#39;, path: [&#39;characters&#39;, me, &#39;vp&#39;, &#39;yourname.starter&#39;], value: { dice: 3 } },  // your own key in it
+]);
+</code></pre>
+<p><strong>When to write.</strong> In <code>turnEnd</code>, or when the player clicks one of your buttons. A write that lands in the middle of a
+turn can be refused: try again after the turn. Changing Voyage&#39;s own fields (health, items, places) works the same
+way, and is your module&#39;s responsibility: check them with <code>expect</code> where it matters.</p>
+<p><strong>The first save.</strong> In a new game, <code>turn0</code> can change the save before the first action:
+<code>return { sections: [&#39;characters&#39;], edits: [...] }</code>.</p>
+<h2 id="c7-the-players-typed-action">C7. The player&#39;s typed action</h2>
+<ol>
+<li><code>await T.line.hold(true)</code> (in <code>gameStart</code>).</li>
+<li>Each action the player types (or one your module sends with <code>sendLine</code>) comes to <code>line(ctx, h)</code> before it goes to
+Voyage. <code>h.text</code> is the action, <code>h.id</code> names it.</li>
+<li>Let it go with <code>T.line.release(h.id, newText)</code>, or <code>T.line.release(h.id)</code> to send it unchanged.</li>
+<li>Release quickly. If your module does not release it in time (about 15 seconds), Voyage+ lets it go by itself and
+<code>lineGone(ctx, h)</code> tells you. If you need longer (you ask the player something first), call
+<code>T.line.keep(h.id, ms)</code>.</li>
+</ol>
+<p>You only ever see the actions of the player whose page you run on, never another player&#39;s. When several modules hold
+actions, each gets the action in turn. Keep the player&#39;s words: add to them, do not replace them without the player
+seeing why.</p>
+<h2 id="c8-the-side-panel-card">C8. The side panel card</h2>
+<p><code>T.show(view)</code> puts a card in the Voyage+ side panel. A view is data; Voyage+ draws it:</p>
+<pre><code>{
+  title: &#39;Starter module&#39;,                         // up to 80 characters
+  text: [&#39;One or more lines of text.&#39;],            // up to 20 lines of 400 characters
+  rows: [{ label: &#39;Last roll&#39;, value: 17 }],       // up to 30 rows (label 60, value 200 characters)
+  buttons: [{ id: &#39;roll&#39;, text: &#39;Roll a d20&#39; }],   // up to 12 buttons (id and text 40 characters)
+}
+</code></pre>
+<ul>
+<li>No HTML and no code: everything is shown as text.</li>
+<li>A click on a button calls your <code>panel(ctx, {t: &#39;click&#39;, button: &#39;roll&#39;})</code>. Return a view to redraw the card.</li>
+<li>Call <code>T.show</code> again whenever your numbers change. A panel opened later shows the last view you gave.</li>
+<li>Under your title Voyage+ adds its own line, <em>Author: <author></em>. You cannot change it.</li>
+</ul>
+<h2 id="c9-drawing-on-the-game-screen">C9. Drawing on the game screen</h2>
+<p>Voyage+ hands out places. Draw only inside them, and leave Voyage&#39;s own page alone: Voyage changes its page often,
+and Voyage+ moves its places with it so your module keeps working.</p>
+<pre><code>const at = await T.slots.open(&#39;bar&#39;);            // or T.slots.open(&#39;window&#39;, { title: &#39;My rolls&#39; })
+const root = document.querySelector(at.selector);
+root.textContent = &#39;&#39;;
+root.appendChild(myElement);
+</code></pre>
+<ul>
+<li><strong>bar:</strong> above the action box. Hidden while Voyage plays a turn&#39;s story and while one of Voyage&#39;s windows is open.
+Several modules&#39; bars stand one above the other. Keep it one line high.</li>
+<li><strong>window:</strong> a window over the game, with your title and a close button. When the player closes it, <code>onEvent</code> gets
+<code>{slot: &#39;window&#39;, closed: true}</code>.</li>
+<li><strong>fillAction(text):</strong> words into the action box, never sent by themselves.</li>
+<li><code>T.slots.close(name)</code> takes a place away. When the game ends, Voyage+ closes them for you.</li>
+</ul>
+<p>Build your elements with <code>document.createElement</code> and <code>textContent</code>. Never put text you did not write yourself into
+<code>innerHTML</code>.</p>
+<h2 id="c10-files-and-settings">C10. Files and settings</h2>
+<ul>
+<li><strong>Files</strong> (<code>files</code>): text files of your module&#39;s own, kept with this save in this browser (not on Voyage&#39;s server,
+and not on the player&#39;s other computers). Names: letters, digits, dots, dashes and underscores, up to 80
+characters. <code>files.write</code> replaces a file (up to 2,000,000 characters), <code>files.append</code> adds to it (up to 200,000
+characters a call), <code>files.read</code> answers the text or <code>null</code>, <code>files.list</code> the names. They work from the first turn
+on.</li>
+<li><strong>Settings</strong> (<code>settings.load()</code>, <code>settings.save(obj)</code>): the player&#39;s own choices for your module (a switch, a
+colour), the same in every save, kept in this browser.</li>
+<li><strong>Data files</strong> that come with your package: <code>VP.file(name)</code>. Put the words players see in one, so they are easy to
+change or translate. Text only; pictures and sounds go in as base64 text (C2a).</li>
+</ul>
+<h2 id="c11-games-with-more-than-one-player">C11. Games with more than one player</h2>
+<ul>
+<li>Your module runs on the <strong>host&#39;s</strong> page. It reads and changes the save for everyone, but it holds only the host&#39;s
+own typed actions and draws only on the host&#39;s screen.</li>
+<li><strong>Whose character is it?</strong> <code>await T.me()</code> answers the name of this page&#39;s own character. Voyage+ learns it from the
+player&#39;s first typed action that waits for the others, and remembers it for the save. Until then it answers
+<code>null</code>. If the save holds only one player character, you can take that one. Never take &quot;the first character in
+the save&quot;: in a game with friends it can be someone else&#39;s.</li>
+<li><strong>A part for joined players</strong> (<code>&quot;joined&quot;: true</code> in module.json): on the page of a player who joined someone else&#39;s
+game your module starts with <code>joinedStart</code> instead of <code>gameStart</code>, and gets each view of the game (<code>view</code> moment,
+<code>view()</code> tool) and the party chat. The save cannot be read or changed there. Every player then needs your module:
+tell world makers to give it <code>&quot;everyone&quot;: true</code>. (This part has not been tested in a live game yet.)</li>
+</ul>
+<h2 id="c12-build-and-test">C12. Build and test</h2>
+<ol>
+<li><strong>A test world.</strong> Make a copy of your world, or a small world of your own, and add the <strong>Voyage+ Settings</strong> trait
+that names your module (B1, B2).</li>
+<li><strong>Install</strong> your folder with <strong>Install from a folder</strong> on the options page.</li>
+<li><strong>Play</strong>: start or continue a game in the test world. Your module starts with the game.</li>
+<li><strong>Change and try again:</strong> save your files, <strong>Install from a folder</strong> again (the same id replaces it), then reload
+the Voyage tab (F5). An open tab keeps the old copy until it is reloaded.</li>
+<li><strong>Read what happened:</strong><ul>
+<li>the options page&#39;s <strong>Log</strong> (under Modules from other creators): installs, removals, refused channels;</li>
+<li>Voyage+&#39;s log, where <code>T.log(...)</code> lines and errors in your moments go, with your module&#39;s id (it goes into a
+bug report from the side panel&#39;s <strong>Report a bug</strong>);</li>
+<li>the Voyage tab&#39;s DevTools console (F12) for your own <code>console.log</code> lines.</li>
+</ul>
+</li>
+<li>Before you share it: bump <code>version</code>, zip the folder, and install the .zip once yourself.</li>
+</ol>
+<h2 id="c13-when-something-goes-wrong">C13. When something goes wrong</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">What you see</th>
+<th align="left">What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><em>Its id has to name the author and the module, like &quot;tom.calendar&quot;.</em></td>
+<td align="left">The id breaks the rule in C2 (a capital in the author part, a dash in the module part, no dot).</td>
+</tr>
+<tr>
+<td align="left"><em>module.json lists main.js, and it is not there.</em></td>
+<td align="left">A file on the <code>files</code> list is missing from the folder or .zip.</td>
+</tr>
+<tr>
+<td align="left"><em>&quot;uses&quot; can only name these: ...</em></td>
+<td align="left">A name on <code>uses</code> is not one of the ten in C5.</td>
+</tr>
+<tr>
+<td align="left"><em>It is made for Voyage+ tools version N.</em></td>
+<td align="left"><code>api</code> is not <code>1</code>.</td>
+</tr>
+<tr>
+<td align="left"><em>This module did not list save.edit.</em></td>
+<td align="left">You called a tool whose name is not on <code>uses</code>.</td>
+</tr>
+<tr>
+<td align="left"><em>The save is not open yet: the save and the files work from the first turn on, not in gameStart.</em></td>
+<td align="left">Move the call to <code>turnEnd</code>, a button, or <code>turn0</code>.</td>
+</tr>
+<tr>
+<td align="left"><em>its code did not load: ...</em></td>
+<td align="left">Your entry file threw while it first ran (often a typing mistake). The rest of the message is the error.</td>
+</tr>
+<tr>
+<td align="left"><em>no answer to turnEnd in 20 s</em></td>
+<td align="left">A moment took longer than its time (C4).</td>
+</tr>
+<tr>
+<td align="left"><em>Edit 2 (set): what is there is not what the module expected (the save changed).</em></td>
+<td align="left">An <code>expect</code> did not match: read the save again and decide.</td>
+</tr>
+<tr>
+<td align="left"><em>Edit 1 (merge): no key &quot;vp&quot; (step 3).</em></td>
+<td align="left">A path step is missing. Make it first (C6).</td>
+</tr>
+<tr>
+<td align="left"><em>This world does not use it.</em> (side panel)</td>
+<td align="left">The world&#39;s Voyage+ settings do not name your module&#39;s id.</td>
+</tr>
+<tr>
+<td align="left"><em>Its maker allows it only in their own worlds.</em></td>
+<td align="left">Your <code>worlds</code> lock does not list this world&#39;s id.</td>
+</tr>
+<tr>
+<td align="left"><em>It asks to work in every world, and it is not on Voyage+&#39;s list for that.</em></td>
+<td align="left"><code>&quot;who&quot;: &quot;player&quot;</code> for a version that is not on the checked list.</td>
+</tr>
+<tr>
+<td align="left">Nothing happens in a game</td>
+<td align="left">Is Allow User Scripts on? Is the world&#39;s trait named exactly <code>Voyage+ Settings</code>, with <code>&quot;voyagePlus&quot;: 1</code>? Did you reload the tab after installing?</td>
+</tr>
+</tbody></table>
+</div><h2 id="c14-what-a-module-cannot-do-and-what-it-">C14. What a module cannot do, and what it must not do</h2>
+<p>Voyage+ keeps these out of reach:</p>
+<ul>
+<li>Voyage+&#39;s storage, its engine, its rule packs, its D&amp;D module and its inside tools;</li>
+<li>other modules&#39; tools, files and settings;</li>
+<li>any tool not on your <code>uses</code> list.</li>
+</ul>
+<p>Voyage+ cannot stop a module from reading Voyage&#39;s page, which is why players are told to trust the creator. A module
+that is shared must not:</p>
+<ul>
+<li>read or send anything about the player&#39;s account (sign-in data, tokens, stored settings of the site);</li>
+<li>send the player&#39;s save, story or anything else to another server;</li>
+<li>load or run code from the internet (put everything in the package);</li>
+<li>change Voyage&#39;s page outside the places Voyage+ hands out, or pass itself off as Voyage or Voyage+;</li>
+<li>send actions or chat as the player without the player asking for it.</li>
+</ul>
+<h2 id="c15-every-world-the-voyage-teams-choice">C15. Every world: the Voyage+ team&#39;s choice</h2>
+<p>Modules that run in every world, like Voyage+&#39;s own state editor, are chosen by the Voyage+ team. There is no
+application and no queue: build your module for the worlds that use it.</p>
+<ul>
+<li>A module made for worlds (<code>&quot;who&quot;: &quot;creator&quot;</code>, the default) needs nobody&#39;s approval. It runs in every world whose
+maker names it, and that maker decides.</li>
+<li>If the team chooses a module for every world, it is checked version by version: that version&#39;s fingerprint goes on
+Voyage+&#39;s list in a Voyage+ release, and players see <strong>Checked</strong>. A new version runs only in worlds that
+name it until it is checked too.</li>
+<li><code>&quot;who&quot;: &quot;player&quot;</code> asks for every world. For a module that is not on the list it changes nothing; the options page
+says <em>It asks to work in every world, and it is not on Voyage+&#39;s list for that.</em></li>
+</ul>
+<h2 id="c16-quick-reference">C16. Quick reference</h2>
+<pre><code>module.json   id author.module | title | author | version | api 1 | entry | files [...]
+              who creator|player | uses [...] | worlds [...] | joined | needs | update {from, key, auto}
+uses          save.read  save.edit  line  sendLine  panel  chat  action  files  slots.bar  slots.window
+code          VP.define({moments}) once | VP.tools | VP.file(name) | VP.info
+moments       lobby  gameStart  turn0  line  lineGone  checks  turnEnd  state  panel
+              joinedStart  view  chat  stop  onEvent
+ctx           ctx.config  ctx.env {layout, host, world, joined, late}  ctx.info  + the tools
+save          save.read([sections])  save.edit(sections, [{op, path, value, expect}])  save.status()
+              save.partyId()  save.eachTurn(on)
+line          line.hold(on)  line.release(id, text?)  line.keep(id, ms)  undo.guard(on)  undo.done()
+screen        show(view)  slots.open(&#39;bar&#39;|&#39;window&#39;, {title})  slots.close(name)  fillAction(text)
+other         files.read|write|append|list  settings.load|save  me()  view()  sendLine(text)  sendChat(text)  log(text)
+size          no limit of Voyage+&#39;s own; Chrome&#39;s ceiling 64 MB as JSON; text files only (C2a)
+per call      save.edit 500 edits | files.write 2,000,000 | files.append 200,000 | line.release 4,000
+              sendLine 2,000 | sendChat 2,000 | log 500  (characters)
+world         &quot;Voyage+ Settings&quot; trait: {&quot;voyagePlus&quot;: 1, &quot;modules&quot;: {&quot;author.module&quot;: true | {need, optional,
+              everyone, title, author, update {from, key}, ...your keys}}}
+link          keygen once | update block | make, check | GitHub release marked Latest | Check link | Copy for a
+              world | Get it (C17, C18)
+</code></pre>
+<h2 id="c17-updates-from-your-own-address">C17. Updates from your own address</h2>
+<p>Players can get new versions of your module from an address of your own: a public GitHub repository, or a folder on
+a website. Voyage+ fetches from there and from nowhere else. Your module says where, in module.json. The tool for
+it, <code>module_update.js</code>, is next to this file. It needs Node 16 or newer and nothing else.</p>
+<h3 id="what-players-see">What players see</h3>
+<ul>
+<li>Your module&#39;s line on the options page says &quot;Updates from github.com/you/calendar&quot; and what the last look found.
+Voyage+ looks when the browser starts and every 6 hours.</li>
+<li>A newer version: &quot;Calendar 1.3.0 is out.&quot; on that line, with <strong>Update</strong>, and on a bar on the Voyage page whose
+<strong>Update</strong> opens the options page. One click on the line: Voyage+ waits for a turn in progress, installs the
+version and reloads the player&#39;s open Voyage tabs.</li>
+<li>With <code>&quot;auto&quot;: true</code> in your update block, the install card has a box &quot;Let it update by itself&quot;, not ticked. A
+player who ticks it gets new versions with no click, while no Voyage tab is open. The switch stays on the
+module&#39;s line.</li>
+</ul>
+<h3 id="once-your-key-and-the-update-block">Once: your key and the update block</h3>
+<ol>
+<li><p>Make your signing key in a folder OUTSIDE the module:</p>
+<pre><code>node module_update.js keygen ../calendar_keys
+</code></pre>
+<p>It writes <code>module_key_private.pem</code> and <code>module_key_public.txt</code>. Keep the private file to yourself and keep a copy
+of it. It never goes into the module, the zip, a repository or a chat.</p>
+</li>
+<li><p>Add the block to module.json:</p>
+<pre><code>&quot;update&quot;: {
+  &quot;from&quot;: &quot;github:you/calendar&quot;,
+  &quot;key&quot;: &quot;&lt;the one line of module_key_public.txt&gt;&quot;,
+  &quot;auto&quot;: true
+}
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Key</th>
+<th align="left">Needed</th>
+<th align="left">Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>from</code></td>
+<td align="left">yes</td>
+<td align="left"><code>github:owner/repository</code>: the latest release of that public repository. Or the https address of a folder, ending in <code>/</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>key</code></td>
+<td align="left">yes</td>
+<td align="left">Your public key. A player&#39;s copy takes an update only if its list is signed with the matching private key.</td>
+</tr>
+<tr>
+<td align="left"><code>auto</code></td>
+<td align="left">no</td>
+<td align="left"><code>true</code>: the player is asked, when adding the module, whether it may update by itself.</td>
+</tr>
+</tbody></table>
+</div></li>
+<li><p>Hand this version out the usual way, as a .zip or a folder. Updates reach the players who installed a version
+that has the block.</p>
+</li>
+<li><p>From the first release you publish (the three files of &quot;Each new version&quot;, below), players can also install the
+module from a link: they paste your repository&#39;s address (<code>github.com/you/calendar</code>) on their options page. Say
+the address on your module&#39;s page. Voyage+ installs from a link only what your address holds, signed with the key
+the module carries, and only a module that names this same address in its update block.</p>
+</li>
+<li><p>World makers put your update block into their world&#39;s entry for your module with one click: <strong>Copy for a
+world</strong> on your module&#39;s line on their options page (B2). A player who lacks your module then gets a <strong>Get it</strong>
+button, and Voyage+ takes that first install only if it is signed with your key. Only a
+<code>github:owner/repository</code> address works there, not a folder on a website.</p>
+</li>
+</ol>
+<p>With an update block, <code>version</code> has to be numbers with dots, four at most (<code>1.2.0</code>, <code>2.0.0.1</code>).</p>
+<h3 id="each-new-version">Each new version</h3>
+<ol>
+<li><p>Raise <code>version</code> in module.json.</p>
+</li>
+<li><p>Make the release into a new, empty folder:</p>
+<pre><code>node module_update.js make calendar ../calendar_release_1.3.0 --key ../calendar_keys/module_key_private.pem --notes &quot;Moon phases&quot;
+</code></pre>
+<p>It writes three files: <code>you.calendar-1.3.0.zip</code> (module.json and the files it lists, nothing else),
+<code>module-update.json</code> (the id, the version, the zip&#39;s name, size and sha256) and <code>module-update.json.sig</code>.</p>
+</li>
+<li><p>Check it the way Voyage+ will:</p>
+<pre><code>node module_update.js check ../calendar_release_1.3.0 --key ../calendar_keys/module_key_public.txt
+</code></pre>
+</li>
+<li><p>Publish the three files where <code>from</code> points.</p>
+<ul>
+<li>GitHub: a new release of the repository with the three files attached. Voyage+ reads the release GitHub marks
+&quot;Latest&quot;. A draft or a pre-release does not count.</li>
+<li>An https folder: the three files in that folder, under these names. The files have to be at that address
+itself. Voyage+ follows no redirect there, not even to another page of the same site.</li>
+</ul>
+</li>
+</ol>
+<h3 id="what-voyage-checks-before-it-takes-an-up">What Voyage+ checks before it takes an update</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Check</th>
+<th align="left">If it fails</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">The list is signed with the key of the installed module</td>
+<td align="left">&quot;The update is not signed by this module&#39;s creator.&quot; Nothing changes.</td>
+</tr>
+<tr>
+<td align="left">The list is for this module&#39;s id, and its version is higher</td>
+<td align="left">Nothing is offered.</td>
+</tr>
+<tr>
+<td align="left">The zip has the size and the sha256 the list gives</td>
+<td align="left">&quot;The download does not match the update list.&quot; Nothing changes.</td>
+</tr>
+<tr>
+<td align="left">The module inside passes everything an install by hand checks</td>
+<td align="left">Refused with the words of an install.</td>
+</tr>
+<tr>
+<td align="left">The module inside has the same <code>from</code> and <code>key</code> as the installed one</td>
+<td align="left">Refused: such a version is installed by hand.</td>
+</tr>
+<tr>
+<td align="left">The new version uses more: new names in <code>uses</code>, or <code>&quot;who&quot;: &quot;player&quot;</code></td>
+<td align="left">The player is asked first, also when the module updates by itself.</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li>Your address and your key are fixed by the version a player installed by hand. To move the repository or change
+the key, hand out a version by hand. The install card then tells the player that its updates come from another
+place than before.</li>
+<li>A site other than GitHub: the browser asks the player once whether Voyage+ may reach it.</li>
+<li>A new version has a new fingerprint. A module on the checked list loses its badge until that version is checked
+(C15).</li>
+</ul>
+<h3 id="when-something-goes-wrong">When something goes wrong</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Players are not offered the update</td>
+<td align="left">The version is not higher than theirs. The three files are not in the latest release (a draft, a pre-release). A typing error in <code>from</code>.</td>
+</tr>
+<tr>
+<td align="left">&quot;The update is not signed by this module&#39;s creator.&quot;</td>
+<td align="left">The release was signed with another key, or a file was changed after <code>make</code>. Make the release again.</td>
+</tr>
+<tr>
+<td align="left">&quot;This version changes where its updates come from, or its key.&quot;</td>
+<td align="left">You changed <code>from</code> or <code>key</code>. Players get that version by hand only.</td>
+</tr>
+<tr>
+<td align="left">&quot;The update address sends Voyage+ on to another address.&quot;</td>
+<td align="left">Your site redirects, for example to <code>www.</code> or to a file store. Put the three files where the address in <code>from</code> answers itself.</td>
+</tr>
+<tr>
+<td align="left">&quot;Voyage+ may not reach that address yet.&quot;</td>
+<td align="left">The player has not allowed your site in the browser. The module&#39;s line has <strong>Allow</strong>.</td>
+</tr>
+<tr>
+<td align="left">The private key is lost</td>
+<td align="left">No update can reach your players. Hand out a version with a new key by hand.</td>
+</tr>
+</tbody></table>
+</div><h3 id="if-an-ai-agent-builds-your-module">If an AI agent builds your module</h3>
+<ul>
+<li>It must never read out, copy or commit the private key. Keep the key folder outside the folders it works in, or
+run <code>make</code> yourself.</li>
+<li>A release is the three files of one <code>make</code>. Never replace one of them alone.</li>
+<li>After <code>make</code>, run <code>check</code>, and stop if it fails.</li>
+</ul>
+<h2 id="c18-install-from-a-link-the-setup-step-b">C18. Install from a link: the setup, step by step</h2>
+<p>This chapter puts the pieces of A3, B2 and C17 in order: what you do once, so that players can install your module by
+pasting one address, and so that a world can offer it with a <strong>Get it</strong> button. It needs Voyage+ 1.1 or newer on the
+player&#39;s side. Install by hand (a folder or a .zip) keeps working for everyone.</p>
+<h3 id="what-you-need">What you need</h3>
+<ul>
+<li>Your module, with an id that names you and the module, like <code>you.calendar</code> (C2).</li>
+<li>A public repository on GitHub for it, like <code>github.com/you/calendar</code>. One repository per module.</li>
+<li>Node 16 or newer, and <code>module_update.js</code> from the folder next to this guide.</li>
+</ul>
+<h3 id="for-a-module-maker-once">For a module maker: once</h3>
+<ol>
+<li><p><strong>Make your signing key</strong>, in a folder outside the module:</p>
+<pre><code>node module_update.js keygen ../calendar_keys
+</code></pre>
+<p>Keep <code>module_key_private.pem</code> to yourself, with a copy somewhere safe. It never goes into the module, a zip, the
+repository or a chat. If you lose it, players have to install a new version by hand.</p>
+</li>
+<li><p><strong>Add the update block</strong> to module.json. <code>from</code> is your repository, <code>key</code> is the one line of
+<code>module_key_public.txt</code>:</p>
+<pre><code>&quot;update&quot;: {
+  &quot;from&quot;: &quot;github:you/calendar&quot;,
+  &quot;key&quot;: &quot;&lt;the one line of module_key_public.txt&gt;&quot;
+}
+</code></pre>
+<p>Add <code>&quot;auto&quot;: true</code> if players may let it update by itself. <code>version</code> has to be numbers with dots, four at most
+(<code>1.0.0</code>).</p>
+</li>
+<li><p><strong>Check the module</strong> on your own Voyage+: install it from its folder (A3) and play a turn in a world that uses it.</p>
+</li>
+</ol>
+<h3 id="for-a-module-maker-each-version-you-publ">For a module maker: each version you publish</h3>
+<ol>
+<li><p>Raise <code>version</code> in module.json (the first one can stay <code>1.0.0</code>).</p>
+</li>
+<li><p><strong>Make the release files</strong> into a new, empty folder, then <strong>check</strong> them:</p>
+<pre><code>node module_update.js make calendar ../calendar_release_1.0.0 --key ../calendar_keys/module_key_private.pem --notes &quot;First version&quot;
+node module_update.js check ../calendar_release_1.0.0 --key ../calendar_keys/module_key_public.txt
+</code></pre>
+<p>The folder now holds three files: <code>you.calendar-1.0.0.zip</code>, <code>module-update.json</code> and <code>module-update.json.sig</code>.</p>
+</li>
+<li><p><strong>Publish them on GitHub.</strong> On your repository&#39;s page: <strong>Releases</strong>, <strong>Draft a new release</strong>, a new tag such as
+<code>v1.0.0</code>, attach the three files, and <strong>Publish release</strong>. Leave &quot;Set as a pre-release&quot; unticked: Voyage+ reads
+only the release GitHub marks <strong>Latest</strong>, never a draft or a pre-release. Or, with GitHub&#39;s own command line
+tool, in the release folder:</p>
+<pre><code>gh release create v1.0.0 you.calendar-1.0.0.zip module-update.json module-update.json.sig --repo you/calendar --notes &quot;First version&quot;
+</code></pre>
+</li>
+<li><p><strong>Try the link as a player would.</strong> In a browser profile that has Voyage+ 1.1 and not your module, open the
+options page, paste <code>github.com/you/calendar</code> into the box under <strong>Modules from other creators</strong> and click
+<strong>Check link</strong>. The card has to name your module, your name and the version you just published. Click
+<strong>Install</strong>, and play a turn in your test world (C12).</p>
+</li>
+<li><p><strong>Give players the address.</strong> Any page of the repository works too, with or without <code>https://</code>. Say on your
+module&#39;s page that it is installed with <strong>Check link</strong> in Voyage+&#39;s options.</p>
+</li>
+</ol>
+<p>Players who installed a version with the update block also get each new version from the same releases (C17).</p>
+<h3 id="for-a-world-maker-offer-the-module-with-">For a world maker: offer the module with Get it</h3>
+<ol>
+<li>Install the module yourself, from its link or a .zip.</li>
+<li>On your options page, find the module&#39;s line and click <strong>Copy for a world</strong>. It copies the module&#39;s whole entry
+for your settings: the id, the version you have as <code>need</code>, the title, the author and the update block. Type
+nothing of it by hand. If your world also works with an older version, lower <code>need</code> yourself.</li>
+<li>Paste it under <code>&quot;modules&quot;</code> in your world&#39;s <strong>Voyage+ Settings</strong> trait (B1, B2), and save the world.</li>
+<li>A player without the module now sees the notice with the address and a <strong>Get it</strong> button. <strong>Get it</strong> opens the
+options page with the card showing; nothing is installed until the player clicks <strong>Install</strong>.</li>
+<li>Check it in the game: with your world open, the module&#39;s line in the side panel&#39;s list of modules says <em>A
+player who lacks it gets it from github.com/you/calendar.</em> when the entry matches your copy (B3). For the whole
+way, use a second browser profile that has Voyage+ and not the module.</li>
+</ol>
+<p>Only a GitHub repository works for <strong>Get it</strong>. A module whose updates come from a folder on a website can still be
+installed from its link on the options page, but a world cannot offer it with <strong>Get it</strong>.</p>
+<h3 id="when-the-link-does-not-work">When the link does not work</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">What Voyage+ says</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">That is not an address Voyage+ can use.</td>
+<td align="left">Paste the repository&#39;s address, like <code>github.com/you/calendar</code>.</td>
+</tr>
+<tr>
+<td align="left">The latest release at github.com/you/calendar has no Voyage+ module in it.</td>
+<td align="left">No release is published yet, or it is a draft or a pre-release, or the three files are not attached to it, or the repository is not public.</td>
+</tr>
+<tr>
+<td align="left">The module at this address does not say where its updates come from, so it cannot be installed from a link.</td>
+<td align="left">Add the update block (once, step 2), make the release again and publish it.</td>
+</tr>
+<tr>
+<td align="left">This module gets its updates from ..., not from the address you gave.</td>
+<td align="left">The module&#39;s <code>from</code> names another repository. Publish the release where <code>from</code> points, or correct <code>from</code> and make the release again.</td>
+</tr>
+<tr>
+<td align="left">The download at github.com/you/calendar is not signed with the key it carries.</td>
+<td align="left">The release was signed with another key than the one in module.json, or a file changed after <code>make</code>. Make the release again with the matching private key.</td>
+</tr>
+<tr>
+<td align="left">The update address sends Voyage+ on to another address.</td>
+<td align="left">The address forwards somewhere else: a renamed or moved repository, or a site that redirects. Use the address that answers itself.</td>
+</tr>
+<tr>
+<td align="left">This module carries another key than the world names.</td>
+<td align="left">The world&#39;s entry holds another key than the module. Copy the entry again with <strong>Copy for a world</strong>.</td>
+</tr>
+<tr>
+<td align="left">A world can name a GitHub repository only.</td>
+<td align="left">The module&#39;s update block names a folder on a website. <strong>Get it</strong> needs a <code>github:owner/repository</code> address; players can still install from the link on the options page.</td>
+</tr>
+</tbody></table>
+</div><p>If the link works and players are not offered a newer version later, C17&#39;s &quot;When something goes wrong&quot; has the causes.</p>
+<hr>
+<h1 id="part-d-the-starter-module">Part D. The starter module</h1>
+<p><code>starter\yourname.starter\</code> (and <code>starter\yourname.starter.zip</code>) is a small, working module built only on the tools
+above. It was tested in a live game on December 6 2026. Copy it, rename it, and build from there.
+It has no update block: the key has to be your own. C17 says how to add one, and C18 goes through it step by step.</p>
+<p>What it does:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Feature</th>
+<th align="left">Tools</th>
+<th align="left">Where in main.js</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>[d20]</code>, <code>[2d6+1]</code> in a typed action is rolled when it is sent: &quot;I swing [d20+3]&quot; goes out as &quot;I swing [d20+3 = 17]&quot;</td>
+<td align="left"><code>line</code></td>
+<td align="left"><code>line()</code>, <code>rollAll()</code></td>
+</tr>
+<tr>
+<td align="left">A side panel card: turns, last roll, dice rolled; buttons to roll, fill the action box, open a window, hide the bar</td>
+<td align="left"><code>panel</code>, <code>action</code></td>
+<td align="left"><code>card()</code>, <code>panel()</code></td>
+</tr>
+<tr>
+<td align="left">A bar above the action box with the last roll and a button</td>
+<td align="left"><code>slots.bar</code>, <code>action</code></td>
+<td align="left"><code>drawBar()</code></td>
+</tr>
+<tr>
+<td align="left">A window listing this session&#39;s rolls</td>
+<td align="left"><code>slots.window</code></td>
+<td align="left"><code>openWindow()</code></td>
+</tr>
+<tr>
+<td align="left">A note on the player&#39;s own character after each turn (<code>vp[&#39;yourname.starter&#39;]</code>)</td>
+<td align="left"><code>save.read</code>, <code>save.edit</code></td>
+<td align="left"><code>noteInSave()</code></td>
+</tr>
+<tr>
+<td align="left">A turn count kept in a file with the save</td>
+<td align="left"><code>files</code></td>
+<td align="left"><code>countTurn()</code></td>
+</tr>
+<tr>
+<td align="left">The player&#39;s choice to hide the bar, kept for every save</td>
+<td align="left">(open)</td>
+<td align="left"><code>panel()</code>, <code>gameStart()</code></td>
+</tr>
+<tr>
+<td align="left">The world can change the die: <code>&quot;yourname.starter&quot;: {&quot;die&quot;: &quot;d12&quot;}</code></td>
+<td align="left"></td>
+<td align="left"><code>gameStart()</code></td>
+</tr>
+</tbody></table>
+</div><p>To make it yours:</p>
+<ol>
+<li>Rename the folder and set <code>id</code>, <code>title</code>, <code>author</code> and <code>about</code> in module.json. Change the module&#39;s own key in
+<code>noteInSave()</code> to your id.</li>
+<li>Take out the features you do not need, and their names from <code>uses</code>.</li>
+<li>Add the Voyage+ Settings trait to a test world (B2) with your id, install the folder, and play a turn.</li>
+</ol>
+</article></div>
+</main>
+<footer><div class="wrap small muted"><p>Voyage+ is unofficial. It is not made by or affiliated with Voyage or Latitude. Being listed here doesn't mean we checked a module's code.</p><nav aria-label="Elsewhere"><a href="https://discord.com/channels/903327676884979802/1578167373389766787">Discord</a><a href="https://github.com/sephii123-jpg/voyage-plus">GitHub</a><a href="../../new/">Make your page</a></nav></div></footer>
+
+</body>
+</html>

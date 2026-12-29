@@ -1,0 +1,13 @@
+{
+  "address": "https://voyageplus-hub.github.io/",
+  "discord": "https://discord.com/channels/903327676884979802/1578167373389766787",
+  "github": "https://github.com/sephii123-jpg/voyage-plus",
+  "download": "https://github.com/sephii123-jpg/voyage-plus/releases/latest/download/voyage_plus_chrome.zip",
+  "top": { "creator": "sephii", "world": "Dungeons And Dragons", "picture": "top.webp" },
+  "guides": [
+    { "file": "playing.md", "title": "Playing with Voyage+", "line": "Friends, modules, updates, and what to do when something doesn't start.", "group": "Playing" },
+    { "file": "modules.md", "title": "Modules, the full guide", "line": "Part B is for world makers: how your world names the modules it uses.", "group": "Making a world", "hash": "part-b-for-world-makers", "label": "Use a module in your world" },
+    { "file": "ai-agents.md", "title": "Build a module with an AI agent", "line": "Copy the whole guide into your agent and tell it what you want. It holds everything needed for a working module.", "group": "Making a module", "copy": true },
+    { "file": "updates.md", "title": "Send updates to your players", "line": "Set it up once, then three files for each new version.", "group": "Making a module" }
+  ]
+}
