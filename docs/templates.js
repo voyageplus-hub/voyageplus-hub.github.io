@@ -6,6 +6,9 @@
   T.COLOURS = ['wine', 'navy', 'forest', 'plum', 'rust', 'teal'];
   T.TAKEN = ['get', 'new', 'guides', 'pictures', 'art', 'fonts', 'hub', 'index', '404'];
   T.PICTURES = 6;   // for one world, its main one included
+  T.LIMITS = { name: 40, about: 200, where: 80, title: 60, text: 300, module: 40, does: 200, caption: 60 };   // characters
+  // what is odd about a picture's size, in words. The hub shows pictures at 16:9
+  T.fit = (w, h) => { const r = w / h, n = []; if (r > 1.86) n.push('It is wider than 16:9, so its left and right edges are cut off'); if (r < 1.69) n.push('It is taller than 16:9, so its top and bottom are cut off'); if (w < 1200) n.push('It is small and will look soft. Use one that is at least 1200 pixels wide'); return n; };
   // big: a click opens the picture in full, for game screens with small words on them
   T.figure = (src, name, big) => `<figure>${big ? `<a href="${esc(src)}" target="_blank" rel="noopener" aria-label="${esc((name || 'Picture') + ', full size')}">` : ''}<img src="${esc(src)}" alt="" loading="lazy">${big ? '</a>' : ''}${name ? `<figcaption>${esc(name)}</figcaption>` : ''}</figure>`;
   // "My castle (2).PNG" and Discord's "My_castle_2.png" are the same file
@@ -34,12 +37,15 @@ ${mods.length ? `<section class="mods"><h2>${mods.length > 1 ? 'Modules' : 'Modu
   // what is wrong with an entry, in words for the person who filled it in. taken(page) -> true when the page exists
   T.lacks = (d, taken) => {
     const n = [], s = T.slug(d.name || '');
+    const long = (v, k, what) => { const x = String(v || '').trim().length; if (x > T.LIMITS[k]) n.push(`${what}: it has ${x} characters, ${T.LIMITS[k]} at most`); };
+    long(d.name, 'name', 'Your name'); long(d.about, 'about', 'About you'); long(d.where, 'where', 'Where players can reach you');
     if (!s) n.push('Your name'); else if (T.TAKEN.includes(s) || taken(s)) n.push('Another name: that page is taken');
     const many = d.worlds.length > 1;
     d.worlds.forEach((w, i) => { const t = (w.title || '').trim(), a = t ? `"${t}"` : many ? 'World ' + (i + 1) : 'Your world';
-      if (!t) n.push(a + ': its title'); if (!T.worldLink(w.link || '')) n.push(a + ': its link, like https://voyage.io/world/...'); if (!(w.text || '').trim()) n.push(a + ": what it's about"); if ((w.talk || '').trim() && !T.talk(w.talk)) n.push(a + ': its Discord topic, like https://discord.com/channels/... or nothing'); });
+      if (!t) n.push(a + ': its title'); if (!T.worldLink(w.link || '')) n.push(a + ': its link, like https://voyage.io/world/...'); if (!(w.text || '').trim()) n.push(a + ": what it's about"); if ((w.talk || '').trim() && !T.talk(w.talk)) n.push(a + ': its Discord topic, like https://discord.com/channels/... or nothing');
+      long(w.title, 'title', a + ', the title'); long(w.text, 'text', a + ", what it's about"); for (const p of w.pictures || []) if (p && p.caption) long(p.caption, 'caption', a + ', a caption'); });
     d.modules.forEach((m, i) => { const t = (m.title || '').trim(), a = t ? `"${t}"` : 'Module ' + (i + 1);
-      if (!t) n.push(a + ': its name'); if (!T.repo(m.from || '')) n.push(a + ': its address, like github.com/tom/calendar'); if (!(m.text || '').trim()) n.push(a + ': what it does'); });
+      if (!t) n.push(a + ': its name'); if (!T.repo(m.from || '')) n.push(a + ': its address, like github.com/tom/calendar'); if (!(m.text || '').trim()) n.push(a + ': what it does'); long(m.title, 'module', a + ', the name'); long(m.text, 'does', a + ', what it does'); });
     if (!d.worlds.length && !d.modules.length) n.push('A world or a module');
     return n;
   };

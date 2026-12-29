@@ -8,15 +8,14 @@ Double-click `look.bat`. It builds the site and opens it at http://localhost:875
 
 ## Add a creator
 
-1. The creator fills in **Make your page** on the hub and sends the text on Discord, with up to six pictures for each world.
-2. Save the text as a file, for example `kaleido.txt`, and the pictures next to it.
-3. Run `node hub.js add kaleido.txt picture1.jpg picture2.jpg`. The text names the pictures and says which one goes on top, so their order here doesn't matter. Keep the file names as Discord gave them.
+1. The creator fills in **Make your page** on the hub, or has an AI agent do it with the checklist (`guides\your-page.md`). The form saves one zip, with `page.json` and the pictures in it. They post it on Discord.
+2. Download the zip and run `node hub.js add tom-hub.zip`.
 
-The tool checks the text. It downloads each module's latest release from GitHub and checks its signature the way Voyage+ does. It takes the module's id, version and key from there. If something is wrong it says what, and adds nothing.
+The tool checks the text. It downloads each module's latest release from GitHub and checks its signature the way Voyage+ does. It takes the module's id, version and key from there. It names every picture that is small or not 16:9. If something is wrong it says what, and adds nothing.
+
+Text and pictures sent one by one work too: `node hub.js add tom.txt picture1.jpg picture2.jpg`. The text names the pictures and says which one goes on top, so their order here doesn't matter. Keep the file names as Discord gave them.
 
 **Published worlds only.** The tool turns down a private world. It can't tell an unlisted draft from a published world, so open the link in a private window before the page goes online. A draft says "Couldn't load this content".
-
-A world can have its topic on Discord (`talk` in its entry). To give the pictures under a world a caption, add a `name` to each one in the creator's file and build again.
 
 To change a page that is already there, run the same command with `--replace` at the end. To take a creator off, delete their file in `creators` and build again.
 
