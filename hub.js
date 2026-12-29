@@ -41,7 +41,7 @@ function shell(body, o) {
 <main id="main">
 ${body}
 </main>
-<footer><div class="wrap"><p>Voyage+ is unofficial. It is not made by or affiliated with Voyage or Latitude. Being listed here doesn't mean we checked a module's code.</p><nav aria-label="Elsewhere"><a href="${esc(site.discord)}">Discord</a><a href="${esc(site.github)}">GitHub</a><a href="${r}new/">Make your page</a></nav></div></footer>
+<footer><div class="wrap"><p>Voyage+ is unofficial. It is not made by or affiliated with Voyage or Latitude. Worlds based on existing games are unofficial fan work. Being listed here doesn't mean we checked a module's code.</p><nav aria-label="Elsewhere"><a href="${esc(site.discord)}">Discord</a><a href="${esc(site.github)}">GitHub</a><a href="${r}new/">Make your page</a></nav></div></footer>
 ${o.script ? `<script src="${r}templates.js"></script><script src="${r}app.js"></script>` : ''}${/ data-mods=| id="has"/.test(body) ? `<script src="${r}vplus.js"></script>` : ''}
 </body>
 </html>
@@ -53,7 +53,7 @@ const HEADERS = { crowd: { over: load => `<img class="flies" src="art/couatl.web
   under: load => `<picture class="crowd"><source media="(max-width:700px)" srcset="art/crowd-small.webp" width="907" height="538"><img src="art/crowd.webp" alt="" width="2016" height="571" ${load}></picture>` } };
 // the head of a page: its title on the sky, and one of the figures in src\art
 const band = (r, h1, p, who, more) => `<div class="band"><div class="wrap"><div class="t"><h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}${more || ''}</div><img src="${r}art/one-${who}.webp" alt=""></div></div>`;
-const more = (w, root) => (w.more || []).map(m => T.figure(root + 'pictures/' + m.picture, m.name));
+const more = (w, root) => (w.more || []).map(m => T.figure(root + 'pictures/' + m.picture, m.name, true));
 const picture = (w, root) => w.picture ? `<img class="pic" src="${root}pictures/${esc(w.picture)}" alt="" loading="lazy">` : '<div class="pic nopic">No picture yet</div>';
 const count = (n, w) => n ? `${n} ${w}${n > 1 ? 's' : ''}` : '';
 
@@ -162,7 +162,7 @@ async function add(args) {
   if (d.voyagePlusHub !== 1 || !Array.isArray(d.worlds) || !Array.isArray(d.modules)) fail("This is not a text from the hub's form.");
   const s = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n), all = creators(), there = all.find(c => c.page === T.slug(s(d.name, 40)));
   const c = { voyagePlusHub: 1, page: T.slug(s(d.name, 40)), name: s(d.name, 40), about: s(d.about, 200), where: s(d.where, 80), colour: T.COLOURS.includes(d.colour) ? d.colour : 'navy',
-    worlds: d.worlds.slice(0, 12).map(w => ({ title: s(w.title, 60), link: s(w.link, 200), text: s(w.text, 300), uses: Array.isArray(w.uses) ? w.uses.slice(0, 20).map(u => s(u, 80)) : [] })), modules: d.modules.slice(0, 12).map(m => ({ title: s(m.title, 40), from: s(m.from, 160), text: s(m.text, 200) })) };
+    worlds: d.worlds.slice(0, 12).map(w => ({ title: s(w.title, 60), link: s(w.link, 200), text: s(w.text, 300), ...(s(w.talk, 160) ? { talk: s(w.talk, 160) } : {}), uses: Array.isArray(w.uses) ? w.uses.slice(0, 20).map(u => s(u, 80)) : [] })), modules: d.modules.slice(0, 12).map(m => ({ title: s(m.title, 40), from: s(m.from, 160), text: s(m.text, 200) })) };
   const n = T.lacks(c, p => !!there && !replace && p === there.page); if (n.length) fail(there && !replace ? `There is a page for ${c.name} already. To change it, add --replace.` : 'Not added. Still needed: ' + n.join('; '));
   for (const w of c.worlds) { const r = await seen(w); if (r === 'no') fail(`"${w.title}" is not published: ${w.link} opens for nobody else. Ask the creator to publish it on Voyage first.`); if (r !== 'yes') console.log(`  Could not look at "${w.title}": ${r}.`); }
   for (const m of c.modules) { console.log(`Reading ${m.title} from ${m.from} ...`); const r = await release(m.from).catch(e => fail(`"${m.title}": ${e.message}`)); Object.assign(m, { from: r.from, id: r.id, version: r.version, author: r.author, key: r.key, can: r.uses }); console.log(`  ${r.name} ${r.version} by ${r.author}, id ${r.id}, signed. It uses: ${r.uses.join(', ') || 'nothing'}.`); }

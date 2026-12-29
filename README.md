@@ -16,6 +16,8 @@ The tool checks the text. It downloads each module's latest release from GitHub 
 
 **Published worlds only.** The tool turns down a private world. It can't tell an unlisted draft from a published world, so open the link in a private window before the page goes online. A draft says "Couldn't load this content".
 
+A world can have its topic on Discord (`talk` in its entry). To give the pictures under a world a caption, add a `name` to each one in the creator's file and build again.
+
 To change a page that is already there, run the same command with `--replace` at the end. To take a creator off, delete their file in `creators` and build again.
 
 ## The top of the front page

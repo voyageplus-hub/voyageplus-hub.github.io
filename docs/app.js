@@ -30,7 +30,7 @@
   // ---- the creators' form. D is the draft; the preview is drawn by the same code as a real creator's page
   if ($('form')) {
     const KEY = 'vplus-hub-draft';
-    const world = () => ({ title: '', link: '', text: '', uses: [] }), mod = () => ({ title: '', from: '', text: '' });
+    const world = () => ({ title: '', link: '', text: '', talk: '', uses: [] }), mod = () => ({ title: '', from: '', text: '' });
     const blank = () => ({ name: '', about: '', where: '', colour: 'navy', ok: false, worlds: [world()], modules: [] });
     let D = blank(), hub = { pages: [], modules: [] }; const pics = new Map();   // world -> the pictures chosen for it, [{ name, url }]
     try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.worlds) && Array.isArray(o.modules)) D = Object.assign(blank(), o); } catch (e) {}
@@ -39,7 +39,7 @@
     const filled = w => w.title.trim() || w.link.trim() || w.text.trim();
     // an untouched world row does not count when the creator only has modules
     const entry = () => ({ voyagePlusHub: 1, page: P.slug(D.name), name: D.name.trim(), about: D.about.trim(), where: D.where.trim(), colour: D.colour,
-      worlds: D.worlds.filter(w => filled(w) || (!D.modules.length && D.worlds.length === 1)).map(w => ({ title: w.title.trim(), link: w.link.trim(), text: w.text.trim(), uses: w.uses.map(u => u.startsWith('own:') ? u.slice(4) : u), pictures: (pics.get(w) || []).map(p => p.name) })),
+      worlds: D.worlds.filter(w => filled(w) || (!D.modules.length && D.worlds.length === 1)).map(w => ({ title: w.title.trim(), link: w.link.trim(), text: w.text.trim(), ...((w.talk || '').trim() ? { talk: w.talk.trim() } : {}), uses: w.uses.map(u => u.startsWith('own:') ? u.slice(4) : u), pictures: (pics.get(w) || []).map(p => p.name) })),
       modules: D.modules.map(m => ({ title: m.title.trim(), from: P.repo(m.from) ? 'github:' + P.repo(m.from) : m.from.trim(), text: m.text.trim() })) });
     const field = (l, i, k, label, max, more) => `<label class="f"><span>${label}</span>${k === 'text' ? `<textarea id="${l}${i}-${k}" data-l="${l}" data-i="${i}" data-k="${k}" maxlength="${max}">${esc(D[l][i][k])}</textarea>` : `<input id="${l}${i}-${k}" data-l="${l}" data-i="${i}" data-k="${k}" maxlength="${max}" value="${esc(D[l][i][k])}" ${more || ''}>`}`;
     function rows() {
@@ -48,6 +48,7 @@
       $('worldrows').innerHTML = D.worlds.map((w, i) => `<div class="item">${D.worlds.length > 1 ? `<div class="t"><b>World ${i + 1}</b><button type="button" class="link" data-less="worlds" data-i="${i}">Remove</button></div>` : ''}
 ${field('worlds', i, 'title', 'Title', 60)}</label>${field('worlds', i, 'link', 'Link to its page on Voyage', 200, 'inputmode="url" placeholder="https://voyage.io/world/..."')}</label>
 ${field('worlds', i, 'text', "What it's about", 300)}<small>Up to 300 characters. Say what Voyage+ adds to it, too.</small></label>
+${field('worlds', i, 'talk', 'Its topic on Discord, if it has one', 160, 'inputmode="url" placeholder="https://discord.com/channels/..."')}<small>Players find it on your page. Right-click the topic on Discord, then Copy Link.</small></label>
 <div class="f"><label for="worlds${i}-pic"><b>Pictures</b></label><input type="file" id="worlds${i}-pic" data-pic="${i}" accept="image/png,image/jpeg,image/webp" multiple><small>Up to ${P.PICTURES}, chosen together. Wide ones, at least 1200 pixels across. You see them here only: attach them on Discord yourself.</small><div class="row" data-picks="${i}"></div></div>
 <div class="f" ${usable().length ? '' : 'hidden'} data-usebox><b>Modules it uses</b><div class="ticks" data-uses="${i}"></div></div></div>`).join('');
       $('nomods').hidden = D.modules.length > 0; $('addmod').textContent = D.modules.length ? 'Add another module' : 'Add a module';

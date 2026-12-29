@@ -1,0 +1,108 @@
+{
+ "voyagePlusHub": 1,
+ "page": "kaleidoarc",
+ "name": "KaleidoARC",
+ "about": "I write worlds for Voyage, from World of Darkness chronicles to anime life sims, and make Voyage+ modules for some of them.",
+ "where": "",
+ "colour": "wine",
+ "worlds": [
+  {
+   "title": "By Night: Vampire (Voyage+ Edition)",
+   "link": "https://voyage.io/world/hnLu9QMM5dgn/by-night-vampire-voyage-edition",
+   "text": "A personal horror chronicle on Vampire: The Masquerade V20 rules. Play one of the Kindred or one of the living in Boston, New Orleans, New York, Chicago and London. Voyage+ adds real V20 dice, blood, Willpower and wounds kept for you, frenzy, Disciplines, a V20 creator and multiplayer. Mature.",
+   "talk": "https://discord.com/channels/903327676884979802/1582225984411664464",
+   "uses": [
+    "kaleido.bynight"
+   ],
+   "picture": "kaleidoarc-by-night-vampire-voyage-edition.webp",
+   "more": [
+    {
+     "picture": "kaleidoarc-by-night-vampire-voyage-edition-2.webp",
+     "name": "A dice roll in the story"
+    },
+    {
+     "picture": "kaleidoarc-by-night-vampire-voyage-edition-3.webp",
+     "name": "Powers and blood"
+    },
+    {
+     "picture": "kaleidoarc-by-night-vampire-voyage-edition-4.webp",
+     "name": "Ready-made characters, or your own"
+    },
+    {
+     "picture": "kaleidoarc-by-night-vampire-voyage-edition-5.webp",
+     "name": "The finished sheet"
+    }
+   ]
+  },
+  {
+   "title": "Persona: Neon Greed (Voyage+ Edition)",
+   "link": "https://voyage.io/world/vvlTZO7ui7-N/persona-neon-greed-voyage-edition",
+   "text": "Work or school by day, the neon Hollowed Mall by night. Voyage+ makes the fights turn-based on a drawn stage: command menus, weaknesses, 1 More, All-Out Attacks, Persona fusion, bond perks and a fighter you build yourself. Up to four players. Teen.",
+   "talk": "https://discord.com/channels/903327676884979802/1587541634013462619",
+   "uses": [
+    "kaleido.neongreed"
+   ],
+   "picture": "kaleidoarc-persona-neon-greed-voyage-edition.webp",
+   "more": [
+    {
+     "picture": "kaleidoarc-persona-neon-greed-voyage-edition-2.webp",
+     "name": "Pick a command"
+    },
+    {
+     "picture": "kaleidoarc-persona-neon-greed-voyage-edition-3.webp",
+     "name": "Hit a weakness and move again"
+    },
+    {
+     "picture": "kaleidoarc-persona-neon-greed-voyage-edition-4.webp",
+     "name": "Persona fusion"
+    },
+    {
+     "picture": "kaleidoarc-persona-neon-greed-voyage-edition-5.webp",
+     "name": "Build your own fighter"
+    },
+    {
+     "picture": "kaleidoarc-persona-neon-greed-voyage-edition-6.webp",
+     "name": "Bonds and what they give"
+    }
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "title": "By Night",
+   "from": "github:kaleidoarcworks/bynight-vampire-vplus",
+   "text": "V20 rules for By Night: Vampire (Voyage+ Edition): V20 dice, blood, Willpower and wounds, the Beast, combat, Disciplines and rituals, XP, a V20 creator and multiplayer, on a gothic game screen.",
+   "id": "kaleido.bynight",
+   "version": "0.1.22",
+   "author": "Kaleido",
+   "key": "BGZxz/ziAfCsRc6cGkKfQxJXCgPX0FMZUsKeaDzs4mvJpGneARmyg3QjcnGOSYFfGRlSpYkKaP7jpC5sAw7sm8w=",
+   "can": [
+    "save.read",
+    "save.edit",
+    "line",
+    "files",
+    "slots.window",
+    "action",
+    "chat"
+   ]
+  },
+  {
+   "title": "Persona: Neon Greed",
+   "from": "github:kaleidoarcworks/neon-greed-vplus",
+   "text": "For Persona: Neon Greed (Voyage+ Edition): turn-based battles on a drawn stage, weaknesses, 1 More, All-Out Attacks, Persona fusion, bond perks, an avatar builder and a calendar.",
+   "id": "kaleido.neongreed",
+   "version": "0.1.0",
+   "author": "Kaleido",
+   "key": "BDGG5izw9/wi/0zjU7Pnb4I4DGh3hVG6sW3dGkb94hpuhwPuuTPDRdGm+p60zgBvOwCtRvZLhklDAmFAqtpy0gE=",
+   "can": [
+    "save.read",
+    "save.edit",
+    "line",
+    "action",
+    "files",
+    "slots.bar",
+    "slots.window"
+   ]
+  }
+ ]
+}
