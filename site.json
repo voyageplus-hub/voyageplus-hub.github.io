@@ -3,7 +3,6 @@
   "discord": "https://discord.com/channels/903327676884979802/1578167373389766787",
   "github": "https://github.com/sephii123-jpg/voyage-plus",
   "download": "https://github.com/sephii123-jpg/voyage-plus/releases/latest/download/voyage_plus_chrome.zip",
-  "top": { "creator": "sephii", "world": "Dungeons And Dragons", "picture": "top.webp" },
   "guides": [
     { "file": "playing.md", "title": "Playing with Voyage+", "line": "Friends, modules, updates, and what to do when something doesn't start.", "group": "Playing" },
     { "file": "modules.md", "title": "Modules, the full guide", "line": "Part B is for world makers: how your world names the modules it uses.", "group": "Making a world", "hash": "part-b-for-world-makers", "label": "Use a module in your world" },

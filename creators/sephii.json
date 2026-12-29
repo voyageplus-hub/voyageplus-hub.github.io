@@ -11,7 +11,30 @@
    "link": "https://voyage.io/world/8xJPTt-9BPUz/dungeons-and-dragons",
    "text": "D&D 5e with real dice on the Sword Coast, alone or with up to three friends. Play from level 1 to 20, as any of 120 species, from more than 100 story starts.",
    "uses": [],
-   "picture": "dungeons-and-dragons.webp"
+   "picture": "dungeons-and-dragons.webp",
+   "more": [
+    {
+     "picture": "sephii-dungeons-and-dragons-map.webp",
+     "name": "A map of where you are"
+    },
+    {
+     "picture": "sephii-dungeons-and-dragons-book.webp",
+     "name": "The book you make your hero in"
+    },
+    {
+     "picture": "sephii-dungeons-and-dragons-candlekeep.webp",
+     "name": "Candlekeep"
+    },
+    {
+     "picture": "sephii-dungeons-and-dragons-neverwinter.webp",
+     "name": "Neverwinter"
+    },
+    {
+     "picture": "sephii-dungeons-and-dragons-easthaven.webp",
+     "name": "Easthaven"
+    }
+   ],
+   "header": "crowd"
   }
  ],
  "modules": []

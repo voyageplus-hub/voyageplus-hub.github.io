@@ -4,7 +4,11 @@
   const T = {};
   const esc = T.esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   T.COLOURS = ['wine', 'navy', 'forest', 'plum', 'rust', 'teal'];
-  T.TAKEN = ['get', 'new', 'guides', 'pictures', 'fonts', 'hub', 'index', '404'];
+  T.TAKEN = ['get', 'new', 'guides', 'pictures', 'art', 'fonts', 'hub', 'index', '404'];
+  T.PICTURES = 6;   // for one world, its main one included
+  T.figure = (src, name) => `<figure><img src="${esc(src)}" alt="" loading="lazy">${name ? `<figcaption>${esc(name)}</figcaption>` : ''}</figure>`;
+  // "My castle (2).PNG" and Discord's "My_castle_2.png" are the same file
+  T.fileKey = t => String(t).toLowerCase().replace(/^.*[\\/]/, '').replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '');
   T.slug = t => String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
   // "tom/calendar" out of any usual form of a GitHub address, or ''
   T.repo = t => { const m = /^(?:github:|(?:https:\/\/)?(?:www\.)?github\.com\/)([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9._-]{1,100}?)(?:\.git)?(?:[\/?#].*)?$/i.exec(String(t).trim()); return m && !/^\.+$/.test(m[2]) ? m[1] + '/' + m[2] : ''; };
@@ -14,14 +18,13 @@
   T.play = (w, gold) => `<a class="btn${gold ? ' gold' : ''}" href="${esc(w.link)}" target="_blank" rel="noopener">Play<span class="sr"> ${esc(w.title)}</span></a>`;
   // the line a world's maker pastes into "modules" in the world's Voyage+ Settings: the same as V+'s "Copy for a world"
   T.worldLine = (m, author) => JSON.stringify(m.id) + ': ' + JSON.stringify({ need: m.version, title: m.title, author: m.author || author, update: { from: m.from, key: m.key } }, null, 1).replace(/\n\s*/g, ' ');
-  // c: a creator. o: { root, pic(world) -> html, module(id) -> { title, by, page } or null, preview }
+  // c: a creator. o: { root, pic(world, its number) -> html, more(world, its number) -> [html] for its other pictures, module(id) -> { title, by, page } or null, preview }
   T.creator = (c, o) => {
     const worlds = c.worlds || [], mods = c.modules || [];
     const uses = w => (w.uses || []).map(id => { const own = mods.find(m => m.id === id || m.title === id), m = own || o.module(id); return m ? (own || o.preview || !m.page ? esc(m.title) : `<a href="${o.root}${esc(m.page)}/">${esc(m.title)}</a>`) : esc(id); });
-    return `<div class="banner c-${esc(c.colour)}"></div><div class="wrap"><div class="who">${T.face(c)}<h1>${esc(c.name)}</h1></div>
-<div class="intro"><p class="lead">${esc(c.about)}</p>${c.where ? `<p class="muted">${link(c.where)}</p>` : ''}</div>
-${worlds.length ? `<section class="part"><h2>${worlds.length > 1 ? 'Worlds' : 'World'}</h2><div class="stack">${worlds.map(w => { const u = uses(w); return `<article class="big">${o.pic(w)}<div class="in"><h3>${esc(w.title)}</h3><p class="muted">${esc(w.text)}</p><p class="small muted">${u.length ? 'It uses ' + (u.length > 1 ? 'these modules: ' : 'the module ') + u.join(', ') + '.' : 'It needs nothing besides Voyage+.'}</p><div>${T.play(w, true)}</div></div></article>`; }).join('')}</div></section>` : ''}
-${mods.length ? `<section class="part"><h2>${mods.length > 1 ? 'Modules' : 'Module'}</h2>${mods.map(m => { const at = T.repo(m.from) ? 'github.com/' + T.repo(m.from) : ''; return `<article class="mod" id="${esc(T.slug(m.title))}"><div class="t"><h3>${esc(m.title)}</h3><p class="muted">${esc(m.text)}</p></div><div><button type="button" class="install" data-title="${esc(m.title)}" data-link="${esc(at)}">Install</button></div>${m.key ? `<details><summary>Use it in your own world</summary><div class="code"><code id="line-${esc(T.slug(m.title))}">${esc(T.worldLine(m, c.name))}</code><button type="button" data-copy="line-${esc(T.slug(m.title))}">Copy</button></div><p class="small muted">Paste it into "modules" in your world's Voyage+ Settings. Players who don't have the module are then offered it.</p></details>` : ''}</article>`; }).join('')}</section>` : ''}</div>`;
+    return `<div class="who c-${esc(c.colour)}"><div class="wrap">${T.face(c)}<div class="t"><h1>${esc(c.name)}</h1><p>${esc(c.about)}</p>${c.where ? `<p class="at">${link(c.where)}</p>` : ''}</div></div></div>
+<div class="wrap what c-${esc(c.colour)}">${worlds.map((w, i) => { const u = uses(w), more = o.more(w, i); return `<article class="one">${o.pic(w, i)}<div class="in"><div class="d"><h2>${esc(w.title)}</h2><p>${esc(w.text)}</p><p class="small muted">${u.length ? 'It uses ' + (u.length > 1 ? 'these modules: ' : 'the module ') + u.join(', ') + '.' : 'It needs nothing besides Voyage+.'}</p></div>${T.play(w, true)}</div>${more.length ? `<div class="more n${more.length}">${more.join('')}</div>` : ''}</article>`; }).join('')}
+${mods.length ? `<section class="mods"><h2>${mods.length > 1 ? 'Modules' : 'Module'}</h2>${mods.map(m => { const at = T.repo(m.from) ? 'github.com/' + T.repo(m.from) : ''; return `<article class="mod" id="${esc(T.slug(m.title))}"><div class="t"><h3>${esc(m.title)}</h3><p class="muted">${esc(m.text)}</p></div><div><button type="button" class="install" data-title="${esc(m.title)}" data-link="${esc(at)}">Install</button></div>${m.key ? `<details><summary>Use it in your own world</summary><div class="code"><code id="line-${esc(T.slug(m.title))}">${esc(T.worldLine(m, c.name))}</code><button type="button" data-copy="line-${esc(T.slug(m.title))}">Copy</button></div><p class="small muted">Paste it into "modules" in your world's Voyage+ Settings. Players who don't have the module are then offered it.</p></details>` : ''}</article>`; }).join('')}</section>` : ''}</div>`;
   };
   // what is wrong with an entry, in words for the person who filled it in. taken(page) -> true when the page exists
   T.lacks = (d, taken) => {
