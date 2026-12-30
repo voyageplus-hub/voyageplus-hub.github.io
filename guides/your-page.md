@@ -55,8 +55,8 @@ If one of these fails, stop and tell your human. How to make such a release: htt
 | How many | 1 to 6 for each world. |
 
 - [ ] The main picture comes first in the list. It is on the front page, on the creator's page and in shared links. The one with the world's title is best.
-- [ ] The title in the main picture is in the upper half and away from the edges. On wide screens the front page shows only the upper part.
-- [ ] The others show the game: a scene, a fight, a character sheet. Screenshots are whole, with nothing private in them, such as an email address.
+- [ ] The title in the main picture is away from the edges. Some screens cut a little off the sides.
+- [ ] The others are on the world's own page. They show the game: a scene, a fight, a character sheet. Screenshots are whole, with nothing private in them, such as an email address.
 - [ ] Each of the others has a caption of up to 60 characters that says what players see, like "Hit a weakness and move again". The main picture has none.
 - [ ] You cut pictures to shape and never stretch them. Look at each one after the cut.
 - [ ] Nothing sexually explicit. The hub is on GitHub, which doesn't allow it.

@@ -21,11 +21,30 @@ To change a page that is already there, run the same command with `--replace` at
 
 ## The top of the front page
 
-It shows one of the worlds, picked at random on each visit. A world without a picture is left out. Dungeons And Dragons has a drawn header (`"header": "crowd"` in `creators\sephii.json`). The others show their picture under their creator's colour.
+The worlds, one at a time, with small pictures under them to switch (`src\show.js`). Each visit starts at another one, picked at random. Dungeons And Dragons has a drawn picture there (`"header": "crowd"` in `creators\sephii.json`). The others show their main picture beside their creator's colour.
 
-## Install and Play with one click
+## A creator's page, and a page for each world
 
-`src\vplus.js` asks the visitor's Voyage+ which of the page's modules it has, and has it open its own install window for those that are missing. Voyage+ answers from the first version after 1.3.0 on, in Chrome and its relatives. Without an answer, Install shows the steps by hand and Play opens the world. The hub itself can't install anything: Voyage+ asks the player. `src\here.html` is an empty page that lets an open **Get Voyage+** page notice that Voyage+ has arrived.
+A creator's page has one short line for each world: its main picture, its text and one button. **Details** or a click on the picture opens the world's own page, like `/kaleidoarc/persona-neon-greed-voyage-edition/`, with all its pictures, its links on Voyage and Discord, and its module. That address is good for sharing: Discord shows the world's picture under it.
+
+A world's address comes from its title and stays when the title changes (`"page"` in the creator's file), as long as its link on Voyage is the same. A module that belongs to one of the creator's worlds is told about on that world's page only. A module without a world of its own gets a line on the creator's page.
+
+## Install, Update and Play
+
+There is one button, the one that fits. `src\vplus.js` asks the visitor's Voyage+ which of the page's modules it has, and whether a newer version is out:
+
+| Voyage+ says | The button |
+| --- | --- |
+| A module is missing | Install |
+| All here, and one has a newer version | Update, with Play beside it |
+| All here | Play, with the version and "up to date" under it |
+| The browser keeps modules switched off | Turn it on |
+
+Voyage+ looks for the newer version itself, at the creator's own address, once in ten minutes at most. So the button is right even when the version in `creators` is old. When the look fails, the page says "Installed" and makes no claim. The front page names every module that has an update in one line.
+
+Install and Update open Voyage+'s own window, and the player says yes there. The hub can't install or update anything itself. An update always comes from the address and with the key that the installed copy has, whatever the hub says.
+
+Voyage+ answers from the first version after 1.3.0 on, in Chrome and its relatives. Without an answer, Install shows the steps by hand. `src\here.html` is an empty page that lets an open **Get Voyage+** page notice that Voyage+ has arrived.
 
 ## Light and dark
 
@@ -61,6 +80,4 @@ The site is at https://voyageplus-hub.github.io/. GitHub serves the folder `docs
 
 This folder signs its uploads as Sephii with GitHub's no-reply address. Leave that as it is.
 
-## When Voyage+ can talk to the hub
-
-Install shows the steps for now, because Voyage+ 1.3 does not listen to websites. `hub.json` in the finished site lists the pages and modules.
+`hub.json` in the finished site lists the pages and modules. The form reads it.

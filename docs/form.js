@@ -7,7 +7,7 @@
   const KEY = 'vplus-hub-draft', all = s => [...document.querySelectorAll(s)];
   const world = () => ({ title: '', link: '', text: '', talk: '', uses: [] }), mod = () => ({ title: '', from: '', text: '' });
   const blank = () => ({ name: '', about: '', where: '', colour: 'navy', ok: false, worlds: [world()], modules: [] });
-  let D = blank(), hub = { pages: [], modules: [] };
+  let D = blank(), hub = { pages: [], modules: [] }, tab = 0;   // tab: what the preview shows, 0 the page, then its worlds
   const pics = new Map();   // world -> its pictures, the main one first: [{ name, caption, bytes, type, url, w, h }]
   try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.worlds) && Array.isArray(o.modules)) D = Object.assign(blank(), o); } catch (e) {}
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
@@ -110,7 +110,7 @@ ${field('modules', i, 'title', 'Name', L.module)}</label>${field('modules', i, '
   // the pictures of one world, each cut to the shape the hub shows
   function shots(i) {
     const l = pics.get(D.worlds[i]) || [], box = document.querySelector(`[data-shots="${i}"]`);
-    box.innerHTML = l.map((p, n) => { const f = P.fit(p.w, p.h); return `<div class="shot1"><img src="${p.url}" alt=""><div>${n ? `<label class="f"><span>Caption</span><input id="cap${i}-${n}" data-cap="${i}" data-n="${n}" maxlength="${L.caption}" value="${esc(p.caption)}" placeholder="What players see here"></label>` : `<b>Main picture</b><small>On the front page, on your page and in shared links. Use the one with the title, and keep the title in the upper half, away from the edges.</small>`}
+    box.innerHTML = l.map((p, n) => { const f = P.fit(p.w, p.h); return `<div class="shot1"><img src="${p.url}" alt=""><div>${n ? `<label class="f"><span>Caption</span><input id="cap${i}-${n}" data-cap="${i}" data-n="${n}" maxlength="${L.caption}" value="${esc(p.caption)}" placeholder="What players see here"></label>` : `<b>Main picture</b><small>On the front page, on your page and in shared links. Use the one with the title, and keep the title away from the edges: some screens cut a little off the sides.</small>`}
 <small class="${f.length ? 'odd' : 'fits'}">${p.w} x ${p.h} pixels. ${f.length ? f.map(x => esc(x) + '.').join(' ') : 'It fits.'}</small><div class="row">${n ? `<button type="button" class="link" data-first="${i}" data-n="${n}">Make it the main one</button>` : ''}<button type="button" class="link" data-drop="${i}" data-n="${n}">Remove<span class="sr"> ${esc(p.name)}</span></button></div></div></div>`; }).join('');
     $(`worlds${i}-pic`).hidden = l.length >= P.PICTURES;
   }
@@ -119,7 +119,11 @@ ${field('modules', i, 'title', 'Name', L.module)}</label>${field('modules', i, '
     const v = { ...c, name: c.name || 'Your name', about: c.about || 'A sentence or two about you.', where: c.where || 'Where players can reach you',
       worlds: c.worlds.map(w => ({ ...w, title: w.title || 'Your world', text: w.text || "What it's about." })), modules: c.modules.map(m => ({ ...m, title: m.title || 'Your module', text: m.text || 'What it does.' })) };
     const l = shown(), top = $('prev').scrollTop, of = i => pics.get(l[i]) || [];
-    $('prev').innerHTML = P.creator(v, { root: '../', preview: true, module: id => hub.modules.find(m => m.id === id) || null, pic: (w, i) => of(i).length ? `<img class="pic" src="${of(i)[0].url}" alt="">` : '<div class="pic nopic">Your picture</div>', more: (w, i) => of(i).slice(1).map(u => P.figure(u.url, u.caption.trim())) }).replace(/<(\/?)h1>/g, '<$1h1>');
+    // the page itself, or the page of one of its worlds
+    if (tab > v.worlds.length) tab = 0;
+    $('tabs').innerHTML = ['Your page', ...v.worlds.map(w => w.title)].map((t, i) => `<button type="button" data-tab="${i}" aria-pressed="${i === tab}">${esc(t)}</button>`).join(''); $('tabs').hidden = !v.worlds.length;
+    const o = { root: '../', module: id => hub.modules.find(m => m.id === id) || null, pic: (w, i) => of(i).length ? `<img src="${of(i)[0].url}" alt="">` : '<div class="nopic">Your picture</div>', more: (w, i) => of(i).slice(1).map(u => P.figure(u.url, u.caption.trim())) };
+    $('prev').innerHTML = (tab ? P.world(v, tab - 1, o) : P.creator(v, o)).replace(/ id="line-[^"]*"/g, '');
     $('prev').scrollTop = top; $('after').hidden = true;
     $('slug').textContent = 'Your page: ' + $('form').dataset.address + (c.page || 'your-name');
     $('out').textContent = JSON.stringify(c, null, 1); $('save').disabled = $('copyout').disabled = n.length > 0;
@@ -166,6 +170,7 @@ ${field('modules', i, 'title', 'Name', L.module)}</label>${field('modules', i, '
     else return;
     keep(); draw();
   });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = +b.dataset.tab; draw(); $('prev').scrollTop = 0; $('tabs').querySelector('[aria-pressed=true]').focus(); });
   rows(); draw();
   const known = fetch('../hub.json').then(r => r.json()).then(h => { hub = h; ticks(); draw(); }).catch(() => {});
 }
