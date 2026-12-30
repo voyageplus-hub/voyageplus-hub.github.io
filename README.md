@@ -21,7 +21,7 @@ To change a page that is already there, run the same command with `--replace` at
 
 ## The top of the front page
 
-The worlds, one at a time, with small pictures under them to switch (`src\show.js`). Each visit starts at another one, picked at random. The arrows at the sides of the picture, or the dots at its foot, show the world's other pictures before anybody opens its page. Phones have no arrows there, since a swipe does it. Dungeons And Dragons starts with a drawn picture (`"header": "crowd"` in `creators\sephii.json`), the others with their main picture.
+The worlds, one at a time, with small pictures under them to switch (`src\show.js`). Each visit starts at another one, picked at random. The arrows at the sides of the picture, or the dots at its foot, show the world's other pictures before anybody opens its page. Phones have no arrows there, since a swipe does it.
 
 ## A creator's page, and a page for each world
 
@@ -71,7 +71,7 @@ The site follows the visitor's device. The button in the header switches it, and
 | `creators` | One file for each creator |
 | `pictures` | The worlds' pictures |
 | `guides` | The guides, in Markdown |
-| `src` | The look, the page templates and what runs in the browser. `src\art` holds the site's own pictures: the crowd and the figures come from the character book in Voyage+ 1.3, and the three game pictures were taken in that version |
+| `src` | The look, the page templates and what runs in the browser. `src\art` holds the site's own pictures (Discord links show `i-talk.svg`, a speech bubble, or Discord's own symbol once its file is there as `discord.svg`): the figures come from the character book in Voyage+ 1.3, and the three game pictures were taken in that version |
 | `tools` | `module_update.js` from Voyage+ and the Markdown reader (marked 15.0.12, MIT) |
 | `docs` | The finished site. Made by the tool, so don't edit it by hand |
 

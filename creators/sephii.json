@@ -16,10 +16,6 @@
    "picture": "sephii-dungeons-and-dragons-title.webp",
    "more": [
     {
-     "picture": "sephii-dungeons-and-dragons-scene.webp",
-     "name": "The Goblin Ambush, played as Karlach"
-    },
-    {
      "picture": "sephii-dungeons-and-dragons-dice.webp",
      "name": "Every roll of a fight"
     },
@@ -38,13 +34,8 @@
     {
      "picture": "sephii-dungeons-and-dragons-map.webp",
      "name": "One of 18 maps"
-    },
-    {
-     "picture": "sephii-dungeons-and-dragons-elturel.webp",
-     "name": "Descent into Avernus"
     }
-   ],
-   "header": "crowd"
+   ]
   }
  ],
  "modules": []

@@ -49,15 +49,13 @@ ${o.script ? `<script src="${r}templates.js"></script><script src="${r}app.js"><
 `;
 }
 const INSTALL = `<dialog id="install" aria-labelledby="i-title"><h2 id="i-title">Install</h2><ol><li>Get <a href="ROOTget/">Voyage+</a> if you don't have it yet. It takes about two minutes.</li><li>Open Voyage+ from your browser's toolbar or puzzle icon, then <b>Options</b>.</li><li>Find the part for modules from other creators and paste <span id="i-which">this link</span>:<div id="i-links"></div></li><li>Click <b>Check link</b>, read the card, then click <b>Install</b>.</li></ol><p class="small muted">The first module also needs a switch in your browser. Voyage+ shows you where it is.</p><div class="row"><a class="btn gold" href="ROOTget/">Get Voyage+</a><a class="btn" id="i-play" target="_blank" rel="noopener" hidden>I have it, play</a><button type="button" id="i-close">Close</button></div></dialog>`;
-// a world with a drawn picture of its own on the front page ("header" in its entry), in place of its main picture
-const HEADERS = { crowd: load => `<div class="crowd"><img class="flies" src="art/couatl.webp" alt="" width="303" height="400" ${load}><img src="art/crowd.webp" alt="" width="2016" height="571" ${load}></div>` };
 const NOPIC = '<div class="nopic">No picture yet</div>';
 // a creator's pictures, opened large
 const BIG = '<dialog id="big" aria-label="Picture"><span class="pan"><img alt=""></span><div><button type="button" data-turn="-1" aria-label="The one before">&#8249;</button><p></p><button type="button" data-turn="1" aria-label="The next one">&#8250;</button><button type="button" class="x">Close</button></div></dialog>';
 // the head of a page: its title on the sky, and one of the figures in src\art
 const band = (r, h1, p, who, more) => `<div class="band"><div class="wrap"><div class="t"><h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}${more || ''}</div><img src="${r}art/one-${who}.webp" alt=""></div></div>`;
-// all pictures of a world, its main one first. header: the drawn picture of the front page goes before them
-const shots = (w, root, load, header) => !w.picture ? [{ html: NOPIC, src: '', name: '' }] : [...(header && w.header ? [{ html: HEADERS[w.header](load), name: '' }] : []), { src: root + 'pictures/' + w.picture, name: '', load }, ...(w.more || []).map(m => ({ src: root + 'pictures/' + m.picture, name: m.name || '' }))];
+// all pictures of a world, its main one first
+const shots = (w, root, load) => !w.picture ? [{ html: NOPIC, src: '', name: '' }] : [{ src: root + 'pictures/' + w.picture, name: '', load }, ...(w.more || []).map(m => ({ src: root + 'pictures/' + m.picture, name: m.name || '' }))];
 const picture = (w, root, first) => w.picture ? `<img src="${root}pictures/${esc(w.picture)}" alt="" ${first ? 'fetchpriority="high"' : 'loading="lazy"'}>` : NOPIC;
 const count = (n, w) => n ? `${n} ${w}${n > 1 ? 's' : ''}` : '';
 
@@ -65,7 +63,7 @@ function home(all, find) {
   const worlds = all.flatMap(x => x.worlds.map(y => [x, y])), groups = [...new Set(site.guides.map(g => g.group))], many = worlds.length > 1, every = all.flatMap(x => x.modules.map(m => ({ ...m, by: x.name })));
   const at = (x, y) => `${esc(x.page)}/${esc(T.paths(x)[x.worlds.indexOf(y)])}/`;
   // the worlds, one at a time. src\show.js starts at another one on each visit
-  const slide = ([x, y], i) => { const load = i ? 'loading="lazy"' : 'fetchpriority="high"'; return `<li class="slide c-${esc(x.colour)}">${T.view(shots(y, '', load, true), at(x, y))}<div class="t"><h2>${esc(T.short(y.title))}</h2><p>${esc(y.text)}</p><p class="small">By <a href="${esc(x.page)}/">${esc(x.name)}</a></p>${T.act(y.uses.map(find), y, `<a class="btn glass" href="${at(x, y)}">Details<span class="sr"> of ${esc(T.short(y.title))}</span></a>`)}</div></li>`; };
+  const slide = ([x, y], i) => { const load = i ? 'loading="lazy"' : 'fetchpriority="high"'; return `<li class="slide c-${esc(x.colour)}">${T.view(shots(y, '', load), at(x, y))}<div class="t"><h2>${esc(T.short(y.title))}</h2><p>${esc(y.text)}</p><p class="small">By <a href="${esc(x.page)}/">${esc(x.name)}</a></p>${T.act(y.uses.map(find), y, `<a class="btn glass" href="${at(x, y)}">Details<span class="sr"> of ${esc(T.short(y.title))}</span></a>`)}</div></li>`; };
   const pick = ([, y], i) => `<button type="button" data-to="${i}">${y.picture ? `<img src="pictures/${esc(y.picture)}" alt="" loading="lazy">` : '<span class="nopic"></span>'}<b>${esc(T.short(y.title))}</b></button>`;
   return `<section class="show" id="worlds"><div class="wrap"><div class="say"><div><h1>Worlds for Voyage+</h1><p>Voyage+ is a free add-on for your browser. It gives Voyage worlds extras like real dice, maps and menus.</p></div>${many ? '<div class="arrows"><button type="button" data-step="-1" aria-label="The world before">&#8249;</button><button type="button" data-step="1" aria-label="The next world">&#8250;</button></div>' : ''}</div>${every.length ? `<div class="news" id="news"${T.names(every)} hidden><p role="status"></p><button type="button" class="dark">Update</button></div>` : ''}</div>
 <div class="wrap"><ul class="slides" id="slides" tabindex="0" aria-label="Worlds">${worlds.map(slide).join('\n')}</ul>
@@ -149,7 +147,9 @@ function build(quiet) {
   put('hub.json', JSON.stringify({ hub: 1, pages: all.map(c => c.page), modules: mods.map(({ id, title, by }) => ({ id, title, by })) }) + '\n'); put('.nojekyll', '');
   for (const f of ['style.css', 'app.js', 'form.js', 'templates.js', 'show.js', 'theme.js', 'vplus.js', 'here.html', 'icon.png']) put(f, fs.readFileSync(at('src', f)));
   for (const f of fs.readdirSync(at('src', 'fonts'))) put('fonts/' + f, fs.readFileSync(at('src', 'fonts', f)));
-  for (const f of fs.readdirSync(at('src', 'art'))) put('art/' + f, fs.readFileSync(at('src', 'art', f)));
+  // the speech bubble at a Discord link gives way to Discord's own symbol, once its file from discord.com/branding is there as src\art\discord.svg
+  const symbol = at('src', 'art', 'discord.svg'), own = fs.existsSync(symbol);
+  for (const f of fs.readdirSync(at('src', 'art'))) if (f !== 'discord.svg') put('art/' + f, fs.readFileSync(own && f === 'i-talk.svg' ? symbol : at('src', 'art', f)));
   for (const p of new Set(all.flatMap(c => c.worlds.flatMap(w => [w.picture, ...(w.more || []).map(m => m.picture)])).filter(Boolean))) put('pictures/' + p, fs.readFileSync(at('pictures', p)));
   // docs\ is this tool's own folder: what is no longer part of the site goes away
   const old = fs.existsSync(out) ? fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => path.relative(out, path.join(e.parentPath || e.path, e.name)).split(path.sep).join('/')) : [];
@@ -222,7 +222,7 @@ async function add(args) {
   c.worlds.forEach((w, i) => {
     const old = there && (there.worlds.find(x => x.title === w.title) || there.worlds.find(x => key(x.link) === key(w.link))), files = named.flat().length ? named[i].map(x => { const f = pics.find(p => !used.has(p) && T.fileKey(p.name) === T.fileKey(x.file)); if (f) used.add(f); else if (pics.length) console.log(`  Not given: ${x.file}, for "${w.title}"`); return f && { ...f, caption: x.caption }; }).filter(Boolean) : pics[i] ? [pics[i]] : [];
     if (old && old.description && d.worlds[i].description === undefined) w.description = old.description;   // an older text knows no description
-    if (!files.length) { if (old && old.picture) w.picture = old.picture; if (old && old.more) w.more = old.more; if (old && old.header) w.header = old.header; return; }
+    if (!files.length) { if (old && old.picture) w.picture = old.picture; if (old && old.more) w.more = old.more; return; }
     const got = files.map((f, n) => { const b = f.bytes, kind = kindOf(b) || fail(f.name + ' is not a JPG, PNG or WebP picture.'), wh = size(b), odd = wh ? T.fit(...wh) : []; if (b.length > 1500000) odd.push(`It is ${(b.length / 1048576).toFixed(1)} MB. Under 0.5 MB loads better`); if (odd.length) console.log(`  Look at ${f.name}${wh ? ` (${wh.join(' x ')})` : ''}: ${odd.join('. ')}.`); const to = `${c.page}-${T.slug(w.title) || i}${n ? '-' + (n + 1) : ''}.${kind}`; copies.push([to, b]); return { picture: to, ...(f.caption ? { name: f.caption } : {}) }; });
     w.picture = got[0].picture; if (got.length > 1) w.more = got.slice(1);
   });
