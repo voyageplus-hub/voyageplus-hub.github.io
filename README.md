@@ -21,7 +21,7 @@ To change a page that is already there, run the same command with `--replace` at
 
 ## The top of the front page
 
-The worlds, one at a time, with small pictures under them to switch (`src\show.js`). Each visit starts at another one, picked at random. The dots at the foot of the picture show the world's other pictures before anybody opens its page. Dungeons And Dragons starts with a drawn picture (`"header": "crowd"` in `creators\sephii.json`), the others with their main picture.
+The worlds, one at a time, with small pictures under them to switch (`src\show.js`). Each visit starts at another one, picked at random. The arrows at the sides of the picture, or the dots at its foot, show the world's other pictures before anybody opens its page. Phones have no arrows there, since a swipe does it. Dungeons And Dragons starts with a drawn picture (`"header": "crowd"` in `creators\sephii.json`), the others with their main picture.
 
 ## A creator's page, and a page for each world
 

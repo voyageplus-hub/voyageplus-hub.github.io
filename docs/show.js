@@ -1,6 +1,6 @@
 // The front page's worlds, one at a time in a row that moves sideways (swipe, arrows, or the small pictures under it), and
-// inside each of them its pictures (swipe, or the dots at the foot of the picture). A world's own page has the same
-// pictures with small ones under them, and a click opens one large. Without this file the rows still scroll by hand.
+// inside each of them its pictures (swipe, the arrows at its sides, or the dots at its foot). A world's own page has the
+// same pictures with small ones under them, and a click opens one large. Without this file the rows still scroll by hand.
 {
   'use strict';
   const all = (s, e) => [...(e || document).querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,6 +23,8 @@
     for (const e of ['pointerenter', 'touchstart', 'focusin']) v.addEventListener(e, () => load(now + 1), { once: true, passive: true });
     rest(reel, frames, i => { if (i !== now) mark(i); });
     for (const d of dots) d.addEventListener('click', () => go(+d.dataset.pic));
+    // the arrows at the sides go round: after the last picture comes the first
+    for (const b of all('.flip', v)) b.addEventListener('click', () => { const to = now + +b.dataset.flip, i = (to + frames.length) % frames.length; go(i, i !== to); });
     if (!strip) v.querySelector('.dots').addEventListener('keydown', e => { const to = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: frames.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); go(to); dots[now].focus(); });
     addEventListener('resize', () => go(now, true)); if (strip) mark(0); v.classList.add('on'); views.set(reel, { go });
   }
