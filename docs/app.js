@@ -16,15 +16,16 @@
 
   // ---- Get Voyage+: the address and the place of the switch for the visitor's browser
   if ($('seg')) {
-    const B = { Chrome: ['chrome://extensions', 'top right'], Brave: ['brave://extensions', 'top right'], Edge: ['edge://extensions', 'on the left'], 'Opera or Vivaldi': ['chrome://extensions', 'near the top'] };
-    let now = /Edg\//.test(navigator.userAgent) ? 'Edge' : navigator.brave ? 'Brave' : /OPR\/|Vivaldi/.test(navigator.userAgent) ? 'Opera or Vivaldi' : 'Chrome';
+    const B = { Chrome: ['chrome://extensions', 'top right'], Brave: ['brave://extensions', 'top right'], Edge: ['edge://extensions', 'on the left'], 'Opera or Vivaldi': ['chrome://extensions', 'near the top'], 'Android phone': [] }, phone = 'Android phone';
+    let now = /Android/.test(navigator.userAgent) ? phone : /Edg\//.test(navigator.userAgent) ? 'Edge' : navigator.brave ? 'Brave' : /OPR\/|Vivaldi/.test(navigator.userAgent) ? 'Opera or Vivaldi' : 'Chrome';
     const draw = () => {
       $('seg').innerHTML = Object.keys(B).map(n => `<button type="button" aria-pressed="${n === now}">${n}</button>`).join('');
+      $('onphone').hidden = now !== phone; $('onpc').hidden = $('pcpic').hidden = now === phone; if (now === phone) return;
       $('ext').textContent = B[now][0]; $('devwhere').textContent = "It's " + B[now][1] + ' on that page.'; $('exth').className = now === 'Edge' ? 'h left' : 'h';
     };
     $('seg').addEventListener('click', e => { if (e.target.closest('button')) { now = e.target.textContent; draw(); $('seg').querySelector('[aria-pressed=true]').focus(); } });
     draw();
-    if (/Firefox|FxiOS|Android|iPhone|iPad/.test(navigator.userAgent) || (/Safari/.test(navigator.userAgent) && !/Chrom/.test(navigator.userAgent))) $('cannot').hidden = false;
+    if (/Firefox|FxiOS|iPhone|iPad/.test(navigator.userAgent) || (/Safari/.test(navigator.userAgent) && !/Chrom/.test(navigator.userAgent))) $('cannot').hidden = false;
   }
 
 }

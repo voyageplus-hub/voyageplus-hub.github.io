@@ -1,4 +1,51 @@
-# Make your hub page with an AI agent
+# Make your hub page
+
+## What you can put on it
+
+Your own page has your name, a line or two about you, and how players reach you. Below that comes a short entry for each of your worlds.
+
+Each world also gets a page of its own, with a link you can share:
+
+| | |
+| --- | --- |
+| Short text | What the player does, and what Voyage+ adds. 300 characters. |
+| Pictures | Up to six. The first one carries the title, the others show the game, each with a caption. |
+| Description | As much as you like, up to 10,000 characters, with headings, bold text, lists and links (Markdown). |
+| Links | The world's page on Voyage, and its topic on Discord. |
+| Modules | The Voyage+ modules it needs. Players install them from your page with one click. |
+
+### What to write in the description
+
+The easiest start is the text of your world's page on Voyage: paste it as it is. Players mostly want to know:
+
+- **What it is about:** who you play, where, and what goes wrong
+- **What Voyage+ adds:** the dice, screens or rules they won't get without it
+- **How a game begins:** the story starts, ready-made heroes, or your own hero
+- **With friends:** how many can play, and who needs Voyage+
+- **What to expect:** the age rating, and anything some players would rather avoid
+
+Leave out how to install. The page has a button for that.
+
+A short one can look like this:
+
+```
+You inherit a farm, and everything it owes.
+
+## What Voyage+ adds
+
+- **A calendar:** twelve months, and the fields follow them
+- **Promises:** the village keeps count of yours
+
+## How it begins
+
+Pick one of three farms, or **write your own**.
+
+*For everyone. Best alone or with one friend.*
+```
+
+You can fill in the form yourself at https://voyageplus-hub.github.io/new/, or let an AI agent do it.
+
+## Let an AI agent do it
 
 Your agent gets the text and the pictures ready. You look at the page, then send it.
 
@@ -30,9 +77,10 @@ Don't make anything up. If you don't know a link, a number or what a world is ab
 
 - [ ] Each world is published on Voyage. Drafts and private worlds are turned down.
 - [ ] The link is the world's own page and looks like `https://voyage.io/world/AbCdEf12_-x9/harvest-year`. It opens in a browser that isn't signed in.
-- [ ] The text says who the player is and what they do, then what Voyage+ adds. It has 300 characters at most.
+- [ ] The short text says who the player is and what they do, then what Voyage+ adds. It has 300 characters at most.
+- [ ] The description is your human's own text, in Markdown. Ask for it, or whether to take the text of the world's page on Voyage, and keep their words. It leaves out how to install. It has 10,000 characters at most.
 - [ ] Every feature in the text is in the world today.
-- [ ] A world rated Mature says "Mature." at the end of its text.
+- [ ] A world rated Mature says "Mature." at the end of its short text.
 - [ ] Every module the world needs is in `uses`.
 
 ## 3. Check the modules
@@ -84,6 +132,7 @@ This is a whole example. Leave out what your human doesn't have.
    "title": "Harvest Year",
    "link": "https://voyage.io/world/AbCdEf12_-x9/harvest-year",
    "text": "Four fields, one ox and a debt due at first snow. Voyage+ adds a calendar: the seasons turn while you work, and the village remembers what you promised.",
+   "description": "You inherit a farm and what it owes.\n\n## What Voyage+ adds\n\n- **A calendar:** twelve months, four seasons\n- **Promises:** the village keeps count",
    "talk": "https://discord.com/channels/111111111111111111/222222222222222222",
    "uses": ["Calendar"],
    "pictures": [
@@ -118,7 +167,8 @@ The page needs at least one world or one module.
 | --- | --- | --- |
 | `title` | yes | Up to 60 characters, as on Voyage. |
 | `link` | yes | The world's page on Voyage. |
-| `text` | yes | Up to 300 characters. |
+| `text` | yes | The short text, up to 300 characters. It is on the front page and the creator's page. |
+| `description` | no | For the world's own page: Markdown, up to 10,000 characters. Headings, bold, italics, lists, quotes, code and https links work. Pictures and HTML don't. A line break in JSON is `\n`. |
 | `talk` | no | A Discord topic (`https://discord.com/channels/...`) or an invite (`https://discord.gg/...`). |
 | `uses` | no | The `title` of a module in this file, or the id of one on the hub. |
 | `pictures` | no | Up to 6, the main one first. `file` is the file's name, `caption` up to 60 characters. |

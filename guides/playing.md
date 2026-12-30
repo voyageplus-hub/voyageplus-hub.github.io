@@ -9,6 +9,14 @@ Voyage+ is a free add-on for your browser. Worlds made for it get their own rule
 - On a Voyage tab, click the Voyage+ button in the browser's toolbar to open its side panel.
 - In a world that is not made for Voyage+, the panel says so. Your own tools still work there: switch them on under **Options**, in the Modules list.
 
+## On an Android phone
+
+Voyage+ runs in Vivaldi and Titanium on Android. [The steps are here](../../get/), under Android phone. It is made for computers first, so some screens are tight on a phone.
+
+- To open the panel or the Options, tap the browser's Extensions button, then Voyage+.
+- Modules need **Allow User Scripts**: the browser's extensions page, then **Details** under Voyage+.
+- iPhones and iPads can't run it.
+
 ## Play with friends
 
 The host is the player who starts the game. The dice and the rules run in the host's browser, so the host needs Voyage+. Everyone else should install it too: it gives them the character creator, and it lets the host's Voyage+ read the gear, spells and species they picked.

@@ -5,7 +5,7 @@
   'use strict';
   const P = self.HubPages, $ = i => document.getElementById(i), esc = P.esc, L = P.LIMITS;
   const KEY = 'vplus-hub-draft', all = s => [...document.querySelectorAll(s)];
-  const world = () => ({ title: '', link: '', text: '', talk: '', uses: [] }), mod = () => ({ title: '', from: '', text: '' });
+  const world = () => ({ title: '', link: '', text: '', description: '', talk: '', uses: [] }), mod = () => ({ title: '', from: '', text: '' });
   const blank = () => ({ name: '', about: '', where: '', colour: 'navy', ok: false, worlds: [world()], modules: [] });
   let D = blank(), hub = { pages: [], modules: [] }, tab = 0;   // tab: what the preview shows, 0 the page, then its worlds
   const pics = new Map();   // world -> its pictures, the main one first: [{ name, caption, bytes, type, url, w, h }]
@@ -17,7 +17,7 @@
   const shown = () => D.worlds.filter(w => filled(w) || (!D.modules.length && D.worlds.length === 1));
   const listed = l => l.map((p, n) => n && p.caption.trim() ? { file: p.name, caption: p.caption.trim() } : { file: p.name });
   const entry = files => ({ voyagePlusHub: 1, page: P.slug(D.name), name: D.name.trim(), about: D.about.trim(), where: D.where.trim(), colour: D.colour,
-    worlds: shown().map(w => ({ title: w.title.trim(), link: w.link.trim(), text: w.text.trim(), ...((w.talk || '').trim() ? { talk: w.talk.trim() } : {}), uses: w.uses.map(u => u.startsWith('own:') ? u.slice(4) : u), pictures: listed((files || pics).get(w) || []) })),
+    worlds: shown().map(w => ({ title: w.title.trim(), link: w.link.trim(), text: w.text.trim(), ...((w.description || '').trim() ? { description: w.description.trim() } : {}), ...((w.talk || '').trim() ? { talk: w.talk.trim() } : {}), uses: w.uses.map(u => u.startsWith('own:') ? u.slice(4) : u), pictures: listed((files || pics).get(w) || []) })),
     modules: D.modules.map(m => ({ title: m.title.trim(), from: P.repo(m.from) ? 'github:' + P.repo(m.from) : m.from.trim(), text: m.text.trim() })) });
 
   // ---------- pictures ----------
@@ -73,7 +73,7 @@
     pics.clear(); D = { ...blank(), name: s(d.name), about: s(d.about), where: s(d.where), colour: P.COLOURS.includes(d.colour) ? d.colour : 'navy', modules: mods, worlds: [] };
     if (d.colour && D.colour !== d.colour) notes.push(`There is no colour "${d.colour}". Pick one below.`);
     for (const w of (d.worlds || []).slice(0, 12)) {
-      const x = { title: s(w.title), link: s(w.link), text: s(w.text), talk: s(w.talk), uses: [] }, name = x.title || 'A world'; D.worlds.push(x);
+      const x = { title: s(w.title), link: s(w.link), text: s(w.text), description: s(w.description), talk: s(w.talk), uses: [] }, name = x.title || 'A world'; D.worlds.push(x);
       for (const u of Array.isArray(w.uses) ? w.uses.map(s).filter(Boolean) : []) { const h = hub.modules.find(m => m.id === u) || hub.modules.find(m => m.title === u); if (mods.some(m => m.title === u)) x.uses.push(own(u)); else if (h) x.uses.push(h.id); else notes.push(`"${name}" uses ${u}, which is neither on the hub nor among your modules here.`); }
       const want = (Array.isArray(w.pictures) ? w.pictures : []).map(p => typeof p === 'string' ? { file: p } : p || {}).filter(p => s(p.file)), got = [];
       if (want.length > P.PICTURES) notes.push(`"${name}" has ${want.length} pictures. The first ${P.PICTURES} are taken.`);
@@ -87,14 +87,15 @@
   const opened = (notes, bad) => { $('opened').hidden = false; $('opened').innerHTML = `<b>${bad ? "That didn't open." : notes.length ? 'Opened. Look at this first:' : 'Opened. Look it over, tick the box at the end and save it.'}</b>${notes.length ? `<ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`; };
 
   // ---------- drawing ----------
-  const field = (l, i, k, label, max, more) => `<label class="f"><span>${label}</span>${k === 'text' ? `<textarea id="${l}${i}-${k}" data-l="${l}" data-i="${i}" data-k="${k}" maxlength="${max}">${esc(D[l][i][k])}</textarea>` : `<input id="${l}${i}-${k}" data-l="${l}" data-i="${i}" data-k="${k}" maxlength="${max}" value="${esc(D[l][i][k])}" ${more || ''}>`}`;
+  const field = (l, i, k, label, max, more) => `<label class="f"><span>${label}</span>${k === 'text' || k === 'description' ? `<textarea id="${l}${i}-${k}" data-l="${l}" data-i="${i}" data-k="${k}" maxlength="${max}" ${more || ''}>${esc(D[l][i][k] || '')}</textarea>` : `<input id="${l}${i}-${k}" data-l="${l}" data-i="${i}" data-k="${k}" maxlength="${max}" value="${esc(D[l][i][k])}" ${more || ''}>`}`;
   function rows() {
     for (const k of ['name', 'about', 'where']) $('d-' + k).value = D[k]; $('d-ok').checked = D.ok;
     $('tints').innerHTML = P.COLOURS.map(t => `<button type="button" class="c-${t}" data-tint="${t}" aria-label="${t}" aria-pressed="${t === D.colour}"></button>`).join('');
     $('worldrows').innerHTML = D.worlds.map((w, i) => `<div class="item">${D.worlds.length > 1 ? `<div class="t"><b>World ${i + 1}</b><button type="button" class="link" data-less="worlds" data-i="${i}">Remove</button></div>` : ''}
 ${field('worlds', i, 'title', 'Title', L.title)}</label>${field('worlds', i, 'link', 'Link to its page on Voyage', 200, 'inputmode="url" placeholder="https://voyage.io/world/..."')}</label>
-${field('worlds', i, 'text', "What it's about", L.text)}<small>Up to ${L.text} characters. Say what Voyage+ adds to it, too.</small></label>
-${field('worlds', i, 'talk', 'Its topic on Discord, if it has one', 160, 'inputmode="url" placeholder="https://discord.com/channels/..."')}<small>Players find it on your page. Right-click the topic on Discord, then Copy Link.</small></label>
+${field('worlds', i, 'text', 'In short', L.text)}<small>Up to ${L.text} characters, for the front page and your page. Say what Voyage+ adds, too.</small></label>
+${field('worlds', i, 'description', 'Description', L.description, 'class="long"')}<small>For the world's own page. You can paste the text of its page on Voyage. Markdown works: <code># heading</code>, <code>**bold**</code>, <code>- list</code>, <code>[link](https://...)</code>. <a href="../guides/your-page/#what-to-write-in-the-description" target="_blank">What to write</a></small></label>
+${field('worlds', i, 'talk', 'Its topic on Discord, if it has one', 160, 'inputmode="url" placeholder="https://discord.com/channels/..."')}<small>Right-click the topic on Discord, then Copy Link.</small></label>
 <div class="f"><label for="worlds${i}-pic"><b>Pictures</b></label><small>Best: 16:9, 1600 x 900 pixels. At least 1200 wide. Up to ${P.PICTURES}.</small><div class="shots" data-shots="${i}"></div><input type="file" id="worlds${i}-pic" data-pic="${i}" accept="image/png,image/jpeg,image/webp" multiple></div>
 <div class="f" ${usable().length ? '' : 'hidden'} data-usebox><b>Modules it uses</b><div class="ticks" data-uses="${i}"></div></div></div>`).join('');
     $('nomods').hidden = D.modules.length > 0; $('addmod').textContent = D.modules.length ? 'Add another module' : 'Add a module';
@@ -117,13 +118,13 @@ ${field('modules', i, 'title', 'Name', L.module)}</label>${field('modules', i, '
   function draw() {
     const c = entry(), n = P.lacks(c, s => hub.pages.includes(s)); if (!D.ok) n.push('The tick above: published worlds, and your own work or with permission');
     const v = { ...c, name: c.name || 'Your name', about: c.about || 'A sentence or two about you.', where: c.where || 'Where players can reach you',
-      worlds: c.worlds.map(w => ({ ...w, title: w.title || 'Your world', text: w.text || "What it's about." })), modules: c.modules.map(m => ({ ...m, title: m.title || 'Your module', text: m.text || 'What it does.' })) };
+      worlds: c.worlds.map(w => ({ ...w, title: w.title || 'Your world', text: w.text || 'In short, what it is about.' })), modules: c.modules.map(m => ({ ...m, title: m.title || 'Your module', text: m.text || 'What it does.' })) };
     const l = shown(), top = $('prev').scrollTop, of = i => pics.get(l[i]) || [];
     // the page itself, or the page of one of its worlds
     if (tab > v.worlds.length) tab = 0;
     $('tabs').innerHTML = ['Your page', ...v.worlds.map(w => w.title)].map((t, i) => `<button type="button" data-tab="${i}" aria-pressed="${i === tab}">${esc(t)}</button>`).join(''); $('tabs').hidden = !v.worlds.length;
-    const o = { root: '../', module: id => hub.modules.find(m => m.id === id) || null, pic: (w, i) => of(i).length ? `<img src="${of(i)[0].url}" alt="">` : '<div class="nopic">Your picture</div>', more: (w, i) => of(i).slice(1).map(u => P.figure(u.url, u.caption.trim())) };
-    $('prev').innerHTML = (tab ? P.world(v, tab - 1, o) : P.creator(v, o)).replace(/ id="line-[^"]*"/g, '');
+    const o = { root: '../', module: id => hub.modules.find(m => m.id === id) || null, pic: (w, i) => of(i).length ? `<img src="${of(i)[0].url}" alt="">` : '<div class="nopic">Your picture</div>', all: (w, i) => of(i).length ? of(i).map((u, n) => ({ src: u.url, name: n ? u.caption.trim() : '' })) : [{ html: '<div class="nopic">Your picture</div>', src: '', name: '' }] };
+    $('prev').innerHTML = (tab ? P.world(v, tab - 1, { ...o, preview: true }) : P.creator(v, o)).replace(/ id="line-[^"]*"/g, '');
     $('prev').scrollTop = top; $('after').hidden = true;
     $('slug').textContent = 'Your page: ' + $('form').dataset.address + (c.page || 'your-name');
     $('out').textContent = JSON.stringify(c, null, 1); $('save').disabled = $('copyout').disabled = n.length > 0;

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Make your hub page with an AI agent - Voyage+ hub</title>
-<meta name="description" content="A checklist to copy into your agent. It gets the text and the pictures ready, and you look them over in the form.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Voyage+ hub"><meta property="og:title" content="Make your hub page with an AI agent"><meta property="og:description" content="A checklist to copy into your agent. It gets the text and the pictures ready, and you look them over in the form."><meta property="og:url" content="https://voyageplus-hub.github.io/guides/your-page/"><meta property="og:image" content="https://voyageplus-hub.github.io/art/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>Make your hub page - Voyage+ hub</title>
+<meta name="description" content="What you can put on it, and a checklist that lets your AI agent do the work.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voyage+ hub"><meta property="og:title" content="Make your hub page"><meta property="og:description" content="What you can put on it, and a checklist that lets your AI agent do the work."><meta property="og:url" content="https://voyageplus-hub.github.io/guides/your-page/"><meta property="og:image" content="https://voyageplus-hub.github.io/art/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://voyageplus-hub.github.io/guides/your-page/">
 <link rel="icon" href="../../icon.png">
 <link rel="stylesheet" href="../../style.css">
@@ -16,7 +16,64 @@
 <a class="btn gold skip" href="#main">Skip to the page</a>
 <header class="top"><div class="wrap"><a class="logo" href="../../"><img src="../../icon.png" alt="">Voyage+ hub</a><nav aria-label="Main"><a href="../../#worlds">Worlds</a><a href="../../#creators">Creators</a><a href="../../#guides">Guides</a></nav><button type="button" class="theme" id="theme" aria-label="Switch the theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 9.8 9.8 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M11 1.8h2v3.4h-2zM11 18.8h2v3.4h-2zM1.8 11h3.4v2H1.8zM18.8 11h3.4v2h-3.4zM4.1 5.5l1.4-1.4 2.4 2.4-1.4 1.4zM16.1 17.5l1.4-1.4 2.4 2.4-1.4 1.4zM5.5 19.9l-1.4-1.4 2.4-2.4 1.4 1.4zM17.5 7.9l-1.4-1.4 2.4-2.4 1.4 1.4z"/></svg></button><a class="btn gold" href="../../get/">Get Voyage+</a></div></header>
 <main id="main">
-<div class="band"><div class="wrap"><div class="t"><h1>Make your hub page with an AI agent</h1><div class="row"><button type="button" class="gold" data-file="guide.md">Copy the whole guide</button><a class="btn pale" href="guide.md" download="voyage_plus_your_page.md">Download it</a></div></div><img src="../../art/one-new.webp" alt=""></div></div><div class="wrap guide"><nav class="toc" aria-label="In this guide"><a href="#the-job">The job</a><a href="#1-ask-your-human">1. Ask your human</a><a href="#2-check-the-worlds">2. Check the worlds</a><a href="#3-check-the-modules">3. Check the modules</a><a href="#4-get-the-pictures-ready">4. Get the pictures ready</a><a href="#5-write-page-json">5. Write page.json</a><a href="#6-check-your-work">6. Check your work</a><a href="#7-hand-it-over">7. Hand it over</a></nav><article class="md"><p>Your agent gets the text and the pictures ready. You look at the page, then send it.</p>
+<div class="band"><div class="wrap"><div class="t"><h1>Make your hub page</h1><div class="row"><button type="button" class="gold" data-file="guide.md">Copy the whole guide</button><a class="btn pale" href="guide.md" download="voyage_plus_your_page.md">Download it</a></div></div><img src="../../art/one-new.webp" alt=""></div></div><div class="wrap guide"><nav class="toc" aria-label="In this guide"><a href="#what-you-can-put-on-it">What you can put on it</a><a href="#let-an-ai-agent-do-it">Let an AI agent do it</a><a href="#the-job">The job</a><a href="#1-ask-your-human">1. Ask your human</a><a href="#2-check-the-worlds">2. Check the worlds</a><a href="#3-check-the-modules">3. Check the modules</a><a href="#4-get-the-pictures-ready">4. Get the pictures ready</a><a href="#5-write-page-json">5. Write page.json</a><a href="#6-check-your-work">6. Check your work</a><a href="#7-hand-it-over">7. Hand it over</a></nav><article class="md"><h2 id="what-you-can-put-on-it">What you can put on it</h2>
+<p>Your own page has your name, a line or two about you, and how players reach you. Below that comes a short entry for each of your worlds.</p>
+<p>Each world also gets a page of its own, with a link you can share:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Short text</td>
+<td>What the player does, and what Voyage+ adds. 300 characters.</td>
+</tr>
+<tr>
+<td>Pictures</td>
+<td>Up to six. The first one carries the title, the others show the game, each with a caption.</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>As much as you like, up to 10,000 characters, with headings, bold text, lists and links (Markdown).</td>
+</tr>
+<tr>
+<td>Links</td>
+<td>The world&#39;s page on Voyage, and its topic on Discord.</td>
+</tr>
+<tr>
+<td>Modules</td>
+<td>The Voyage+ modules it needs. Players install them from your page with one click.</td>
+</tr>
+</tbody></table>
+</div><h3 id="what-to-write-in-the-description">What to write in the description</h3>
+<p>The easiest start is the text of your world&#39;s page on Voyage: paste it as it is. Players mostly want to know:</p>
+<ul>
+<li><strong>What it is about:</strong> who you play, where, and what goes wrong</li>
+<li><strong>What Voyage+ adds:</strong> the dice, screens or rules they won&#39;t get without it</li>
+<li><strong>How a game begins:</strong> the story starts, ready-made heroes, or your own hero</li>
+<li><strong>With friends:</strong> how many can play, and who needs Voyage+</li>
+<li><strong>What to expect:</strong> the age rating, and anything some players would rather avoid</li>
+</ul>
+<p>Leave out how to install. The page has a button for that.</p>
+<p>A short one can look like this:</p>
+<pre><code>You inherit a farm, and everything it owes.
+
+## What Voyage+ adds
+
+- **A calendar:** twelve months, and the fields follow them
+- **Promises:** the village keeps count of yours
+
+## How it begins
+
+Pick one of three farms, or **write your own**.
+
+*For everyone. Best alone or with one friend.*
+</code></pre>
+<p>You can fill in the form yourself at <a href="https://voyageplus-hub.github.io/new/">https://voyageplus-hub.github.io/new/</a>, or let an AI agent do it.</p>
+<h2 id="let-an-ai-agent-do-it">Let an AI agent do it</h2>
+<p>Your agent gets the text and the pictures ready. You look at the page, then send it.</p>
 <ol>
 <li>Copy this whole guide into your agent.</li>
 <li>Tell it which Voyage worlds and modules are yours, and give it your pictures.</li>
@@ -42,9 +99,10 @@
 <ul>
 <li><input disabled="" type="checkbox"> Each world is published on Voyage. Drafts and private worlds are turned down.</li>
 <li><input disabled="" type="checkbox"> The link is the world&#39;s own page and looks like <code>https://voyage.io/world/AbCdEf12_-x9/harvest-year</code>. It opens in a browser that isn&#39;t signed in.</li>
-<li><input disabled="" type="checkbox"> The text says who the player is and what they do, then what Voyage+ adds. It has 300 characters at most.</li>
+<li><input disabled="" type="checkbox"> The short text says who the player is and what they do, then what Voyage+ adds. It has 300 characters at most.</li>
+<li><input disabled="" type="checkbox"> The description is your human&#39;s own text, in Markdown. Ask for it, or whether to take the text of the world&#39;s page on Voyage, and keep their words. It leaves out how to install. It has 10,000 characters at most.</li>
 <li><input disabled="" type="checkbox"> Every feature in the text is in the world today.</li>
-<li><input disabled="" type="checkbox"> A world rated Mature says &quot;Mature.&quot; at the end of its text.</li>
+<li><input disabled="" type="checkbox"> A world rated Mature says &quot;Mature.&quot; at the end of its short text.</li>
 <li><input disabled="" type="checkbox"> Every module the world needs is in <code>uses</code>.</li>
 </ul>
 <h2 id="3-check-the-modules">3. Check the modules</h2>
@@ -105,6 +163,7 @@
    &quot;title&quot;: &quot;Harvest Year&quot;,
    &quot;link&quot;: &quot;https://voyage.io/world/AbCdEf12_-x9/harvest-year&quot;,
    &quot;text&quot;: &quot;Four fields, one ox and a debt due at first snow. Voyage+ adds a calendar: the seasons turn while you work, and the village remembers what you promised.&quot;,
+   &quot;description&quot;: &quot;You inherit a farm and what it owes.\n\n## What Voyage+ adds\n\n- **A calendar:** twelve months, four seasons\n- **Promises:** the village keeps count&quot;,
    &quot;talk&quot;: &quot;https://discord.com/channels/111111111111111111/222222222222222222&quot;,
    &quot;uses&quot;: [&quot;Calendar&quot;],
    &quot;pictures&quot;: [
@@ -188,7 +247,12 @@
 <tr>
 <td><code>text</code></td>
 <td>yes</td>
-<td>Up to 300 characters.</td>
+<td>The short text, up to 300 characters. It is on the front page and the creator&#39;s page.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>For the world&#39;s own page: Markdown, up to 10,000 characters. Headings, bold, italics, lists, quotes, code and https links work. Pictures and HTML don&#39;t. A line break in JSON is <code>\n</code>.</td>
 </tr>
 <tr>
 <td><code>talk</code></td>

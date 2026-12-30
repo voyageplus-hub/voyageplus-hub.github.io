@@ -21,13 +21,19 @@ To change a page that is already there, run the same command with `--replace` at
 
 ## The top of the front page
 
-The worlds, one at a time, with small pictures under them to switch (`src\show.js`). Each visit starts at another one, picked at random. Dungeons And Dragons has a drawn picture there (`"header": "crowd"` in `creators\sephii.json`). The others show their main picture beside their creator's colour.
+The worlds, one at a time, with small pictures under them to switch (`src\show.js`). Each visit starts at another one, picked at random. The dots at the foot of the picture show the world's other pictures before anybody opens its page. Dungeons And Dragons starts with a drawn picture (`"header": "crowd"` in `creators\sephii.json`), the others with their main picture.
 
 ## A creator's page, and a page for each world
 
-A creator's page has one short line for each world: its main picture, its text and one button. **Details** or a click on the picture opens the world's own page, like `/kaleidoarc/persona-neon-greed-voyage-edition/`, with all its pictures, its links on Voyage and Discord, and its module. That address is good for sharing: Discord shows the world's picture under it.
+A creator's page has one short line for each world: its main picture, its short text and one button. **Details** or a click on the picture opens the world's own page, like `/kaleidoarc/persona-neon-greed-voyage-edition/`: all its pictures, its description, its links on Discord and Voyage, its module, and the creator's other worlds. That address is good for sharing: Discord shows the world's picture under it.
 
-A world's address comes from its title and stays when the title changes (`"page"` in the creator's file), as long as its link on Voyage is the same. A module that belongs to one of the creator's worlds is told about on that world's page only. A module without a world of its own gets a line on the creator's page.
+The description is Markdown (`"description"` in the creator's file, up to 10,000 characters). Creators can paste the text of their page on Voyage as it is. `T.md` in `src\templates.js` turns it into the page: HTML stays plain text, links are https only, pictures are left out, and a first heading that repeats the title is dropped.
+
+A world's address comes from its title and stays when the title changes (`"page"` in the creator's file), as long as its link on Voyage is the same. "(Voyage+ Edition)" at the end of a title is not shown, since every world here is one. A module that belongs to one of the creator's worlds is told about on that world's page only. A module without a world of its own gets a line on the creator's page.
+
+## Icons
+
+`src\art\i-talk.svg` stands before Discord links and `src\art\i-out.svg` before Voyage links. They take the colour of the text. To use another icon, put a one-colour SVG there under the same name and build.
 
 ## Install, Update and Play
 

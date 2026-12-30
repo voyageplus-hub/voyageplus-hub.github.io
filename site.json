@@ -6,7 +6,7 @@
   "guides": [
     { "file": "playing.md", "title": "Playing with Voyage+", "line": "Friends, modules, updates, and what to do when something doesn't start.", "group": "Playing" },
     { "file": "modules.md", "title": "Modules, the full guide", "line": "Part B is for world makers: how your world names the modules it uses.", "group": "Making a world", "hash": "part-b-for-world-makers", "label": "Use a module in your world" },
-    { "file": "your-page.md", "title": "Make your hub page with an AI agent", "line": "A checklist to copy into your agent. It gets the text and the pictures ready, and you look them over in the form.", "group": "Making a world", "copy": true, "art": "new" },
+    { "file": "your-page.md", "title": "Make your hub page", "line": "What you can put on it, and a checklist that lets your AI agent do the work.", "group": "Making a world", "copy": true, "art": "new" },
     { "file": "ai-agents.md", "title": "Build a module with an AI agent", "line": "Copy the whole guide into your agent and tell it what you want. It holds everything needed for a working module.", "group": "Making a module", "copy": true },
     { "file": "updates.md", "title": "Send updates to your players", "line": "Set it up once, then three files for each new version.", "group": "Making a module" }
   ]
