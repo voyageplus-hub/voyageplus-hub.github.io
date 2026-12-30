@@ -25,7 +25,7 @@ The worlds, one at a time, with small pictures under them (`src\show.js`): a pic
 
 ## A creator's page, and a page for each world
 
-A creator's page has one short line for each world: its main picture, its short text and one button. **Details** or a click on the picture opens the world's own page, like `/kaleidoarc/persona-neon-greed-voyage-edition/`: all its pictures, its description, its links on Discord and Voyage, its module, and the creator's other worlds. That address is good for sharing: Discord shows the world's picture under it.
+A creator's page has one short line for each world: its main picture, its short text and one button. A click on a picture opens it large, here and everywhere else. **Details** or the world's name opens the world's own page, like `/kaleidoarc/persona-neon-greed-voyage-edition/`: all its pictures, its description, its links on Discord and Voyage, its module, and the creator's other worlds. The button at its top leads back to the page the visitor came from, or to all worlds. That address is good for sharing: Discord shows the world's picture under it.
 
 The description is Markdown (`"description"` in the creator's file, up to 10,000 characters). Creators can paste the text of their page on Voyage as it is. `T.md` in `src\templates.js` turns it into the page: HTML stays plain text, links are https only, pictures are left out, and a first heading that repeats the title is dropped.
 
