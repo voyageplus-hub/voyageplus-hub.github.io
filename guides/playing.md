@@ -14,7 +14,7 @@ Voyage+ is a free add-on for your browser. Worlds made for it get their own rule
 Voyage+ runs in Vivaldi and Titanium on Android. [The steps are here](../../get/), under Android phone. It is made for computers first, so some screens are tight on a phone.
 
 - To open the panel or the Options, tap the browser's Extensions button, then Voyage+.
-- Modules need **Allow User Scripts**: the browser's extensions page, then **Details** under Voyage+.
+- Modules need **Allow User Scripts**: the browser's extensions page, then **Details** under Voyage+. [See it](../install-module/#turn-on-allow-user-scripts)
 - iPhones and iPads can't run it.
 
 ## Play with friends
@@ -36,21 +36,9 @@ What joined players do not have yet:
 
 ## Add a module from another creator
 
-A module is a small program by another creator, such as a calendar or a world's own rules. It runs only in worlds that use it. When a world needs one you don't have, a notice on the Voyage page tells you.
+A module is a small program by another creator, such as a calendar or a world's own rules. When a world needs one you don't have, a notice on the Voyage page tells you.
 
-**Once**, let your browser run modules:
-
-1. Open your browser's extensions page and click **Details** under Voyage+.
-2. Turn on **Allow User Scripts**.
-
-**For each module:**
-
-1. Click the Voyage+ button in the toolbar, then **Options**.
-2. Find the part for modules from other creators. Paste the module's link and click **Check link**.
-3. Read the card. It says who made the module and what it can do. Then click **Install**.
-4. Reload your Voyage tab.
-
-A module is a program, and it runs on Voyage's page while you are signed in. Add modules only from creators you trust. If a module ever asks for a password or a payment, don't give it, and remove the module.
+[Install a module](../install-module/) shows each step with pictures, and where to find the switch **Allow User Scripts**.
 
 ## Updates
 
@@ -70,7 +58,7 @@ If the browser does not let the page write the folder (Brave does not unless you
 - **Voyage+ does not seem to run in a game:** open its panel and read what it says. Check that Voyage+ is switched on under Options, then reload the Voyage tab.
 - **The panel says it is not connected to this page:** reload the Voyage tab. It was open before Voyage+ was installed or updated.
 - **Something acts twice or oddly after an update:** two copies of Voyage+ cannot run on the same page. Switch the older one off on the extensions page.
-- **A module does not start:** check that **Allow User Scripts** is on for Voyage+. Reinstalling Voyage+ turns it off again.
+- **A module does not start:** check that [Allow User Scripts](../install-module/#turn-on-allow-user-scripts) is on for Voyage+. Reinstalling Voyage+ turns it off again.
 
 To report a problem, open **Report a bug** in the side panel. It makes a text file. Send it with your browser and its version, the world, whether you hosted or joined, and what happened.
 

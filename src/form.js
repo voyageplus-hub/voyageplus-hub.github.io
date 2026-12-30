@@ -8,6 +8,7 @@
   const world = () => ({ title: '', link: '', text: '', description: '', talk: '', uses: [] }), mod = () => ({ title: '', from: '', text: '' });
   const blank = () => ({ name: '', about: '', where: '', colour: 'navy', ok: false, worlds: [world()], modules: [] });
   let D = blank(), hub = { pages: [], modules: [] }, tab = 0;   // tab: what the preview shows, 0 the page, then its worlds
+  let me = null;   // the creator's own picture: { name, bytes, type, url, w, h, i }
   const pics = new Map();   // world -> its pictures, the main one first: [{ name, caption, bytes, type, url, w, h }]
   try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.worlds) && Array.isArray(o.modules)) D = Object.assign(blank(), o); } catch (e) {}
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
@@ -16,7 +17,7 @@
   // an untouched world row does not count when the creator only has modules
   const shown = () => D.worlds.filter(w => filled(w) || (!D.modules.length && D.worlds.length === 1));
   const listed = l => l.map((p, n) => n && p.caption.trim() ? { file: p.name, caption: p.caption.trim() } : { file: p.name });
-  const entry = files => ({ voyagePlusHub: 1, page: P.slug(D.name), name: D.name.trim(), about: D.about.trim(), where: D.where.trim(), colour: D.colour,
+  const entry = (files, face) => ({ voyagePlusHub: 1, page: P.slug(D.name), name: D.name.trim(), about: D.about.trim(), where: D.where.trim(), colour: D.colour, ...(face || me ? { picture: face || me.name } : {}),
     worlds: shown().map(w => ({ title: w.title.trim(), link: w.link.trim(), text: w.text.trim(), ...((w.description || '').trim() ? { description: w.description.trim() } : {}), ...((w.talk || '').trim() ? { talk: w.talk.trim() } : {}), uses: w.uses.map(u => u.startsWith('own:') ? u.slice(4) : u), pictures: listed((files || pics).get(w) || []) })),
     modules: D.modules.map(m => ({ title: m.title.trim(), from: P.repo(m.from) ? 'github:' + P.repo(m.from) : m.from.trim(), text: m.text.trim() })) });
 
@@ -34,6 +35,13 @@
     const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(p.i, 0, 0, c.width, c.height);
     const to = (t, q) => new Promise(ok => c.toBlob(ok, t, q)); let b = await to('image/webp', .86); if (!b || b.type !== 'image/webp') b = await to('image/jpeg', .88);
     return { ...p, bytes: new Uint8Array(await b.arrayBuffer()), type: b.type };
+  }
+
+  // the creator's own picture: a square from the middle, 640 pixels
+  async function square(p) {
+    const a = Math.min(p.w, p.h), n = Math.min(640, a), c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(p.i, (p.w - a) / 2, (p.h - a) / 2, a, a, 0, 0, n, n);
+    const to = (t, q) => new Promise(ok => c.toBlob(ok, t, q)); let b = await to('image/webp', .88); if (!b || b.type !== 'image/webp') b = await to('image/jpeg', .9);
+    return { bytes: new Uint8Array(await b.arrayBuffer()), kind: b.type === 'image/webp' ? 'webp' : 'jpg' };
   }
 
   // ---------- zip: written without compression, read with or without ----------
@@ -70,17 +78,18 @@
     if (!d) { opened([...notes, broken || 'There is no page.json in what you chose. Choose it together with your pictures.'], true); return; }
     const s = v => typeof v === 'string' ? v.trim() : '', shots = files.filter(f => kind(f.bytes)), used = new Set();
     await known; const mods = (Array.isArray(d.modules) ? d.modules : []).slice(0, 12).map(m => ({ title: s(m.title), from: s(m.from), text: s(m.text) }));
-    pics.clear(); D = { ...blank(), name: s(d.name), about: s(d.about), where: s(d.where), colour: P.COLOURS.includes(d.colour) ? d.colour : 'navy', modules: mods, worlds: [] };
+    pics.clear(); me = null; D = { ...blank(), name: s(d.name), about: s(d.about), where: s(d.where), colour: P.COLOURS.includes(d.colour) ? d.colour : 'navy', modules: mods, worlds: [] };
     if (d.colour && D.colour !== d.colour) notes.push(`There is no colour "${d.colour}". Pick one below.`);
+    if (s(d.picture)) { const f = shots.find(f => P.fileKey(f.name) === P.fileKey(s(d.picture))); if (!f) notes.push(`Your own picture, ${s(d.picture)}, is missing. Choose it together with page.json.`); else { used.add(f); me = await picture(f.name.replace(/^.*\//, ''), f.bytes); if (!me) notes.push(f.name + " can't be shown. Save it as JPG, PNG or WebP."); } }
     for (const w of (d.worlds || []).slice(0, 12)) {
       const x = { title: s(w.title), link: s(w.link), text: s(w.text), description: s(w.description), talk: s(w.talk), uses: [] }, name = x.title || 'A world'; D.worlds.push(x);
-      for (const u of Array.isArray(w.uses) ? w.uses.map(s).filter(Boolean) : []) { const h = hub.modules.find(m => m.id === u) || hub.modules.find(m => m.title === u); if (mods.some(m => m.title === u)) x.uses.push(own(u)); else if (h) x.uses.push(h.id); else notes.push(`"${name}" uses ${u}, which is neither on the hub nor among your modules here.`); }
+      for (const u of Array.isArray(w.uses) ? w.uses.map(s).filter(Boolean) : []) { const h = hub.modules.find(m => m.id === u) || hub.modules.find(m => m.title === u); if (mods.some(m => m.title === u)) x.uses.push(own(u)); else if (h) x.uses.push(h.id); else notes.push(`"${name}" uses ${u}, which is neither on the Hub nor among your modules here.`); }
       const want = (Array.isArray(w.pictures) ? w.pictures : []).map(p => typeof p === 'string' ? { file: p } : p || {}).filter(p => s(p.file)), got = [];
       if (want.length > P.PICTURES) notes.push(`"${name}" has ${want.length} pictures. The first ${P.PICTURES} are taken.`);
       for (const p of want.slice(0, P.PICTURES)) { const f = shots.find(f => !used.has(f) && P.fileKey(f.name) === P.fileKey(p.file)); if (!f) { notes.push(`The picture ${p.file} for "${name}" is missing. Choose it together with page.json.`); continue; } used.add(f); const q = await picture(f.name.replace(/^.*\//, ''), f.bytes, s(p.caption)); if (q) got.push(q); else notes.push(f.name + " can't be shown. Save it as JPG, PNG or WebP."); }
       if (got.length) pics.set(x, got);
     }
-    for (const f of shots) if (!used.has(f)) notes.push(`${f.name} is in no world's "pictures".`);
+    for (const f of shots) if (!used.has(f)) notes.push(`${f.name} is named nowhere in page.json.`);
     if (!D.worlds.length && !mods.length) D.worlds.push(world());
     rows(); keep(); draw(); opened(notes);
   }
@@ -91,7 +100,7 @@
   function rows() {
     for (const k of ['name', 'about', 'where']) $('d-' + k).value = D[k]; $('d-ok').checked = D.ok;
     $('tints').innerHTML = P.COLOURS.map(t => `<button type="button" class="c-${t}" data-tint="${t}" aria-label="${t}" aria-pressed="${t === D.colour}"></button>`).join('');
-    $('worldrows').innerHTML = D.worlds.map((w, i) => `<div class="item">${D.worlds.length > 1 ? `<div class="t"><b>World ${i + 1}</b><button type="button" class="link" data-less="worlds" data-i="${i}">Remove</button></div>` : ''}
+    face(); $('worldrows').innerHTML = D.worlds.map((w, i) => `<div class="item">${D.worlds.length > 1 ? `<div class="t"><b>World ${i + 1}</b><button type="button" class="link" data-less="worlds" data-i="${i}">Remove</button></div>` : ''}
 ${field('worlds', i, 'title', 'Title', L.title)}</label>${field('worlds', i, 'link', 'Link to its page on Voyage', 200, 'inputmode="url" placeholder="https://voyage.io/world/..."')}</label>
 ${field('worlds', i, 'text', 'In short', L.text)}<small>Up to ${L.text} characters, for the front page and your page. Say what Voyage+ adds, too.</small></label>
 ${field('worlds', i, 'description', 'Description', L.description, 'class="long"')}<small>For the world's own page. You can paste the text of its page on Voyage. Markdown works: <code># heading</code>, <code>**bold**</code>, <code>- list</code>, <code>[link](https://...)</code>. <a href="../guides/your-page/#what-to-write-in-the-description" target="_blank">What to write</a></small></label>
@@ -102,6 +111,10 @@ ${field('worlds', i, 'talk', 'Its topic on Discord, if it has one', 160, 'inputm
     $('modrows').innerHTML = D.modules.map((m, i) => `<div class="item"><div class="t"><b>${D.modules.length > 1 ? 'Module ' + (i + 1) : 'Module'}</b><button type="button" class="link" data-less="modules" data-i="${i}">Remove</button></div>
 ${field('modules', i, 'title', 'Name', L.module)}</label>${field('modules', i, 'from', 'Its GitHub address', 160, 'inputmode="url" placeholder="github.com/tom/calendar"')}<small>We read its version, permissions and key from there.</small></label>${field('modules', i, 'text', 'What it does', L.does)}</label></div>`).join('');
     ticks(); D.worlds.forEach((w, i) => shots(i));
+  }
+  function face() {
+    const odd = me ? [Math.abs(me.w / me.h - 1) > .03 ? "It isn't square, so its edges are cut off" : '', Math.min(me.w, me.h) < 400 ? 'It is small and will look soft' : ''].filter(Boolean) : [];
+    $('me').innerHTML = me ? `<div class="shot1 me"><img src="${me.url}" alt=""><div><small class="${odd.length ? 'odd' : 'fits'}">${me.w} x ${me.h} pixels. ${odd.length ? odd.join('. ') + '.' : 'It fits.'}</small><div class="row"><button type="button" class="link" id="nome">Remove<span class="sr"> your picture</span></button></div></div></div>` : ''; $('d-pic').hidden = !!me;
   }
   function ticks() {
     const l = usable();
@@ -123,7 +136,7 @@ ${field('modules', i, 'title', 'Name', L.module)}</label>${field('modules', i, '
     // the page itself, or the page of one of its worlds
     if (tab > v.worlds.length) tab = 0;
     $('tabs').innerHTML = ['Your page', ...v.worlds.map(w => w.title)].map((t, i) => `<button type="button" data-tab="${i}" aria-pressed="${i === tab}">${esc(t)}</button>`).join(''); $('tabs').hidden = !v.worlds.length;
-    const o = { root: '../', module: id => hub.modules.find(m => m.id === id) || null, pic: (w, i) => of(i).length ? `<img src="${of(i)[0].url}" alt="">` : '<div class="nopic">Your picture</div>', all: (w, i) => of(i).length ? of(i).map((u, n) => ({ src: u.url, name: n ? u.caption.trim() : '' })) : [{ html: '<div class="nopic">Your picture</div>', src: '', name: '' }] };
+    const o = { root: '../', me: me && me.url, module: id => hub.modules.find(m => m.id === id) || null, pic: (w, i) => of(i).length ? `<img src="${of(i)[0].url}" alt="">` : '<div class="nopic">Your picture</div>', all: (w, i) => of(i).length ? of(i).map((u, n) => ({ src: u.url, name: n ? u.caption.trim() : '' })) : [{ html: '<div class="nopic">Your picture</div>', src: '', name: '' }] };
     $('prev').innerHTML = (tab ? P.world(v, tab - 1, { ...o, preview: true }) : P.creator(v, o)).replace(/ id="line-[^"]*"/g, '');
     $('prev').scrollTop = top; $('after').hidden = true;
     $('slug').textContent = 'Your page: ' + $('form').dataset.address + (c.page || 'your-name');
@@ -136,7 +149,8 @@ ${field('modules', i, 'title', 'Name', L.module)}</label>${field('modules', i, '
     try {
       const names = new Map(), files = [], page = P.slug(D.name);
       for (const w of shown()) { const l = []; for (const p of pics.get(w) || []) { const q = await ready(p), name = `${P.slug(w.title) || 'world'}-${l.length + 1}.${q.type === 'image/webp' ? 'webp' : q.type === 'image/png' ? 'png' : 'jpg'}`; let n = name, k = 2; while (files.some(f => f.name === n)) n = name.replace('.', `-${k++}.`); files.push({ name: n, bytes: q.bytes }); l.push({ ...p, name: n }); } names.set(w, l); }
-      const z = zip([{ name: 'page.json', bytes: new TextEncoder().encode(JSON.stringify(entry(names), null, 1) + '\n') }, ...files]), a = document.createElement('a'), url = URL.createObjectURL(z);
+      let own = ''; if (me) { const q = await square(me); own = 'me.' + q.kind; files.unshift({ name: own, bytes: q.bytes }); }
+      const z = zip([{ name: 'page.json', bytes: new TextEncoder().encode(JSON.stringify(entry(names, own), null, 1) + '\n') }, ...files]), a = document.createElement('a'), url = URL.createObjectURL(z);
       a.href = url; a.download = page + '-hub.zip'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
       said(`Saved as ${page}-hub.zip, ${(z.size / 1048576).toFixed(1)} MB.${z.size > 9.5e6 ? ' Discord may refuse a file this large. Take out a few pictures if it does.' : ''} Now post that file`);
     } catch (e) { said("It couldn't be saved here. Copy the text below instead, and post it with your pictures"); }
@@ -147,6 +161,7 @@ ${field('modules', i, 'title', 'Name', L.module)}</label>${field('modules', i, '
   $('form').addEventListener('input', async e => {
     const t = e.target, d = t.dataset;
     if (t.id === 'openfile') { const l = [...t.files]; t.value = ''; if (l.length) await open(l); return; }
+    if (t.id === 'd-pic') { const f = t.files[0]; t.value = ''; if (f) { const p = await picture(f.name, new Uint8Array(await f.arrayBuffer())); if (p) me = p; face(); draw(); if (!p) $('me').innerHTML = `<small class="odd">${esc(f.name)} can't be shown. Save it as JPG, PNG or WebP.</small>`; } return; }
     if (d.pic !== undefined) {
       const i = +d.pic, w = D.worlds[i], l = pics.get(w) || [], files = [...t.files]; t.value = '';
       for (const f of files.slice(0, P.PICTURES - l.length)) { const p = await picture(f.name, new Uint8Array(await f.arrayBuffer())); if (p) l.push(p); }
@@ -165,7 +180,8 @@ ${field('modules', i, 'title', 'Name', L.module)}</label>${field('modules', i, '
     if (d.tint) { D.colour = d.tint; rows(); $('tints').querySelector('[aria-pressed=true]').focus(); }
     else if (d.more) { D[d.more].push(d.more === 'worlds' ? world() : mod()); rows(); $(d.more + (D[d.more].length - 1) + '-title').focus(); }
     else if (d.less) { const o = D[d.less].splice(+d.i, 1)[0]; pics.delete(o); if (d.less === 'modules') D.worlds.forEach(w => { w.uses = w.uses.filter(u => u !== own(o.title)); }); rows(); $(d.less === 'modules' ? 'addmod' : 'addworld').focus(); }
-    else if (b.id === 'clear') { D = blank(); pics.clear(); $('opened').hidden = true; rows(); $('d-name').focus(); }
+    else if (b.id === 'nome') { me = null; face(); draw(); $('d-pic').focus(); return; }
+    else if (b.id === 'clear') { D = blank(); pics.clear(); me = null; $('opened').hidden = true; rows(); $('d-name').focus(); }
     else if (b.id === 'save') return save();
     else if (b.id === 'copyout') { try { await navigator.clipboard.writeText('```json\n' + $('out').textContent + '\n```'); said('Copied. Now paste it'); } catch (x) { said('Your browser blocked the copy. Select the text and copy it by hand, then post it'); } return; }
     else return;

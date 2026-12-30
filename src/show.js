@@ -6,8 +6,21 @@
   'use strict';
   const all = (s, e) => [...(e || document).querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const turn = (row, left, quick) => row.scrollTo({ left, behavior: quick || calm ? 'instant' : 'smooth' });
+  // past the last part comes the first, sliding on the same way: a copy of it stands at the end of the row for the ride, and
+  // once it is in view the row jumps to the real one, which looks the same. The other way round before the first
+  const going = new Map();   // row -> what ends its ride at once
+  const round = (row, parts, step) => {
+    const last = parts.length - 1, to = parts[step > 0 ? 0 : last], from = parts[step > 0 ? last : 0], twin = to.cloneNode(true), left = p => p.offsetLeft - row.firstElementChild.offsetLeft;
+    twin.inert = true; twin.setAttribute('aria-hidden', 'true'); for (const e of [twin, ...all('[id]', twin)]) e.removeAttribute('id'); for (const e of all('img[data-src]', twin)) if (!e.closest('.frame') || e.closest('.frame') === twin) e.src = e.dataset.src;
+    if (step > 0) row.append(twin); else row.prepend(twin);
+    turn(row, left(from), true); const a = to.querySelector('.reel'), b = twin.querySelector('.reel'); if (a && b) b.scrollLeft = a.scrollLeft;
+    // the jump to the start of the ride ends a scroll too: only the copy in view ends the ride
+    const goal = left(twin), there = () => { if (Math.abs(row.scrollLeft - goal) < 2) end(); };
+    const end = () => { if (!going.has(row)) return; going.delete(row); clearTimeout(late); row.removeEventListener('scroll', there); twin.remove(); turn(row, to.offsetLeft - parts[0].offsetLeft, true); };
+    going.set(row, end); row.addEventListener('scroll', there, { passive: true }); const late = setTimeout(end, 1500); requestAnimationFrame(() => { if (going.get(row) === end) turn(row, goal); });
+  };
   // calls back with the number of the part in view once the row has come to rest
-  const rest = (row, parts, f) => { let wait = 0; row.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { let best = 0; const far = i => Math.abs(parts[i].offsetLeft - parts[0].offsetLeft - row.scrollLeft); parts.forEach((p, i) => { if (far(i) < far(best)) best = i; }); f(best); }, 90); }, { passive: true }); };
+  const rest = (row, parts, f) => { let wait = 0; row.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { if (going.has(row)) return; let best = 0; const far = i => Math.abs(parts[i].offsetLeft - parts[0].offsetLeft - row.scrollLeft); parts.forEach((p, i) => { if (far(i) < far(best)) best = i; }); f(best); }, 90); }, { passive: true }); };
   // in a row of small pictures, the marked one stays in sight
   const see = p => { const box = p && p.closest('.picks'); if (box && box.scrollWidth > box.clientWidth) box.scrollLeft = p.offsetLeft - box.offsetLeft - 40; };
   const only = (l, i) => l.forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
@@ -19,13 +32,13 @@
     if (frames.length < 2) { views.set(reel, { go() {} }); continue; }
     let now = 0; const load = i => { const p = frames[i] && frames[i].querySelector('img[data-src]'); if (p) { p.src = p.dataset.src; p.removeAttribute('data-src'); } };
     const mark = (i, first) => { now = i; if (!first || strip) { load(i); load(i + 1); } only(dots, i); frames.forEach((f, n) => { f.tabIndex = n === i ? 0 : -1; }); if (strip) see(dots[i]); else dots.forEach((d, n) => { d.tabIndex = n === i ? 0 : -1; }); if (text) text.textContent = dots[i].dataset.name; };
-    const go = (i, quick) => { i = Math.max(0, Math.min(frames.length - 1, i)); mark(i); turn(reel, frames[i].offsetLeft - frames[0].offsetLeft, quick); };
+    const go = (i, quick) => { if (going.has(reel)) going.get(reel)(); i = Math.max(0, Math.min(frames.length - 1, i)); mark(i); turn(reel, frames[i].offsetLeft - frames[0].offsetLeft, quick); };
     // the pictures after the first come when somebody turns to them
     for (const e of ['pointerenter', 'touchstart', 'focusin']) v.addEventListener(e, () => load(now + 1), { once: true, passive: true });
     rest(reel, frames, i => { if (i !== now) mark(i); });
     for (const d of dots) d.addEventListener('click', () => go(+d.dataset.pic));
     // the arrows at the sides go round: after the last picture comes the first
-    for (const b of all('.flip', v)) b.addEventListener('click', () => { const to = now + +b.dataset.flip, i = (to + frames.length) % frames.length; go(i, i !== to); });
+    for (const b of all('.flip', v)) b.addEventListener('click', () => { if (going.has(reel)) going.get(reel)(); const step = +b.dataset.flip, to = now + step, i = (to + frames.length) % frames.length; if (i === to || calm) { go(i, i !== to); return; } mark(i); round(reel, frames, step); });
     if (!strip) v.querySelector('.dots').addEventListener('keydown', e => { const to = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: frames.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); go(to); dots[now].focus(); });
     addEventListener('resize', () => go(now, true)); mark(0, true); v.classList.add('on'); views.set(reel, { go });
   }
@@ -35,9 +48,9 @@
   if (row) {
     const slides = all('.slide', row), picks = all('[data-to]'); let now = 0;
     const mark = i => { now = i; only(picks, i); see(picks[i]); history.replaceState({ world: i }, ''); };
-    const go = (i, quick) => { i = (i + slides.length) % slides.length; turn(row, slides[i].offsetLeft - slides[0].offsetLeft, quick); mark(i); };
+    const go = (i, quick) => { if (going.has(row)) going.get(row)(); i = (i + slides.length) % slides.length; turn(row, slides[i].offsetLeft - slides[0].offsetLeft, quick); mark(i); };
     rest(row, slides, i => { if (i !== now) mark(i); });
-    document.addEventListener('click', e => { const b = e.target.closest('[data-to],[data-step]'); if (!b) return; if (b.dataset.to) go(+b.dataset.to); else go(now + +b.dataset.step); });
+    document.addEventListener('click', e => { const b = e.target.closest('[data-to],[data-step]'); if (!b) return; if (b.dataset.to) { go(+b.dataset.to); return; } if (going.has(row)) going.get(row)(); const step = +b.dataset.step, to = now + step, i = (to + slides.length) % slides.length; if (i === to || calm) go(i); else { mark(i); round(row, slides, step); } });
     addEventListener('resize', () => go(now, true));
     // another world on top each time, but whoever comes back finds the one they left
     const came = performance.getEntriesByType('navigation')[0], left = history.state && history.state.world;

@@ -70,7 +70,8 @@
   // an icon out of src\art, in the colour of the text around it
   T.icon = n => `<i class="i ${n}" aria-hidden="true"></i>`;
   T.where = t => { const m = /^discord\s*:\s*(.+)$/i.exec(t); return m ? `${T.icon('talk')}<span class="sr">Discord: </span>${esc(m[1])}` : link(t); };
-  T.face = c => `<span class="face c-${esc(c.colour)}" aria-hidden="true">${esc([...c.name][0] || '?')}</span>`;
+  // the creator's own square picture (its address), or the first letter of the name
+  T.face = (c, src) => src ? `<img class="face" src="${esc(src)}" alt="">` : `<span class="face c-${esc(c.colour)}" aria-hidden="true">${esc([...c.name][0] || '?')}</span>`;
   // the address of each world's own page, under its creator's: kept in "page" once the page is on the hub, so a new title doesn't break it
   T.paths = c => { const n = []; (c.worlds || []).forEach((w, i) => { let s = w.page || T.slug(w.title || '') || 'world-' + (i + 1); while (n.includes(s)) s += '-2'; n.push(s); }); return n; };
   // what the page tells Voyage+ about modules (src\vplus.js)
@@ -100,7 +101,7 @@
     // the main picture opens large, and the world's other pictures can be turned through there
     const large = (w, i) => { const l = o.all(w, i).filter(p => p.src); return l.length ? `<a class="pic shot" href="${esc(l[0].src)}" data-all="${esc(JSON.stringify(l.map(p => [p.src, p.name || ''])))}" target="_blank" rel="noopener" aria-label="${esc('Pictures of ' + T.short(w.title))}">${o.pic(w, i)}</a>` : `<span class="pic">${o.pic(w, i)}</span>`; };
     const worlds = c.worlds || [], at = T.paths(c), own = (c.modules || []).filter(m => !worlds.some(w => (w.uses || []).some(u => u === m.id || u === m.title)));
-    return `<div class="who c-${esc(c.colour)}"><div class="wrap">${T.face(c)}<div class="t"><h1>${esc(c.name)}</h1><p>${esc(c.about)}</p>${c.where ? `<p class="at">${T.where(c.where)}</p>` : ''}</div></div></div>
+    return `<div class="who c-${esc(c.colour)}"><div class="wrap">${T.face(c, o.me)}<div class="t"><h1>${esc(c.name)}</h1><p>${esc(c.about)}</p>${c.where ? `<p class="at">${T.where(c.where)}</p>` : ''}</div></div></div>
 <div class="wrap what c-${esc(c.colour)}">${worlds.map((w, i) => `<article class="one">${large(w, i)}<div class="d"><h2><a href="${esc(at[i])}/">${esc(T.short(w.title))}</a></h2><p>${esc(w.text)}</p></div>${T.act(using(c, w, o), w, `<a class="btn" href="${esc(at[i])}/">Details<span class="sr"> of ${esc(T.short(w.title))}</span></a>`)}</article>`).join('')}
 ${own.length ? `<section class="mods">${worlds.length ? `<h2>${own.length > 1 ? 'Modules' : 'Module'}</h2>` : ''}${own.map(m => `<article class="one mod" id="${esc(T.slug(m.title))}"><div class="d"><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p>${reuse(m, c.name)}</div>${T.act([{ ...m, by: c.name }], null)}</article>`).join('')}</section>` : ''}</div>`;
   };
@@ -109,7 +110,7 @@ ${own.length ? `<section class="mods">${worlds.length ? `<h2>${own.length > 1 ? 
     const w = c.worlds[i], l = using(c, w, o), pics = o.all(w, i), said = l.filter(m => m.text), at = T.paths(c), others = c.worlds.map((x, n) => [x, n]).filter(x => x[1] !== i).slice(0, 4), text = T.md(w.description, w.title);
     return `<div class="show"><div class="wrap"><p class="back"><a href="${esc(o.root)}" data-by="${esc(c.name)}">All worlds</a></p><div class="slide c-${esc(c.colour)}">${T.view(pics, false)}<div class="t"><h1>${esc(T.short(w.title))}</h1><p>${esc(w.text)}</p>${T.act(l, w)}<ul class="ways">${T.talk(w.talk || '') ? `<li><a href="${esc(w.talk)}" target="_blank" rel="nofollow noopener">${T.icon('talk')}Discord</a></li>` : ''}<li><a href="${esc(w.link)}" target="_blank" rel="noopener">${T.icon('out')}Voyage</a></li></ul></div></div>
 ${pics.length > 1 ? `<div class="picks strip" role="group" aria-label="Pictures">${pics.map((p, n) => `<button type="button" data-pic="${n}"${n ? '' : ' aria-current="true"'} aria-label="${esc(p.name || 'Picture ' + (n + 1))}"><img src="${esc(p.src)}" alt="" loading="lazy">${p.name ? `<b>${esc(p.name)}</b>` : ''}</button>`).join('')}</div>` : ''}</div></div>
-<div class="wrap tell c-${esc(c.colour)}">${text ? `<article class="md">${text}${text.length > 2500 ? T.act(l, w) : ''}</article>` : ''}<aside>${o.preview ? '' : `<a class="person" href="../">${T.face(c)}<span><b>${esc(c.name)}</b>${esc(c.about)}</span></a>`}
+<div class="wrap tell c-${esc(c.colour)}">${text ? `<article class="md">${text}${text.length > 2500 ? T.act(l, w) : ''}</article>` : ''}<aside>${o.preview ? '' : `<a class="person" href="../">${T.face(c, o.me)}<span><b>${esc(c.name)}</b>${esc(c.about)}</span></a>`}
 ${others.length ? `<div class="also"><h2>More worlds by ${esc(c.name)}</h2>${others.map(([x, n]) => `<a href="../${esc(at[n])}/">${o.pic(x, n)}<b>${esc(T.short(x.title))}</b></a>`).join('')}</div>` : ''}
 ${said.map(m => `<details><summary>The module, ${esc(m.title)}</summary><p>${esc(m.text)}</p>${m.page && m.page !== c.page ? `<p>Made by <a href="${o.root}${esc(m.page)}/">${esc(m.by)}</a>.</p>` : ''}${reuse(m, m.by)}</details>`).join('')}</aside></div>`;
   };

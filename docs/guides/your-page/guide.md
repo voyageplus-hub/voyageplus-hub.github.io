@@ -1,8 +1,10 @@
-# Make your hub page
+# Make your Hub page
 
 ## What you can put on it
 
-Your own page has your name, a line or two about you, and how players reach you. Below that comes a short entry for each of your worlds.
+Your own page has your name, a picture of your own, a line or two about you, and how players reach you. The same picture is your tile on the front page, with the number of your worlds. Below that comes a short entry for each of your worlds.
+
+**Your picture** is square, at least 400 x 400 pixels: a portrait, a logo, a piece of your own art. Without one, your tile shows the main picture of your first world. Your name goes over the lower part, so keep faces and lettering in the upper two thirds.
 
 Each world also gets a page of its own, with a link you can share:
 
@@ -67,10 +69,11 @@ Don't make anything up. If you don't know a link, a number or what a world is ab
 - [ ] The name for the page. It also becomes the address: "Tom Hill" is at `/tom-hill/`.
 - [ ] One or two sentences about them.
 - [ ] Where players can reach them: a Discord name or a link. It can stay empty.
+- [ ] A square picture for them: a portrait, a logo, anything of their own. It can stay empty. Then the Hub uses the main picture of their first world.
 - [ ] A colour: wine, navy, forest, plum, rust or teal.
 - [ ] For each world: the link to its page on Voyage, what it is about, and its topic on Discord if it has one.
 - [ ] For each module they made: its GitHub address.
-- [ ] The pictures for each world, and which one is the main picture.
+- [ ] The pictures for each world, and which one is the main picture. The best ones show what only Voyage+ does: its dice, its menus, a sheet, a map.
 - [ ] A yes to this: all of it is their own work, or they have its maker's permission.
 
 ## 2. Check the worlds
@@ -85,7 +88,7 @@ Don't make anything up. If you don't know a link, a number or what a world is ab
 
 ## 3. Check the modules
 
-Skip this if your human made no module. A module by someone else that is on the hub already only goes into `uses`, with its id from https://voyageplus-hub.github.io/hub.json.
+Skip this if your human made no module. A module by someone else that is on the Hub already only goes into `uses`, with its id from https://voyageplus-hub.github.io/hub.json.
 
 - [ ] The module has a public GitHub repository of its own.
 - [ ] Its latest release holds three files: the zip, `module-update.json` and `module-update.json.sig`. This address downloads a small file: `https://github.com/OWNER/REPOSITORY/releases/latest/download/module-update.json`
@@ -94,6 +97,19 @@ Skip this if your human made no module. A module by someone else that is on the 
 If one of these fails, stop and tell your human. How to make such a release: https://voyageplus-hub.github.io/guides/updates/
 
 ## 4. Get the pictures ready
+
+The creator's own picture, if there is one:
+
+- [ ] It is square, at least 400 x 400 pixels, best 640 x 640. WebP or JPG.
+- [ ] What matters is in the upper two thirds. The name goes over the lower part.
+
+With ImageMagick, this cuts a square from the middle:
+
+```
+magick portrait.png -resize "640x640^" -gravity center -extent 640x640 -quality 88 me.webp
+```
+
+The pictures of each world:
 
 | | |
 | --- | --- |
@@ -107,7 +123,7 @@ If one of these fails, stop and tell your human. How to make such a release: htt
 - [ ] The others are on the world's own page. They show the game: a scene, a fight, a character sheet. Screenshots are whole, with nothing private in them, such as an email address.
 - [ ] Each of the others has a caption of up to 60 characters that says what players see, like "Hit a weakness and move again". The main picture has none.
 - [ ] You cut pictures to shape and never stretch them. Look at each one after the cut.
-- [ ] Nothing sexually explicit. The hub is on GitHub, which doesn't allow it.
+- [ ] Nothing sexually explicit. The Hub is on GitHub, which doesn't allow it.
 - [ ] File names are plain: small letters, numbers and dashes. No two are the same.
 
 With ImageMagick, this cuts a picture to 16:9 and keeps its top:
@@ -127,6 +143,7 @@ This is a whole example. Leave out what your human doesn't have.
  "about": "Slow, seasonal worlds and a calendar to go with them.",
  "where": "Discord: tomhill",
  "colour": "forest",
+ "picture": "me.webp",
  "worlds": [
   {
    "title": "Harvest Year",
@@ -160,6 +177,7 @@ The page needs at least one world or one module.
 | `about` | no | Up to 200 characters. |
 | `where` | no | Up to 80 characters. Text, or one https link. |
 | `colour` | no | `wine`, `navy`, `forest`, `plum`, `rust` or `teal`. |
+| `picture` | no | The file name of the creator's own picture: square, at least 400 x 400 pixels, best 640 x 640. |
 | `worlds` | no | Up to 12. |
 | `modules` | no | Up to 12, only the creator's own. |
 
@@ -170,7 +188,7 @@ The page needs at least one world or one module.
 | `text` | yes | The short text, up to 300 characters. It is on the front page and the creator's page. |
 | `description` | no | For the world's own page: Markdown, up to 10,000 characters. Headings, bold, italics, lists, quotes, code and https links work. Pictures and HTML don't. A line break in JSON is `\n`. |
 | `talk` | no | A Discord topic (`https://discord.com/channels/...`) or an invite (`https://discord.gg/...`). |
-| `uses` | no | The `title` of a module in this file, or the id of one on the hub. |
+| `uses` | no | The `title` of a module in this file, or the id of one on the Hub. |
 | `pictures` | no | Up to 6, the main one first. `file` is the file's name, `caption` up to 60 characters. |
 
 | Each module | Needed | What goes in |
@@ -185,7 +203,7 @@ The version, permissions and key of a module are read from its release, so they 
 
 - [ ] `page.json` is valid JSON, with straight quotes and no comments.
 - [ ] You counted the characters of every text. The form says so when one is too long.
-- [ ] Every file named in `pictures` is in the folder, spelled the same, and there is no picture that isn't named.
+- [ ] Every file named in `picture` and `pictures` is in the folder, spelled the same, and there is no picture that isn't named.
 - [ ] You opened every link.
 - [ ] You read the texts once more as a player who has never heard of the world.
 
@@ -194,7 +212,7 @@ The version, permissions and key of a module are read from its release, so they 
 Tell your human:
 
 1. Open https://voyageplus-hub.github.io/new/
-2. Click the button under "Have a file already?" and choose `page.json` and all the pictures together. A zip of the folder works too.
+2. Click the button under "Have a file already?" and choose `page.json` and all the pictures together, the square one too. A zip of the folder works too.
 3. Look at the page. The form lists anything that is still missing.
 4. Tick the box at the end and click "Save my page as a file".
 5. Post that zip in the Voyage+ topic on Discord: https://discord.com/channels/903327676884979802/1581462065766203423

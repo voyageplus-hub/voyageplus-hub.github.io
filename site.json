@@ -3,10 +3,16 @@
   "discord": "https://discord.com/channels/903327676884979802/1581462065766203423",
   "github": "https://github.com/sephii123-jpg/voyage-plus",
   "download": "https://github.com/sephii123-jpg/voyage-plus/releases/latest/download/voyage_plus_chrome.zip",
+  "shows": [
+    { "art": "do-battle.webp", "full": "kaleidoarc-persona-neon-greed-voyage-edition-2.webp", "world": "kaleidoarc/persona-neon-greed-voyage-edition", "title": "Turn-based battles", "line": "Pick a command, hit a weakness, move again." },
+    { "art": "do-dice.webp", "full": "sephii-dungeons-and-dragons-dice.webp", "world": "sephii/dungeons-and-dragons", "title": "Dice you can see", "line": "Attacks and saves are rolled in front of you." },
+    { "art": "do-sheet.webp", "full": "kaleidoarc-by-night-vampire-voyage-edition-2.webp", "world": "kaleidoarc/by-night-vampire-voyage-edition", "title": "Your sheet, kept for you", "line": "Blood, Willpower and wounds change as you play." }
+  ],
   "guides": [
-    { "file": "playing.md", "title": "Playing with Voyage+", "line": "Friends, modules, updates, and what to do when something doesn't start.", "group": "Playing" },
+    { "file": "playing.md", "title": "Playing with Voyage+", "line": "Friends, updates, and what to do when something doesn't start.", "group": "Playing" },
+    { "file": "install-module.md", "title": "Install a module", "line": "With pictures: the Install button, and the one switch your browser needs.", "group": "Playing", "art": "modules" },
     { "file": "modules.md", "title": "Modules, the full guide", "line": "Part B is for world makers: how your world names the modules it uses.", "group": "Making a world", "hash": "part-b-for-world-makers", "label": "Use a module in your world" },
-    { "file": "your-page.md", "title": "Make your hub page", "line": "What you can put on it, and a checklist that lets your AI agent do the work.", "group": "Making a world", "copy": true, "art": "new" },
+    { "file": "your-page.md", "title": "Make your Hub page", "line": "What you can put on it, and a checklist that lets your AI agent do the work.", "group": "Making a world", "copy": true, "art": "new" },
     { "file": "ai-agents.md", "title": "Build a module with an AI agent", "line": "Copy the whole guide into your agent and tell it what you want. It holds everything needed for a working module.", "group": "Making a module", "copy": true },
     { "file": "updates.md", "title": "Send updates to your players", "line": "Set it up once, then three files for each new version.", "group": "Making a module" }
   ]

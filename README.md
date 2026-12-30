@@ -1,4 +1,4 @@
-# Voyage+ hub
+# Voyage+ Hub
 
 The website for Voyage+: worlds, creators' pages, modules and guides. Plain files, no server. Nothing here is online until this folder is pushed to GitHub.
 
