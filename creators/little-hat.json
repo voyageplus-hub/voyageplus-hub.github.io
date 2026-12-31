@@ -1,0 +1,60 @@
+{
+ "voyagePlusHub": 1,
+ "page": "little-hat",
+ "name": "little hat",
+ "about": "A bit of a literary maniac. I make worlds because I want to live in the books I read.",
+ "where": "https://discord.com/channels/903327676884979802/1584734474816458803",
+ "colour": "wine",
+ "worlds": [
+  {
+   "title": "Game Of Who?",
+   "link": "https://voyage.io/world/09qAUSSN4QNs/game-of-who",
+   "text": "Westeros, 298 AC. Choose your upbringing and training, then decide what you want to do when war could break out. With Voyage+, it gives you a fully custom UI on PC, with extras like choosing how the map is rendered and founding your own house. More features coming in future. Mature.",
+   "description": "# Game Of Who?\n\nOf all the honours Robert Baratheon had it in his power to bestow upon his old friend, the one he had ridden half the length of the Seven Kingdoms to offer him was the one Ned Stark would least have wished for. The last man to hold the office had been as much a father to them both as either of the men who’d sired them, and by the time the king reached Winterfell the question of who should have the fostering of his only son had divided the court.\n\nThere was some talk of sending the boy to Casterly Rock, where Lord Tywin Lannister had graciously offered to take him into his household. Whatever the merits of the arrangement, no one seems to have thought it necessary to consult the boy’s mother, who settled the matter to her own satisfaction by taking him home to the Eyrie.\n---\n## **Custom UI for PC is now available. See the Discord discussion for details.**\n\nThanks to **Sephii** for creating the [Voyage+](https://voyageplus-hub.github.io/) module!\n---\n## 🐺 A Song of Ice and Fire, 298 AC\n\n**Game Of Who?** is an open-world RPG set at the beginning of *A Game of Thrones*. It’s also an **alternate universe**. Some people were born a few years earlier or later than you might remember, a few were never born at all, and in at least one case the father was someone else entirely. I’ve also softened or adapted some of the material from the books.\n\n## 🚪 67 story starts\n\nYou can begin in the company of the Stark children on the morning the king comes to Winterfell, in the service of any of the nine great houses, or considerably farther afield than most of the maesters at the Citadel have ever ventured.\n\n👑 **The King’s Arrival** — The royal party is riding through the gates of Winterfell. What brings you to the castle yard is entirely up to you.\n\n❄️🔥 **The Names Beneath Winterfell** — An opening written specifically for the Jon Snow premade, for those of you with an interest in the circumstances of his birth.\n\n🛡️ **The Hedge Knight** — A lady would have you accompany her son to Horn Hill and winter there with him, though before you come to terms she’d like to hear a little about the man who knighted you.\n\n🏰 **A House of Your Own** — On the morning you take possession of the Whispers, the reading of the king’s grant reveals a considerable difference of opinion as to where your lands end.\n\n🕷️ **A Little Bird** — A dying man in the Great Sept is trying to get word to someone called Boots, while the boy at his feet is doing his best to make off with the pair he’s wearing.\n\n🛡️ **The Sworn Sword** — Three separate openings put you in the service of Arianne Martell in Sunspear, Margaery Tyrell in Highgarden or Daenerys Targaryen in Pentos.\n\n🪭 **The Seventeenth Azure Emperor** — Emperor has summoned four western travellers to his court in Yin to settle a question concerning the price of a dragon’s skull.\n\n🪶 **Write Your Own** — Choose where to begin and write your own opening. If your plans involve a change in the line of succession, look for **An Altered Succession** in character creation.\n\n## 🛡️ Character customisation\n\nChoose one of **23 premade characters** or build your own across **17 categories**. There are **110 choices under House and Household** alone. Two players might both choose House Manderly, for instance, and find themselves playing the lord’s acknowledged son and a ward who grew up alongside him in White Harbor. Which of them, if either, has lands of his own is a separate question.\n\nChoose where you grew up, who trained you, the faith you observe and the impression you make on strangers. You can pick up to **two experiences** and **two natural aptitudes**. A former squire who kept watch through a siege and fought in a mêlée might have a herald’s memory for arms and an excellent eye for horseflesh, along with a hunger for renown that makes him a poor judge of when to yield.\n\n**The Higher Mysteries** covers gifts such as wolf dreams and skinchanging. If you’re founding a house of your own or simply want a personal badge, leave **House and Household** blank to choose from **48 heraldic designs**.\n\n**Starting equipment.** If your story start comes with a position of its own, leave **Present Standing** empty or select **No Declared Office** and check **Opening Equipment** for the corresponding kit.\n\n## 🎮 16 game modes\n\nYour story start determines where you come in. The mode tells the narrator which parts of your life you’d like to spend the most time playing.\n\n- 🐉 **Game of Who — Classic** leaves that choice open as you play.\n- 👑 **The Game of Thrones** follows the making of alliances, the pursuit of office and the disputed claims that come before a lord’s court.\n- ⚔️ **The Age of Chivalry** follows a knight’s career through patronage, service and the tourney circuit.\n- 🌹 **Love and Duty** gives a courtship time to develop around the obligations of both families.\n- 🍷 **Hearts of the Realm** lets several romances develop within the same circle of friends and rivals.\n- 🌻 **A Dream of Summer** makes room for ordinary pleasures, whether you spend an afternoon hawking or teaching someone to ride.\n- 🏰 **Blood and Legacy** follows a household over the years as you decide what to leave your heirs.\n- 🩸 **Fire and Blood** covers the conduct of a campaign, from feeding an army on the march to keeping the peace after a surrender.\n- 🔥 **Rise of a Legend** is the easy mode for anyone with ambitions well beyond their present means.\n- 🧭 **Beyond the Narrow Sea** favours long voyages, overland expeditions and the exploration of ruins.\n- 💰 **The Golden Road** follows the fortunes of craftsmen, merchants and their partners.\n- 🗡️ **The Price of Steel** explores life between contracts for sellswords, raiders and smugglers.\n- 🔮 **The Old Powers** gives you the time to follow a green dream or a scrap of ancient writing wherever it leads.\n- ❄️ **The Long Night** is hard mode, where the onset of winter changes which roads are passable and how many mouths a household can feed.\n- 💀 **Valar Morghulis** is very hard mode, where a wound can trouble you long after the campaign that earned it.\n- 🍷🩸 **Blood, Wine and Sin** gives greater influence to the private appetites of the people around you, including those you trust most.\n\n## 🗺️ The world and experimental options\n\nThe map covers **1,048 areas in 157 locations across 28 regions**, with **309 NPCs, 111 factions and 639 lore entries**.\n\n**Rotating Viewpoints** invites the narrator to tell a scene through the eyes of someone present, with all the memories and prejudices that entails. The same character may keep the viewpoint for several turns.\n\n**Book Calendar.** By default, the opening chapters play out unless someone intervenes, and the scripted sequence ends when the royal party leaves Winterfell. Enabling the calendar extends it through day 265 in Westeros and day 408 for Daenerys. Later events depend on what happened earlier, so saving someone’s life can spare you the trouble of attending their funeral.\n\n**Travel Routes** limits your choice of destinations to places with a direct connection to your current location. If you’re in Winterfell and bound for Pentos, you’ll first have to make your way to a port such as White Harbor. **Advanced Travel Routes** also accounts for strategic crossings, so anyone riding down the kingsroad from Winterfell to King’s Landing will have to pass through Moat Cailin.\n\nChoose one of the two travel options or leave both off. In multiplayer, **only the host should select Experimental Add-ons**, and only when starting a new game. Anyone joining the room should leave that category empty.\n\n## ✍️ Author’s notes\n\n### A favour to ask of anyone playing multiplayer\n\nPlease leave **Gabriel Vale, Hald Varen, Azulon, Krul Tepes and Geralt of Rivia** out of multiplayer games, or at least get the consent of **everyone else in the room** before picking one of them. I made those five purely for my own amusement in single-player and gave very little thought to balance when I did.\n\n### Could you add a story start where I get to play as one of the Others?\n\nI could, though I very much doubt I will. For all that this is an AU, I’ve generally drawn the line at inventing whole races, cultures and civilisations. Even Yi Ti, Skagos and the Summer Isles were rather reluctant additions on my part, and all three went in at the last minute.\n\nConsider how little time we’ve actually spent in the company of the Others over the course of five books. I could put you in a wood beyond the Wall with a sword of ice and a dead horse easily enough, but sooner or later you’d presumably want to go home. Where would I send you?\n\nI’d have to build them a city, work out what sort of civilisation produced it, give them a history and decide what they can do, how they do it and where the limits of those abilities lie. In the process I’d have to supply my own answers to a great many questions George R. R. Martin has gone to considerable trouble to leave open, and I’d much rather wait for his.\n\nThere’s also the small matter of having used up the entire **two million characters allotted to NPCs**. I have no plans to add any more, since anyone I put in at this point would have to come at somebody else’s expense.\n\n### What’s next?\n\nI plan to extend the **Book Calendar** further into the novels and write dedicated **narrative events** for the most important moments along the way. I’m also planning more story starts and another pass over some of the locations and their artwork. I’m considering a third, more restrictive set of travel rules for those of you who’d like to play with even fewer shortcuts.\n\nI think this might be the most detailed ASOIAF world on Voyage at the moment, though in the interest of full disclosure I’ve spent very little time looking at the others.\n\n---\n\n**Music:** [“Ice and Fire”](https://www.youtube.com/watch?v=kthxycmF25M) by Ross Bugden (YouTube: Ross Bugden) — Licensed under CC BY 4.0. I used the original recording as well as my own edits of the track.",
+   "talk": "https://discord.com/channels/903327676884979802/1584734474816458803",
+   "uses": [
+    "littlehat.heraldry"
+   ],
+   "picture": "little-hat-game-of-who.webp",
+   "more": [
+    {
+     "picture": "little-hat-game-of-who-2.webp",
+     "name": "UI"
+    },
+    {
+     "picture": "little-hat-game-of-who-3.webp",
+     "name": "UI"
+    },
+    {
+     "picture": "little-hat-game-of-who-4.webp",
+     "name": "Choose the arms your house will bear"
+    },
+    {
+     "picture": "little-hat-game-of-who-5.webp",
+     "name": "Trace the Targaryen line"
+    },
+    {
+     "picture": "little-hat-game-of-who-6.webp",
+     "name": "House Stark, its allies and its enemies"
+    }
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "title": "Game Of Who? Heraldry",
+   "from": "github:littlehat-voyage/Heraldry",
+   "text": "A fully custom UI for Game Of Who? on PC, with extras like choosing how the map is rendered and founding your own house. I’m gradually expanding existing features and adding new ones.",
+   "id": "littlehat.heraldry",
+   "version": "3.1.17",
+   "author": "little hat",
+   "key": "BCW6GJBvzQ9OJNXz08D/Qc740xFDIoT47UthTIPqMmjE35eob22T8rOBW3/xAtw0S7jz5rksGorSmDrS7xlrzsQ=",
+   "can": [
+    "save.read",
+    "save.edit",
+    "panel"
+   ]
+  }
+ ],
+ "picture": "little-hat--me.webp"
+}

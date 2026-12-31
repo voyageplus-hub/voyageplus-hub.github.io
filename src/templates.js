@@ -69,7 +69,8 @@
   const link = t => /^https:\/\/[^\s"<>]+$/.test(t) ? `<a href="${esc(t)}" rel="nofollow noopener">${esc(t.replace(/^https:\/\/(www\.)?|\/$/g, ''))}</a>` : esc(t);
   // an icon out of src\art, in the colour of the text around it
   T.icon = n => `<i class="i ${n}" aria-hidden="true"></i>`;
-  T.where = t => { const m = /^discord\s*:\s*(.+)$/i.exec(t); return m ? `${T.icon('talk')}<span class="sr">Discord: </span>${esc(m[1])}` : link(t); };
+  // a name on Discord, a link to a place on Discord (its long address says nothing), or anything else
+  T.where = t => { const m = /^discord\s*:\s*(.+)$/i.exec(t); return m ? `${T.icon('talk')}<span class="sr">Discord: </span>${esc(m[1])}` : /^https:\/\/(www\.)?discord\.(com|gg)\/\S+$/i.test(t) ? `${T.icon('talk')}<a href="${esc(t)}">Discord</a>` : link(t); };
   // the creator's own square picture (its address), or the first letter of the name
   T.face = (c, src) => src ? `<img class="face" src="${esc(src)}" alt="">` : `<span class="face c-${esc(c.colour)}" aria-hidden="true">${esc([...c.name][0] || '?')}</span>`;
   // the address of each world's own page, under its creator's: kept in "page" once the page is on the hub, so a new title doesn't break it
