@@ -160,6 +160,11 @@ function build(quiet) {
   for (const f of fs.readdirSync(at('src', 'art'))) if (f !== 'discord.svg') put('art/' + f, fs.readFileSync(own && f === 'i-talk.svg' ? symbol : at('src', 'art', f)));
   for (const p of new Set(all.flatMap(c => [c.picture, ...c.worlds.flatMap(w => [w.picture, ...(w.more || []).map(m => m.picture)])]).filter(Boolean))) put('pictures/' + p, fs.readFileSync(at('pictures', p)));
   for (const f of fs.readdirSync(at('guides', 'pictures'))) put('pictures/guides/' + f, fs.readFileSync(at('guides', 'pictures', f)));
+  // browsers keep a file for some minutes. Each picture, style and script has a mark of its content in its address, so a changed one is seen at once
+  const marks = {}, mark = f => marks[f] || (marks[f] = require('crypto').createHash('sha256').update(files[f]).digest('hex').slice(0, 8)), known = (all, lead, f) => files[f] ? `${lead}${f}?v=${mark(f)}` : all, here = site.address.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const f of Object.keys(files)) if (f.endsWith('.html') && f !== 'here.html') files[f] = Buffer.from(files[f].toString('utf8')
+    .replace(new RegExp(`((?:"|&quot;)(?:(?:\\.\\./)+|/|${here})?)((?:pictures|art)/[\\w./-]+\\.(?:webp|png|jpg|svg))(?="|&quot;)`, 'g'), known)
+    .replace(/((?:src|href)="(?:(?:\.\.\/)+|\/)?)([\w-]+\.(?:css|js|png))(?=")/g, known), 'utf8');
   // docs\ is this tool's own folder: what is no longer part of the site goes away
   const old = fs.existsSync(out) ? fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => path.relative(out, path.join(e.parentPath || e.path, e.name)).split(path.sep).join('/')) : [];
   let wrote = 0; for (const f of Object.keys(files)) { const p = path.join(out, f); if (fs.existsSync(p) && fs.readFileSync(p).equals(files[f])) continue; fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, files[f]); wrote++; }
