@@ -5,7 +5,6 @@
  "about": "I write worlds for Voyage, from World of Darkness chronicles to anime life sims, and make Voyage+ modules for some of them.",
  "where": "",
  "colour": "wine",
- "picture": "kaleidoarc--me.webp",
  "worlds": [
   {
    "title": "By Night: Vampire (Voyage+ Edition)",
@@ -66,6 +65,39 @@
      "name": "Bonds and what they give"
     }
    ]
+  },
+  {
+   "title": "Heptica ~The Sevenfold World~ (Voyage+ Edition)",
+   "link": "https://voyage.io/world/kNJNSjL8ozNe/heptica-the-sevenfold-world-voyage-edition",
+   "text": "Seven gods, seven schools, seven ranks from Novice to Deity: be reborn, wake in a stranger's body, get summoned or be born here. Voyage+ adds a d20 for every risky action, a battle screen with 167 techniques, 30 kinds of foe and up to three companions, and a parchment game screen. Mature.",
+   "description": "Seven gods made seven peoples on seven continents, and each god founded a school of combat. Be reborn as a baby with your old memories, wake up in a stranger's body, get pulled through a summoning circle, or simply be born here. Train until no teacher can take you further, then walk the pilgrimage toward the gods themselves.\n\nThe world, its people and its stories are the same as in the regular Heptica. Here you roll real dice, fight on a battle screen, and play the whole game on a parchment screen of its own.\n\n#### 🔌 **WHAT YOU NEED**\n\nA computer with Chrome, Edge or Brave, and Voyage+. On a phone, or if you'd rather install nothing, play the regular [Heptica ~The Sevenfold World~](https://voyage.io/world/GBJRuvpiWGrK/heptica-the-sevenfold-world). It is a complete game of its own.\n\n#### 🎲 **THE DICE**\n\n- Type anything you like. When it could fail, a **d20** plus your attribute and skill decides it\n- Help, surprise or a clever plan gives you **advantage**; a near miss can still succeed **at a cost**\n- **Mana** pays for your techniques, and saving throws stand between you and poison, fear and fire\n\n#### 🛡️ **THE BATTLES**\n\n- Enemies face you across a painted stage: 30 kinds of foe in 25 places, from forest roads to lava tunnels\n- **Attack, Technique, Guard, Item, Escape,** or type something of your own and let the story answer\n- **167 techniques** from the seven schools, and enemies that roll against you too\n- Up to three companions fight beside you, on your orders or on their own\n- Prefer words? Switch battles to **in the text** at any time\n\n#### 📜 **THE SCREEN**\n\n- The rank ladders of all seven schools, each in its god's colour\n- Character sheet, techniques, inventory, journal and a living calendar\n- Portraits of the people around you, and private talks with them\n\n#### 🗺️ **THE WORLD**\n\n- **7 schools and 7 ranks:** Fist, Axe, Maul, Sword, Shadow, Polearm and Magic, from Novice to Deity\n- **12 races, 4 origins and 24 ways to begin,** from a childhood in the village to the gate of a god's trial\n- **Two modes:** **Saga**, a whole life of training and adventure, and **Hearth**, slice of life where danger is rare\n- An original 18-track soundtrack\n\n#### 👥 **WITH FRIENDS**\n\nFriends can join and fight on the same battle screen (tested with two players so far). Everybody who joins needs Voyage+ and the module too.\n\n#### ⚠️ **CONTENT NOTE**\n\nMature for combat, danger and romance. Romance happens only between adults, 18 or older by the calendar. Children appear in childhood stories as children, never in anything romantic.",
+   "uses": [
+    "kaleido.heptica"
+   ],
+   "page": "heptica-the-sevenfold-world",
+   "picture": "kaleidoarc-heptica-the-sevenfold-world.webp",
+   "more": [
+    {
+     "picture": "kaleidoarc-heptica-the-sevenfold-world-2.webp",
+     "name": "Every risky action rolls a d20 you can see"
+    },
+    {
+     "picture": "kaleidoarc-heptica-the-sevenfold-world-3.webp",
+     "name": "Battles on a painted stage, with menus"
+    },
+    {
+     "picture": "kaleidoarc-heptica-the-sevenfold-world-4.webp",
+     "name": "167 techniques against 30 kinds of foe"
+    },
+    {
+     "picture": "kaleidoarc-heptica-the-sevenfold-world-5.webp",
+     "name": "Seven ranks in seven schools, Novice to Deity"
+    },
+    {
+     "picture": "kaleidoarc-heptica-the-sevenfold-world-6.webp",
+     "name": "Painted places from all seven continents"
+    }
+   ]
   }
  ],
  "modules": [
@@ -74,7 +106,7 @@
    "from": "github:kaleidoarcworks/bynight-vampire-vplus",
    "text": "V20 rules for By Night: Vampire (Voyage+ Edition): V20 dice, blood, Willpower and wounds, the Beast, combat, Disciplines and rituals, XP, a V20 creator and multiplayer, on a gothic game screen.",
    "id": "kaleido.bynight",
-   "version": "0.1.22",
+   "version": "0.2.2",
    "author": "Kaleido",
    "key": "BGZxz/ziAfCsRc6cGkKfQxJXCgPX0FMZUsKeaDzs4mvJpGneARmyg3QjcnGOSYFfGRlSpYkKaP7jpC5sAw7sm8w=",
    "can": [
@@ -104,6 +136,24 @@
     "slots.bar",
     "slots.window"
    ]
+  },
+  {
+   "title": "Heptica",
+   "from": "github:kaleidoarcworks/heptica-vplus",
+   "text": "For Heptica ~The Sevenfold World~ (Voyage+ Edition): d20 checks with advantage, Mana and saves, a turn-based battle screen with 167 techniques, painted foes and places, and a parchment game screen.",
+   "id": "kaleido.heptica",
+   "version": "0.3.2",
+   "author": "Kaleido",
+   "key": "BGFVVRK31YfQjDh0YZouwhu9Q4yT0K+VhMtXa+o5VCfOqJKc5kV/ughWgKxbmHgXDxSJC8qZOowNbySOEo0L2eE=",
+   "can": [
+    "save.read",
+    "save.edit",
+    "line",
+    "action",
+    "files",
+    "slots.bar"
+   ]
   }
- ]
+ ],
+ "picture": "kaleidoarc--me.webp"
 }
